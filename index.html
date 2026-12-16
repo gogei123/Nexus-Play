@@ -745,7 +745,29 @@ button:is(.flatMode,.sceneCard,.dockBtn,.ignite,.mutedBtn):active{transform:scal
 .stockRange{display:block;width:100%;margin:0;height:30px;accent-color:#42defc;touch-action:none}
 #skirmish .panel{max-height:92dvh;overflow-y:auto}
 </style>
-</head>
+<style>
+.teamBar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 12px}
+#arena #teamMode{display:flex;align-items:center;gap:8px;flex:none;padding:0 10px;min-height:36px;font:750 13px system-ui;color:#c5d2ed;background:#0d192e;border:1px solid #495875;border-radius:12px}
+#teamMode i{display:block;width:28px;height:16px;border-radius:10px;background:#354460;padding:2px;box-sizing:border-box}
+#teamMode i:after{content:"";display:block;width:12px;height:12px;border-radius:50%;background:#c9dbed;transition:transform .16s}
+#arena #teamMode[aria-checked=true]{border-color:#41def9;color:#71eeff;background:#0c3047}
+#teamMode[aria-checked=true] i{background:#35dcfa}
+#teamMode[aria-checked=true] i:after{background:#082139;transform:translateX(12px)}
+#teamSummary{font:650 12px system-ui;color:#b8d2eb;white-space:pre-wrap;text-align:right}
+#lobby:not(.squads) .teamHead{display:none}
+#lobby.squads :is(.pilotRow,.pilotHead){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.45fr) 46px;gap:4px;padding-inline:5px}
+#arena #seatGrid .teamField{width:46px;height:34px;min-width:0;margin:0;padding:0 2px 0 6px;border-radius:9px;color:var(--squad);border:1px solid color-mix(in srgb,var(--squad) 65%,transparent);background:color-mix(in srgb,var(--squad) 14%,#081329);font:850 15px system-ui;cursor:pointer}
+#arena .teamField option{background:#10182b;color:white}
+#lobby.squads .slot:not(.vacant){height:47px;padding-inline:9px 5px}
+#seatGrid b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#lobby.squads .slot small{margin-left:auto}
+@media(max-width:480px){
+ #lobby.squads .pilotRow{grid-template-columns:1fr 1fr 46px}
+ #lobby.squads .pilotRow b{grid-column:1/3}
+ #lobby.squads .teamField{grid-column:3;grid-row:1/3}
+ #lobby.squads .pilotHead{display:none}
+}
+</style></head>
 <body>
 <canvas id="gl"></canvas>
 <canvas id="ov"></canvas>
@@ -775,7 +797,7 @@ button:is(.flatMode,.sceneCard,.dockBtn,.ignite,.mutedBtn):active{transform:scal
   <div id="toast" class="off"></div>
 </div>
 
-<div id="menu" class="screen"><button id="nxVersion" aria-label="Changelog v1.30">v1.30</button>
+<div id="menu" class="screen"><button id="nxVersion" aria-label="Changelog v1.31">v1.31</button>
  <div class="portal panel">
  <h1 class="wordmark">NEXUS</h1>
  <div class="constellation">Kampf um die Sterne</div>
@@ -816,7 +838,8 @@ button:is(.flatMode,.sceneCard,.dockBtn,.ignite,.mutedBtn):active{transform:scal
   <div id="lobby" class="hidden">
    <div class="board">
    <section><div class="caption"><strong id="occupancy">Spieler</strong><div id="botControl">KI <button id="minusBot" aria-label="KI entfernen">−</button><button id="plusBot" aria-label="KI hinzufügen">+</button></div></div>
-   <div id="pilotHead" class="pilotHead"><span>Spieler</span><span>Stärke</span><span>Taktik</span></div><div id="seatGrid"></div>
+   <div class="teamBar"><button id="teamMode" role="switch" aria-checked="false"><i></i>Teammodus</button><span id="teamSummary"></span></div>
+   <div id="pilotHead" class="pilotHead"><span>Spieler</span><span>Stärke</span><span>Taktik</span><span class="teamHead">Team</span></div><div id="seatGrid"></div>
    <button id="secondHuman" class="hidden"></button></section>
    <section id="settingsDeck">
     <div class="caption">Gefecht <span id="nodeCount"></span></div>
@@ -926,7 +949,7 @@ button:is(.flatMode,.sceneCard,.dockBtn,.ignite,.mutedBtn):active{transform:scal
   <button class="btn" id="rMenu">Hauptmenü</button>
 </div>
 
-<dialog id="nxLog" aria-labelledby="nxHeading"><header><div><small>NEXUS  /  v1.30</small><h2 id="nxHeading">Changelog</h2></div><form method="dialog"><button class="back" aria-label="Schließen" autofocus>×</button></form></header><details open><summary><b>v1.30</b><span>Kampagnenbalance</span></summary><ul><li>Ab Level 5 nutzen Gegner den Boost. Ab Level 14 sprengen sie bedrohte Außenposten. Ab Level 21 planen sie Flächenschaden ein, ab Level 31 auch vorbeifliegende Flotten.</li><li>Startflotten und Produktionsboni wurden angepasst.</li></ul></details><details><summary><b>v1.29</b><span>Boost und KI</span></summary><ul><li>Der Boost erhöht die Produktion für 10 Sekunden auf 150 %.</li><li>Im freien Gefecht und Multiplayer nutzen Bots dieselbe Boost- und Sprenglogik. Medium lässt mehr Zeit zum Reagieren. Ab Hard können Bots gefährdete Außenposten sprengen.</li></ul></details><details><summary><b>v1.27</b><span>Lesbarkeit</span></summary><ul><li>Die Schiffszahlen sind etwas größer und die Sterne sitzen leicht höher.</li></ul></details><details><summary><b>v1.26</b><span>Planetenanzeige</span></summary><ul><li>Die Schiffszahl steht wieder unter dem Planeten. Die Sterne sitzen oben auf dem Ring.</li></ul></details><details><summary><b>v1.25</b><span>Schiffszahlen</span></summary><ul><li>Die weißen Ziffern mit schwarzer Kontur sitzen jetzt gleich groß am oberen Planetenrand. Der Hintergrund entfällt.</li></ul></details><details><summary><b>v1.24</b><span>Flottenanzeige</span></summary><ul><li>Alle Schiffszahlen sitzen in einheitlicher Größe auf dem oberen Planetenrand. Die Farbe der Umrandung zeigt die Zugehörigkeit.</li></ul></details><details><summary><b>v1.23</b><span>Ausbau und KI</span></summary><ul><li>Normal, Speed und Verteidigung produzieren 1,8 / 3 / 5,5 / 8,5 / 13 Schiffe pro Sekunde.</li><li>Fabriken produzieren 4 / 6 / 8,5 / 11 / 16,5. Die Kosten bleiben bei 25 / 50 / 80 / 180 Schiffen.</li><li>Bots wägen Ausbau gegen Expansion ab. Starke Gegner sparen auf sicheren Planeten und greifen ausgebaute Ziele gezielter an.</li></ul></details><details><summary><b>v1.22</b><span>Fabrikproduktion</span></summary><ul><li>Normale Planeten, Speed und Verteidigung produzieren 1,8 / 3 / 5 / 7,5 / 10 Schiffe pro Sekunde.</li><li>Fabriken produzieren 4 / 6 / 8 / 10 / 13 Schiffe pro Sekunde.</li><li>Die vier Upgrades kosten 25 / 50 / 80 / 180 Schiffe.</li></ul></details><details><summary><b>v1.21</b><span>Unbegrenzte Produktion</span></summary><ul><li>Alle Planetengrößen produzieren je nach Stufe 1,8 / 3 / 5 / 8 / 12 Schiffe pro Sekunde. Die vier Upgrades kosten 25 / 50 / 80 / 250 Schiffe.</li><li>Das Produktionslimit steigt von 75 auf 150 und entfällt mit dem zweiten Upgrade. Ab dann ist der Ring bei 300 Schiffen voll.</li><li>Kleinere, runde Schiffszahlen mit schwarzem Rand.</li></ul></details><details><summary><b>v1.20</b><span>Raumcodes</span></summary><ul><li>Drei Ziffern zum Beitreten. Auch führende Nullen zählen.</li><li>Ein leuchtendes Symbol mit drei Aufwärtspfeilen wertet die Auswahl auf.</li><li>Weiße Pixelziffern mit schwarzem Rand auf allen Planeten.</li></ul></details><details><summary><b>v1.19</b><span>Neutrale Welten</span></summary><ul><li>Nahe Startziele bleiben günstig. Weiter entfernte Planeten haben oft mehr Schiffe. Ab Level 15 auch in der Kampagne.</li><li>Sechs Stufen für neutrale Besatzungen im freien Gefecht und Multiplayer.</li><li>Über dem Produktionslimit bleiben alle Schiffe erhalten. Sterne erscheinen ab Stufe 2. Kleine Planeten zeigen größere Zahlen.</li></ul></details><details><summary><b>v1.18</b><span>Klare Zahlen</span></summary><ul><li>Weiße Schiffszahlen in schlichter Schrift auf den Planeten. Die Sterne haben einen kräftigeren schwarzen Rand und eine feine weiße Kontur.</li></ul></details><details><summary><b>v1.17</b><span>Gravur</span></summary><ul><li>Schiffszahlen sind in die Planetenoberfläche eingelassen. Aufrechte Sterne auf dem Außenring zeigen die Stufe.</li><li>Der Boost zeigt Restzeit und einen leuchtenden Zeiger. Die Vorschau zeigt Verluste an Schiffen und Stufen.</li></ul></details><details><summary><b>v1.16</b><span>Sternenflotten</span></summary><ul><li>Doppeltippe ins Leere für die Gruppenauswahl. Haben alle genug Schiffe, kannst du sie gemeinsam ausbauen.</li><li>Sterne zeigen die Stufe. Die Schiffszahlen haben eigene Ziffern.</li><li>Zum Vorschauen den Finger auf der Welt halten oder die Maus darüber bewegen. Tippe daneben, um das Aufladen abzubrechen.</li><li>Fünf Tempostufen von 0,5× bis 3×. Neue Taktiken im freien Gefecht und Multiplayer – Assassine, Imperator, Konter und Geier.</li></ul></details><details><summary><b>v1.15</b><span>Schockwelle</span></summary><ul><li>Sprengungen kosten gegnerische Welten im Kern 80 % ihrer Schiffe und eine Stufe, im Außenring 35 % der Schiffe.</li><li>Alle Flotten im Kern und alle Flotten mit Kurs auf die gesprengte Welt verglühen.</li><li>Der Boost lässt sich nach drei Sekunden wieder aufladen.</li><li>Schiffszahlen leuchten direkt auf den Planeten. Ein Upgrade hebt die Auswahl der Welt auf.</li></ul></details><details><summary><b>v1.14</b><span>Online-Räume</span></summary><ul><li>Vier Buchstaben verbinden bis zu acht Spieler über einen gemeinsamen Raumserver. Ihr könnt aus verschiedenen WLANs oder über Mobilfunk beitreten.</li><li>Im Serverbetrieb versucht Nexus bei kurzen Unterbrechungen, deinen Platz wiederherzustellen. Bleibt der Gastgeber offline, endet die Partie.</li><li>Der separate WLAN-Modus behält seine drei Ziffern. Spielen am selben Bildschirm bleibt offline möglich.</li></ul></details><details><summary><b>v1.13</b><span>Versionsverlauf</span></summary><ul><li>Die aktuelle Version steht oben links im Startmenü. Das Changelog ist über die Versionsnummer und die Einstellungen erreichbar.</li></ul></details><details ><summary><b>v1.12</b><span>Bosskampf zurückgenommen</span></summary><ul><li>Der Testmodus wurde entfernt. Die Fassung mit individueller KI ist wiederhergestellt.</li></ul></details><details ><summary><b>v1.11</b><span>Bosskampf · Testfassung</span></summary><ul><li>Zehn Mutterschiff-Stufen für Solo und Koop mit bis zu fünf Spielern. Karten und Trefferpunkte skalierten mit der Gruppe. Angriffswarnungen, Kernfenster und Bestzeiten wurden getestet.</li></ul></details><details ><summary><b>v1.10</b><span>Individuelle KI</span></summary><ul><li>Im freien Gefecht und als Gastgeber im Multiplayer für jeden Bot Stärke und Taktik separat wählen. Gäste sehen die Auswahl.</li><li>Blitz, Industrie, Bastion, Belagerung oder Zufällig ergeben mit sechs Stärken 30 Kombinationen.</li></ul></details><details ><summary><b>v1.9</b><span>Direkte Flottensteuerung</span></summary><ul><li>Die Kreiserkennung wurde vollständig entfernt. Antippen, Ziehen und Überstreichen bleiben erhalten.</li></ul></details><details ><summary><b>v1.8</b><span>Zwei Kampagnen</span></summary><ul><li>40 Level in zwei Kampagnen. Zwei Schalter springen mit Animation zwischen ihnen. Ab Level 14 warten neue Karten, Startvorteile für Gegner und vier spezialisierte KI-Taktiken.</li><li>Gleiche Zielvorschau, Flugbahnen, Kollisionen und Landungen im Einzelspieler und Multiplayer. Keine Befehlssperre mehr. Zwischen Netzwerkupdates bewegen sich Flotten weiter.</li><li>Alternativ zur Symmetrie gibt es Zufallskarten mit geprüften Startchancen. Der Ton startet ausgeschaltet.</li></ul></details><details ><summary><b>v1.7</b><span>Ausbau bis Stufe 5</span></summary><ul><li>Der neue Ausbauknopf zeigt Preis und Fortschritt. Die vier Upgrades kosten 25, 50, 100 und 250 Schiffe.</li><li>Stufe 4 und 5 liefern jeweils zusätzlich 0,9 Schiffe pro Sekunde. Die Mindestkapazität steigt auf 250 und 315.</li><li>Eine Kreisbewegung über 180 Grad reicht zur Auswahl.</li></ul></details><details ><summary><b>v1.6</b><span>Kompaktes Sternenmenü</span></summary><ul><li>Kleineres Menü, leicht transparente Tasten und eine ungedimmte Galaxie. Speed leuchtet grün.</li><li>Die Lasso-Linie verschwindet. Direktes Überstreichen und unsichtbares Einkreisen bleiben möglich.</li></ul></details><details ><summary><b>v1.5</b><span>Räume und Galaxien</span></summary><ul><li>Normale Gefechte mit dreistelligem Raumcode, bis zu acht Plätzen und KI. Internet, WLAN und gemeinsamer Bildschirm werden unterstützt.</li><li>Symmetrische Zufallskarten in fünf Größen, sechs KI-Stärken, einstellbare Sonderplanetendichte und Auswahlgrenze.</li><li>Neue Lobby und Menüeffekte. Das WLAN-Symbol kennzeichnet Speed. Ein Lasso ergänzt die Auswahl per Maus und Touch.</li></ul></details><details ><summary><b>v1.4</b><span>Kernkontrolle</span></summary><ul><li>Erstes Duell für zwei Spieler am gemeinsamen Bildschirm oder auf getrennten Geräten. Eine direkte Verbindung über Einladungs- und Antwortcode bringt beide ins Spiel.</li></ul></details><details ><summary><b>v1.3</b><span>Adminmodus und Neon-Symbole</span></summary><ul><li>Der Adminschalter öffnet alle Level. Fabrik, Verteidigung und Speed erhalten freie Leuchtsymbole. Der Zusatzring der Fabrik entfällt.</li><li>Drei Neonpfeile zeigen den Boost, ein Kreis die Restzeit. Sprengungen starten sofort mit Trümmern und Kamerawackeln.</li><li>Individuelle Grafikoptionen und stärkere Effekte auf Maximal.</li></ul></details><details ><summary><b>v1.2</b><span>Flugschule und Boost</span></summary><ul><li>Die spielbare Flugschule erklärt die Steuerung. Die Kampagne zeigt einzelne Planeten mit Vorschau, Wischen und Pfeiltasten.</li><li>Jeder Befehl entsendet 50 % der Schiffe. Die Prozentleiste entfällt. Das ursprüngliche Schiffsleuchten ist zurück. Die Grafikstufe lässt sich im Startmenü wählen.</li><li>Boost ersetzt Überladung. Eine Ladung zum Start, danach lädt die Sprengung eines eigenen Planeten den Boost auf. Neue Explosion und deutlichere Symbole für Spezialwelten.</li></ul></details><details ><summary><b>v1.1</b><span>Kontrollzentrum und neue Welten</span></summary><ul><li>Spielregeln, KI, Produktion, Flotten und Planeten während einer Pause ändern. Sektoren direkt im Training starten.</li><li>Überarbeitete Kampagnenauswahl und zehn neue Oberflächen. Eroberte Planeten übernehmen zu 50 % die Besitzerfarbe.</li><li>Fünf Grafikstufen, 20 % weniger Schiffsleuchten und weniger Rechenarbeit bei Pausen, verdecktem Fenster und Darstellung.</li></ul></details><details ><summary><b>v1.0</b><span>Erste spielbare Fassung</span></summary><ul><li>Die ursprüngliche Galaxie mit Kampagne und freiem Gefecht bildet die Grundlage der Hauptversion.</li></ul></details></dialog>
+<dialog id="nxLog" aria-labelledby="nxHeading"><header><div><small>NEXUS  /  v1.31</small><h2 id="nxHeading">Changelog</h2></div><form method="dialog"><button class="back" aria-label="Schließen" autofocus>×</button></form></header><details open><summary><b>v1.31</b><span>Teamgefechte</span></summary><ul><li>Der Gastgeber verteilt bis zu acht Menschen und Bots frei auf Teams A bis H.</li><li>Schicke Verbündeten Verstärkung. Ihr behaltet eure eigenen Planeten und gewinnt gemeinsam.</li></ul></details><details><summary><b>v1.30</b><span>Kampagnenbalance</span></summary><ul><li>Ab Level 5 nutzen Gegner den Boost. Ab Level 14 sprengen sie bedrohte Außenposten. Ab Level 21 planen sie Flächenschaden ein, ab Level 31 auch vorbeifliegende Flotten.</li><li>Startflotten und Produktionsboni wurden angepasst.</li></ul></details><details><summary><b>v1.29</b><span>Boost und KI</span></summary><ul><li>Der Boost erhöht die Produktion für 10 Sekunden auf 150 %.</li><li>Im freien Gefecht und Multiplayer nutzen Bots dieselbe Boost- und Sprenglogik. Medium lässt mehr Zeit zum Reagieren. Ab Hard können Bots gefährdete Außenposten sprengen.</li></ul></details><details><summary><b>v1.27</b><span>Lesbarkeit</span></summary><ul><li>Die Schiffszahlen sind etwas größer und die Sterne sitzen leicht höher.</li></ul></details><details><summary><b>v1.26</b><span>Planetenanzeige</span></summary><ul><li>Die Schiffszahl steht wieder unter dem Planeten. Die Sterne sitzen oben auf dem Ring.</li></ul></details><details><summary><b>v1.25</b><span>Schiffszahlen</span></summary><ul><li>Die weißen Ziffern mit schwarzer Kontur sitzen jetzt gleich groß am oberen Planetenrand. Der Hintergrund entfällt.</li></ul></details><details><summary><b>v1.24</b><span>Flottenanzeige</span></summary><ul><li>Alle Schiffszahlen sitzen in einheitlicher Größe auf dem oberen Planetenrand. Die Farbe der Umrandung zeigt die Zugehörigkeit.</li></ul></details><details><summary><b>v1.23</b><span>Ausbau und KI</span></summary><ul><li>Normal, Speed und Verteidigung produzieren 1,8 / 3 / 5,5 / 8,5 / 13 Schiffe pro Sekunde.</li><li>Fabriken produzieren 4 / 6 / 8,5 / 11 / 16,5. Die Kosten bleiben bei 25 / 50 / 80 / 180 Schiffen.</li><li>Bots wägen Ausbau gegen Expansion ab. Starke Gegner sparen auf sicheren Planeten und greifen ausgebaute Ziele gezielter an.</li></ul></details><details><summary><b>v1.22</b><span>Fabrikproduktion</span></summary><ul><li>Normale Planeten, Speed und Verteidigung produzieren 1,8 / 3 / 5 / 7,5 / 10 Schiffe pro Sekunde.</li><li>Fabriken produzieren 4 / 6 / 8 / 10 / 13 Schiffe pro Sekunde.</li><li>Die vier Upgrades kosten 25 / 50 / 80 / 180 Schiffe.</li></ul></details><details><summary><b>v1.21</b><span>Unbegrenzte Produktion</span></summary><ul><li>Alle Planetengrößen produzieren je nach Stufe 1,8 / 3 / 5 / 8 / 12 Schiffe pro Sekunde. Die vier Upgrades kosten 25 / 50 / 80 / 250 Schiffe.</li><li>Das Produktionslimit steigt von 75 auf 150 und entfällt mit dem zweiten Upgrade. Ab dann ist der Ring bei 300 Schiffen voll.</li><li>Kleinere, runde Schiffszahlen mit schwarzem Rand.</li></ul></details><details><summary><b>v1.20</b><span>Raumcodes</span></summary><ul><li>Drei Ziffern zum Beitreten. Auch führende Nullen zählen.</li><li>Ein leuchtendes Symbol mit drei Aufwärtspfeilen wertet die Auswahl auf.</li><li>Weiße Pixelziffern mit schwarzem Rand auf allen Planeten.</li></ul></details><details><summary><b>v1.19</b><span>Neutrale Welten</span></summary><ul><li>Nahe Startziele bleiben günstig. Weiter entfernte Planeten haben oft mehr Schiffe. Ab Level 15 auch in der Kampagne.</li><li>Sechs Stufen für neutrale Besatzungen im freien Gefecht und Multiplayer.</li><li>Über dem Produktionslimit bleiben alle Schiffe erhalten. Sterne erscheinen ab Stufe 2. Kleine Planeten zeigen größere Zahlen.</li></ul></details><details><summary><b>v1.18</b><span>Klare Zahlen</span></summary><ul><li>Weiße Schiffszahlen in schlichter Schrift auf den Planeten. Die Sterne haben einen kräftigeren schwarzen Rand und eine feine weiße Kontur.</li></ul></details><details><summary><b>v1.17</b><span>Gravur</span></summary><ul><li>Schiffszahlen sind in die Planetenoberfläche eingelassen. Aufrechte Sterne auf dem Außenring zeigen die Stufe.</li><li>Der Boost zeigt Restzeit und einen leuchtenden Zeiger. Die Vorschau zeigt Verluste an Schiffen und Stufen.</li></ul></details><details><summary><b>v1.16</b><span>Sternenflotten</span></summary><ul><li>Doppeltippe ins Leere für die Gruppenauswahl. Haben alle genug Schiffe, kannst du sie gemeinsam ausbauen.</li><li>Sterne zeigen die Stufe. Die Schiffszahlen haben eigene Ziffern.</li><li>Zum Vorschauen den Finger auf der Welt halten oder die Maus darüber bewegen. Tippe daneben, um das Aufladen abzubrechen.</li><li>Fünf Tempostufen von 0,5× bis 3×. Neue Taktiken im freien Gefecht und Multiplayer – Assassine, Imperator, Konter und Geier.</li></ul></details><details><summary><b>v1.15</b><span>Schockwelle</span></summary><ul><li>Sprengungen kosten gegnerische Welten im Kern 80 % ihrer Schiffe und eine Stufe, im Außenring 35 % der Schiffe.</li><li>Alle Flotten im Kern und alle Flotten mit Kurs auf die gesprengte Welt verglühen.</li><li>Der Boost lässt sich nach drei Sekunden wieder aufladen.</li><li>Schiffszahlen leuchten direkt auf den Planeten. Ein Upgrade hebt die Auswahl der Welt auf.</li></ul></details><details><summary><b>v1.14</b><span>Online-Räume</span></summary><ul><li>Vier Buchstaben verbinden bis zu acht Spieler über einen gemeinsamen Raumserver. Ihr könnt aus verschiedenen WLANs oder über Mobilfunk beitreten.</li><li>Im Serverbetrieb versucht Nexus bei kurzen Unterbrechungen, deinen Platz wiederherzustellen. Bleibt der Gastgeber offline, endet die Partie.</li><li>Der separate WLAN-Modus behält seine drei Ziffern. Spielen am selben Bildschirm bleibt offline möglich.</li></ul></details><details><summary><b>v1.13</b><span>Versionsverlauf</span></summary><ul><li>Die aktuelle Version steht oben links im Startmenü. Das Changelog ist über die Versionsnummer und die Einstellungen erreichbar.</li></ul></details><details ><summary><b>v1.12</b><span>Bosskampf zurückgenommen</span></summary><ul><li>Der Testmodus wurde entfernt. Die Fassung mit individueller KI ist wiederhergestellt.</li></ul></details><details ><summary><b>v1.11</b><span>Bosskampf · Testfassung</span></summary><ul><li>Zehn Mutterschiff-Stufen für Solo und Koop mit bis zu fünf Spielern. Karten und Trefferpunkte skalierten mit der Gruppe. Angriffswarnungen, Kernfenster und Bestzeiten wurden getestet.</li></ul></details><details ><summary><b>v1.10</b><span>Individuelle KI</span></summary><ul><li>Im freien Gefecht und als Gastgeber im Multiplayer für jeden Bot Stärke und Taktik separat wählen. Gäste sehen die Auswahl.</li><li>Blitz, Industrie, Bastion, Belagerung oder Zufällig ergeben mit sechs Stärken 30 Kombinationen.</li></ul></details><details ><summary><b>v1.9</b><span>Direkte Flottensteuerung</span></summary><ul><li>Die Kreiserkennung wurde vollständig entfernt. Antippen, Ziehen und Überstreichen bleiben erhalten.</li></ul></details><details ><summary><b>v1.8</b><span>Zwei Kampagnen</span></summary><ul><li>40 Level in zwei Kampagnen. Zwei Schalter springen mit Animation zwischen ihnen. Ab Level 14 warten neue Karten, Startvorteile für Gegner und vier spezialisierte KI-Taktiken.</li><li>Gleiche Zielvorschau, Flugbahnen, Kollisionen und Landungen im Einzelspieler und Multiplayer. Keine Befehlssperre mehr. Zwischen Netzwerkupdates bewegen sich Flotten weiter.</li><li>Alternativ zur Symmetrie gibt es Zufallskarten mit geprüften Startchancen. Der Ton startet ausgeschaltet.</li></ul></details><details ><summary><b>v1.7</b><span>Ausbau bis Stufe 5</span></summary><ul><li>Der neue Ausbauknopf zeigt Preis und Fortschritt. Die vier Upgrades kosten 25, 50, 100 und 250 Schiffe.</li><li>Stufe 4 und 5 liefern jeweils zusätzlich 0,9 Schiffe pro Sekunde. Die Mindestkapazität steigt auf 250 und 315.</li><li>Eine Kreisbewegung über 180 Grad reicht zur Auswahl.</li></ul></details><details ><summary><b>v1.6</b><span>Kompaktes Sternenmenü</span></summary><ul><li>Kleineres Menü, leicht transparente Tasten und eine ungedimmte Galaxie. Speed leuchtet grün.</li><li>Die Lasso-Linie verschwindet. Direktes Überstreichen und unsichtbares Einkreisen bleiben möglich.</li></ul></details><details ><summary><b>v1.5</b><span>Räume und Galaxien</span></summary><ul><li>Normale Gefechte mit dreistelligem Raumcode, bis zu acht Plätzen und KI. Internet, WLAN und gemeinsamer Bildschirm werden unterstützt.</li><li>Symmetrische Zufallskarten in fünf Größen, sechs KI-Stärken, einstellbare Sonderplanetendichte und Auswahlgrenze.</li><li>Neue Lobby und Menüeffekte. Das WLAN-Symbol kennzeichnet Speed. Ein Lasso ergänzt die Auswahl per Maus und Touch.</li></ul></details><details ><summary><b>v1.4</b><span>Kernkontrolle</span></summary><ul><li>Erstes Duell für zwei Spieler am gemeinsamen Bildschirm oder auf getrennten Geräten. Eine direkte Verbindung über Einladungs- und Antwortcode bringt beide ins Spiel.</li></ul></details><details ><summary><b>v1.3</b><span>Adminmodus und Neon-Symbole</span></summary><ul><li>Der Adminschalter öffnet alle Level. Fabrik, Verteidigung und Speed erhalten freie Leuchtsymbole. Der Zusatzring der Fabrik entfällt.</li><li>Drei Neonpfeile zeigen den Boost, ein Kreis die Restzeit. Sprengungen starten sofort mit Trümmern und Kamerawackeln.</li><li>Individuelle Grafikoptionen und stärkere Effekte auf Maximal.</li></ul></details><details ><summary><b>v1.2</b><span>Flugschule und Boost</span></summary><ul><li>Die spielbare Flugschule erklärt die Steuerung. Die Kampagne zeigt einzelne Planeten mit Vorschau, Wischen und Pfeiltasten.</li><li>Jeder Befehl entsendet 50 % der Schiffe. Die Prozentleiste entfällt. Das ursprüngliche Schiffsleuchten ist zurück. Die Grafikstufe lässt sich im Startmenü wählen.</li><li>Boost ersetzt Überladung. Eine Ladung zum Start, danach lädt die Sprengung eines eigenen Planeten den Boost auf. Neue Explosion und deutlichere Symbole für Spezialwelten.</li></ul></details><details ><summary><b>v1.1</b><span>Kontrollzentrum und neue Welten</span></summary><ul><li>Spielregeln, KI, Produktion, Flotten und Planeten während einer Pause ändern. Sektoren direkt im Training starten.</li><li>Überarbeitete Kampagnenauswahl und zehn neue Oberflächen. Eroberte Planeten übernehmen zu 50 % die Besitzerfarbe.</li><li>Fünf Grafikstufen, 20 % weniger Schiffsleuchten und weniger Rechenarbeit bei Pausen, verdecktem Fenster und Darstellung.</li></ul></details><details ><summary><b>v1.0</b><span>Erste spielbare Fassung</span></summary><ul><li>Die ursprüngliche Galaxie mit Kampagne und freiem Gefecht bildet die Grundlage der Hauptversion.</li></ul></details></dialog>
 <script>
 (()=>{
  const log=document.getElementById("nxLog");
@@ -6082,7 +6105,7 @@ function drawBlastPreview(){
   blastWave(n,0,true,true);
   xe.save();xe.textAlign="center";xe.textBaseline="middle";xe.lineJoin="round";
   for(const p of X.nodes){
-   if(!p.owner||p.owner===n.owner)continue;
+   if(!p.owner||allied(duel?.sim||X,p.owner,n.owner))continue;
    const d=Math.hypot(n.x-p.x,n.y-p.y);if(d>2*blastCore)continue;
    const core=d<=blastCore,loss=Math.floor(p.ships)-Math.floor(p.ships*(core?.2:.65));
    const text="−"+loss+(core&&p.level>1?"  −1★":"");
@@ -6245,11 +6268,17 @@ function worldCount(t){
  const size=Math.round(Al(t.sr*.55,12,19)*1.12*2)*.5;
  const digits=String(Math.floor(t.ships));
  xe.font="800 "+size+"px -apple-system,system-ui,sans-serif";
- const w=measureLabel(size,digits)+size*.9,h=size*1.45,y=t.sy+t.sr*.95+4;
+ const team=t.owner&&duel?.sim.teams?.[t.owner],pad=team?size*1.05:0;
+ const w=measureLabel(size,digits)+size*.9+pad,h=size*1.45,y=t.sy+t.sr*.95+4;
  Sx(t.sx-w/2,y,w,h,h/2);
  xe.fillStyle="rgba(4,7,20,.78)";xe.fill();
  xe.lineWidth=1.5;xe.strokeStyle=t.owner?ai[t.owner]:"rgba(150,155,180,.6)";xe.stroke();
- xe.fillStyle=t.owner?"#fff":"#c9cce0";xe.fillText(digits,t.sx,y+h/2+.5);
+ xe.fillStyle=t.owner?"#fff":"#c9cce0";xe.fillText(digits,t.sx+pad/2,y+h/2+.5);
+ if(team){
+  const x=t.sx-w/2+size*.7;
+  xe.beginPath();xe.arc(x,y+h/2,size*.55,0,Math.PI*2);xe.fillStyle=ai[team];xe.fill();
+  xe.fillStyle="#050c20";xe.font="900 "+Math.round(size*.8)+"px system-ui";xe.fillText(teamLetter(team),x,y+h/2+.4)
+ }
  let top=t.sy-t.sr;
  if(!t.owner||t.level<2)return top;
  const sprite=starSprite(t.level===5?"#ffbb22":ai[t.owner]);
@@ -6539,7 +6568,7 @@ Z_.addEventListener("webglcontextrestored",wake);
 // Base costs and unboosted rates for campaign, local and network matches.
 const tierPrices=[0,25,50,80,180,0],tierProduction=[0,1.8,3,5.5,8.5,13],factoryProduction=[0,4,6,8.5,11,16.5];
 // Select one safe investment. Hold back at most one source, never the only base.
-function investment(mine,worlds,role,k,available,threat,local){
+function investment(mine,worlds,role,k,available,threat,local,sim){
  if(mine.length<2||local&&!rules.upgrade)return null;
  const factory=local?rules.factory:1;
  const expanding=worlds.some(n=>!n.owner&&!n.off)&&mine.length<Math.max(3,worlds.length*.32);
@@ -6552,7 +6581,7 @@ function investment(mine,worlds,role,k,available,threat,local){
   const wait=Math.max(0,price+reserve-cash)/Math.max(.01,rate);
   if(wait>0&&(k<3||mine.length<3||expanding||wait>(role==="F"?5:3)))continue;
   if(expanding&&n.level>1&&role!=="F")continue;
-  const nearest=worlds.reduce((d,p)=>p.owner&&p.owner!==n.owner&&!p.off?Math.min(d,Math.hypot(n.x-p.x,n.y-p.y)):d,Infinity);
+  const nearest=worlds.reduce((d,p)=>p.owner&&!(sim?allied(sim,p.owner,n.owner):p.owner===n.owner)&&!p.off?Math.min(d,Math.hypot(n.x-p.x,n.y-p.y)):d,Infinity);
   if(nearest<220&&cash<price+reserve+10&&n.level>1)continue;
   const weight=(n.type==="factory"&&role==="F"?1.55:role==="W"&&n.type==="fortress"?1.4:1);
   const score=weight*gain/(price+wait*rate)*(nearest<240?.72:1)*(wait? .65:1);
@@ -6712,6 +6741,7 @@ function scatterMap(nodes,width,count,random,seed,stock){
 const tacticOptions=["Zufällig","Blitz","Industrie","Bastion","Belagerung","Assassine","Imperator","Konter","Geier"];
 const freshPilot=()=>({strength:2,tactic:0});
 function validPilot(p){
+ if(p.team!==undefined&&(!Number.isInteger(p.team)||p.team<1||p.team>8))return false;
  return !p.bot||(Number.isInteger(p.strength)&&p.strength>=0&&p.strength<=5&&Number.isInteger(p.tactic)&&p.tactic>=0&&p.tactic<tacticOptions.length)
 }
 function pilotConfig(p,o,seed,base=2){
@@ -6772,7 +6802,7 @@ function roomRand(seed){
  return ()=>{state=(state+0x6d2b79f5)|0;let v=Math.imul(state^(state>>>15),1|state);v^=v+Math.imul(v^(v>>>7),61|v);return ((v^(v>>>14))>>>0)/4294967296}
 }
 function validOpts(o){
- return o&&[1,2,3,4,5,6].includes(o.stock??3)&&[0,1].includes(o.shape??0)&&[["size",4],["strength",5],["special",3],["limit",64]].every(([k,v])=>Number.isInteger(o[k])&&o[k]>=0&&o[k]<=v)
+ return o&&(o.teams===undefined||typeof o.teams==="boolean")&&[1,2,3,4,5,6].includes(o.stock??3)&&[0,1].includes(o.shape??0)&&[["size",4],["strength",5],["special",3],["limit",64]].every(([k,v])=>Number.isInteger(o[k])&&o[k]>=0&&o[k]<=v)
 }
 function mapCount(count,size){return count*Math.max(4+size,Math.round([12,20,30,44,60][size]/count))}
 function roomGalaxy(count,opt,seed){
@@ -6866,10 +6896,15 @@ function roomGalaxy(count,opt,seed){
  }
  return {width,nodes,edges}
 }
+function teamLetter(id){return "ABCDEFGH"[id-1]}
+function allied(s,a,b){return a===b||!!(a&&b&&s.teams&&s.teams[a]===s.teams[b])}
+function readyTeams(opt,seats){
+ return !opt.teams||seats.every(p=>Number.isInteger(p.team)&&p.team>=1&&p.team<=8)&&new Set(seats.map(p=>p.team)).size>1
+}
 function roomMake(spec){
  const {seed,opt,seats}=spec,rand=roomRand(seed^74431);
  const count=seats.length,colors=Array.from({length:count},(_,i)=>i+1),zeros=()=>Array(count+1).fill(0);
- return {...(spec.map||roomGalaxy(count,opt,seed)),seed,opt,count,colors,step:0,fleets:[],serial:0,
+ return {...(spec.map||roomGalaxy(count,opt,seed)),seed,opt,count,colors,teams:opt.teams?[0,...seats.map(p=>p.team)]:null,step:0,fleets:[],serial:0,
   boost:[null,...colors.map(()=>({ready:true,left:0,total:0}))],winner:0,sent:zeros(),captures:zeros(),limits:zeros(),
   bots:colors.filter(i=>seats[i-1].bot).map(o=>pilotConfig(seats[o-1],o,seed,opt.strength)),rand}
 }
@@ -6877,14 +6912,14 @@ const blastCore=150;
 function blastDamage(s,n,team){
  const distance=p=>Math.hypot(n.x-p.x,n.y-p.y);
  for(const p of s.nodes){
-  if(p.off||!p.owner||p.owner===team)continue;
+  if(p.off||!p.owner||allied(s,p.owner,team))continue;
   const d=distance(p);
   if(d>2*blastCore)continue;
   p.ships*=d<=blastCore?.20:.65;
   if(d<=blastCore)p.level=Math.max(1,p.level-1);
   p.flash=1
  }
- s.fleets=s.fleets.filter(f=>f.to!==n&&f.to!==n.id&&distance(f)>blastCore)
+ s.fleets=s.fleets.filter(f=>f.to!==n&&f.to!==n.id&&(distance(f)>blastCore||s.teams&&f.owner!==team&&allied(s,team,f.owner)))
 }
 function roomOrder(s,owner,order){
  if(s.winner||!Number.isInteger(owner)||owner<1||owner>s.count||!Array.isArray(order)||order.length>3)return false;
@@ -6937,7 +6972,7 @@ function botTurn(s,bot){
  if(k===0&&rand()<.25)return;
  const incoming=new Map(),foes=new Map();
  for(const f of s.fleets){
-   const store=f.owner===o?incoming:foes;store.set(f.to,(store.get(f.to)||0)+f.n)
+   const store=allied(s,f.owner,o)?incoming:foes;store.set(f.to,(store.get(f.to)||0)+f.n)
  }
  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),pressure=n=>(foes.get(n.id)||0)-(incoming.get(n.id)||0);
  const specialized="AIKG".includes(role);
@@ -6965,7 +7000,7 @@ function botTurn(s,bot){
     const loss=pressure(p)-p.ships*(p.type==="fortress"?1.6:1);
     let value=loss-7*tierRate(p);
     if(k>=3){
-     for(const q of worlds)if(q.owner&&q.owner!==o){
+     for(const q of worlds)if(q.owner&&!allied(s,q.owner,o)){
       const d=dist(q,p);value+=q.ships*(d<=150?.8:d<=300?.35:0)
      }
      if(k===5)for(const f of s.fleets)if(f.to!==p.id&&dist(f,p)<=150)value+=f.owner===o?-f.n:f.n;
@@ -6976,17 +7011,20 @@ function botTurn(s,bot){
  }
  const sources=mine.filter(n=>n.ships>(k<3?10:4)&&(k<3||pressure(n)<n.ships*.65));
  if(k>=2||strategy==="W"||strategy==="K"&&k>=2){
-   const threatened=mine.filter(n=>pressure(n)>n.ships*.8).sort((a,b)=>pressure(b)-pressure(a))[0];
+   const urgent=n=>pressure(n)>n.ships*(n.type==="fortress"?1.6:1)*.8;
+   const byThreat=(a,b)=>pressure(b)-pressure(a);
+   const threatened=mine.filter(urgent).sort(byThreat)[0]||
+    (s.teams&&worlds.filter(n=>n.owner!==o&&allied(s,n.owner,o)&&urgent(n)).sort(byThreat)[0]);
    if(threatened){
      
-     const near=sources.filter(n=>n!==threatened&&n.ships>14&&dist(n,threatened)<460).sort((a,b)=>dist(a,threatened)-dist(b,threatened));
+     const near=sources.filter(n=>n!==threatened&&n.ships>14&&(threatened.owner===o||pressure(n)<=0&&n.ships>22)&&dist(n,threatened)<460).sort((a,b)=>dist(a,threatened)-dist(b,threatened));
      if(near.length&&use(["send",near.slice(0,Math.min(s.opt.limit||3,Math.max(1,k-2+(role==="W"?2:0)))).map(n=>n.id),threatened.id]))return
    }
  }
  if(b.ready&&mine.length>=(k<2?3:2)&&mine.some(n=>n.ships<30)&&
     (k>=3||rand()<[.1,.24,.45][k])&&use(["boost"])&&k<3)return;
  if(!sources.length)return;
- const plan=investment(mine,worlds,strategy,k,n=>n.ships,n=>foes.get(n.id)||0,s.local);
+ const plan=investment(mine,worlds,strategy,k,n=>n.ships,n=>foes.get(n.id)||0,s.local,s);
  if(plan&&rand()<Math.min(1,[.025,.12,.32,.46,.74,.96][k]*(strategy==="F"?1.6:strategy==="R"?.7:1))){
    if(plan.save||use(["up",plan.n.id])){
     const at=sources.indexOf(plan.n);
@@ -6996,7 +7034,7 @@ function botTurn(s,bot){
  }
  let high=-Infinity,best=null;const late=(s.local?X.time:s.step/matchRate)>75||!worlds.some(q=>!q.owner);
  for(const n of worlds){
-   if(n.owner===o)continue;
+   if(allied(s,n.owner,o))continue;
    const near=sources.map(p=>({p,t:Math.max(0,dist(n,p)-n.r-p.r)/(s.local?kd*rules.flight*(p.type==="relay"?rules.relay:1):p.type==="relay"?136:80)})).sort((a,b)=>a.t-b.t);
    const max=Math.min(near.length,s.opt.limit||64,(late&&k>=1?7:[1,2,3,4,5,7][k])+(role==="S"&&k>=2?1:0));
    let total=0;const ids=[];
@@ -7045,20 +7083,22 @@ function roomTick(s){
    if(!f.n)continue;
    const dest=s.nodes[f.to];
    if(flyFleet(f,dest,.5/matchRate)){
-    if(landFleet(dest,f.owner,f.n,dest.type==="fortress"?1.6:1))s.captures[f.owner]++;
+    if(dest.owner!==f.owner&&allied(s,dest.owner,f.owner))dest.ships+=f.n;
+    else if(landFleet(dest,f.owner,f.n,dest.type==="fortress"?1.6:1))s.captures[f.owner]++;
     f.n=0
    }
   }
   for(let i=0;i<fleets.length;i++){
    const a=fleets[i];if(!a.n)continue;
-   for(let j=i+1;j<fleets.length&&a.n;j++)if(fleets[j].n)clashFleet(a,fleets[j])
+   for(let j=i+1;j<fleets.length&&a.n;j++)if(fleets[j].n&&!allied(s,a.owner,fleets[j].owner))clashFleet(a,fleets[j])
   }
  }
  if(fleets.some(f=>!f.n))s.fleets=fleets.filter(f=>f.n);
  const alive=new Set();
  for(const n of s.nodes)if(n.owner)alive.add(n.owner);
  for(const f of s.fleets)alive.add(f.owner);
- if(alive.size<=1)s.winner=alive.values().next().value||9
+ const survivor=alive.values().next().value;
+ if(alive.size<=1||s.teams&&[...alive].every(o=>allied(s,survivor,o)))s.winner=survivor||9
 }
 function packRoom(s){
  return {step:s.step,boost:s.boost.slice(1).map(b=>[+b.ready,b.left,b.total]),
@@ -7090,7 +7130,7 @@ function validGalaxy(g,count,size){
 }
 function legalSpec(m){
  return !!m&&Number.isSafeInteger(m.seed)&&validOpts(m.opt)&&Array.isArray(m.seats)&&m.seats.length>=2&&m.seats.length<=8&&(!m.map||validGalaxy(m.map,m.seats.length,m.opt.size))&&
- m.seats.every(p=>p&&typeof p.id==="string"&&p.id.length<64&&typeof p.name==="string"&&p.name.length<=24&&typeof p.bot==="boolean"&&validPilot(p))&&new Set(m.seats.map(p=>p.id)).size===m.seats.length
+ m.seats.every(p=>p&&typeof p.id==="string"&&p.id.length<64&&typeof p.name==="string"&&p.name.length<=24&&typeof p.bot==="boolean"&&validPilot(p))&&new Set(m.seats.map(p=>p.id)).size===m.seats.length&&readyTeams(m.opt,m.seats)
 }
 function enterMatch(spec){
  if(!room||!legalSpec(spec)||duel&&!duel.done)return;
@@ -7109,14 +7149,15 @@ function enterMatch(spec){
   button.style.color=ai[o];button.setAttribute("aria-label","Boost · "+spec.seats[o-1].name);
   button.onclick=()=>useSideBoost(o);visD(id,id!=="leftBoost"||localTwo)
  }
- txtD("myName",localTwo?"Lokal":spec.seats[side-1].name);
+ const tag=o=>teamLetter(sim.teams[o]);
+ txtD("myName",sim.teams?(localTwo?"1 · "+tag(1)+"   2 · "+tag(2):"Team "+tag(side)):localTwo?"Lokal":spec.seats[side-1].name);
  elD("myName").style.setProperty("--team",ai[side]);
  elD("dTrack").innerHTML=sim.colors.map(o=>'<i style="background:'+ai[o]+'"></i>').join("");
  elD("rankList").replaceChildren();
  for(const o of sim.colors){
    const line=document.createElement("div");line.style.setProperty("--team",ai[o]);
    line.innerHTML='<i></i><span></span><b></b><small></small>';
-   line.children[1].textContent=spec.seats[o-1].name;
+   line.children[1].textContent=(sim.teams?tag(o)+" · ":"")+spec.seats[o-1].name;
    line.id="rank"+o;elD("rankList").append(line)
  }
  d.readyDeadline=performance.now()+9000;d.launched=performance.now();
@@ -7254,10 +7295,14 @@ function renderDuelHud(){
  for(const n of X.nodes)if(n.owner){owned[n.owner]++;scores[n.owner]+=n.ships}
  for(const f of X.fleets)scores[f.owner]+=f.n;
  const sum=scores.reduce((a,b)=>a+b,0)||1;
- const rank=d.sim.colors.slice().sort((a,b)=>scores[b]-scores[a]);
+ const teams=d.sim.teams,totals=Array(9).fill(0);
+ if(teams)for(const o of d.sim.colors)totals[teams[o]]+=scores[o];
+ const rank=d.sim.colors.slice().sort((a,b)=>(teams&&(totals[teams[b]]-totals[teams[a]]||teams[a]-teams[b]))||scores[b]-scores[a]);
  for(const o of d.sim.colors){
    const b=s.boost[o-1],on=b[1]>0;
-   elD("dTrack").children[o-1].style.width=(scores[o]/sum*100).toFixed(2)+"%";
+   const bar=elD("dTrack").children[o-1];
+   if(teams){bar.style.background=ai[teams[o]];bar.style.order=teams[o]}
+   bar.style.width=(scores[o]/sum*100).toFixed(2)+"%";
    const entry=elD("rank"+o);
    entry.style.order=rank.indexOf(o);entry.classList.toggle("lost",!owned[o]&&!scores[o]);
    if(entry.children[2].textContent!==String(owned[o]))entry.children[2].textContent=owned[o];
@@ -7274,18 +7319,18 @@ function renderDuelHud(){
  if(waiting)txtD("duelCount",d.frozen?"Pausiert":d.waiting?"Synchronisieren":Math.ceil(d.count));
  if(performance.now()>d.screenNote){
    const picked=d.players.reduce((v,o)=>v+d.sel[o].size,0);
-   txtD("duelNote",d.count>0?(d.localTwo?"Blau gegen Rot":d.spec.seats[d.side-1].name):picked?picked+" ausgewählt":!d.localTwo&&!scores[d.side]&&!owned[d.side]?"Zuschauermodus":"")
+   txtD("duelNote",d.count>0?(teams?(d.localTwo?"Team "+teamLetter(teams[1])+" · Team "+teamLetter(teams[2]):"Team "+teamLetter(teams[d.side])):d.localTwo?"Blau gegen Rot":d.spec.seats[d.side-1].name):picked?picked+" ausgewählt":!d.localTwo&&!scores[d.side]&&!owned[d.side]?"Zuschauermodus":"")
  }
 }
 function endRound(s){
  const d=duel;if(!d||d.done)return;
  d.done=true;d.menu=false;d.pointers.clear();
  const winner=d.spec.seats[s.winner-1];
- if(d.players.includes(s.winner))wi.win();else wi.defeat();
+ if(winner&&d.players.some(o=>allied(d.sim,o,s.winner)))wi.win();else wi.defeat();
  visD("duelHUD",false);Ai("#duelEnd");
  txtD("overTag","GEFECHT BEENDET");
- txtD("duelVerdict",winner?winner.name+" gewinnt":"Unentschieden");
- elD("duelVerdict").style.color=winner?ai[s.winner]:"#fff";
+ txtD("duelVerdict",winner?(d.sim.teams?"Team "+teamLetter(d.sim.teams[s.winner]):winner.name)+" gewinnt":"Unentschieden");
+ elD("duelVerdict").style.color=winner?ai[d.sim.teams?.[s.winner]||s.winner]:"#fff";
  txtD("duelDetail",hh(s.step/30)+" min  ·  "+s.captures[d.side]+" Eroberungen  ·  "+s.sent[d.side]+" Schiffe entsandt");
  visD("duelNext",true);txtD("duelNext","Zur Lobby");
  txtD("duelExit","Hauptmenü");wake()
@@ -7323,7 +7368,7 @@ elD("roomScores").onclick=()=>elD("rankPane").classList.toggle("hidden");
 
 // Multiplayer. Room addresses are short invitations, not passwords.
 let room=null,peerLoader=null;
-const roomVersion="nx-room-c48",lanEntry=location.pathname==="/Nexus-WLAN.html"&&/^https?:$/.test(location.protocol);
+const roomVersion="nx-room-c49",lanEntry=location.pathname==="/Nexus-WLAN.html"&&/^https?:$/.test(location.protocol);
 function newKey(){return Array.from(crypto.getRandomValues(new Uint8Array(12)),n=>n.toString(16).padStart(2,"0")).join("")}
 function randomCode(){return String(crypto.getRandomValues(new Uint32Array(1))[0]%1000).padStart(3,"0")}
 function callSign(v){return String(v||"").replace(/[\x00-\x1f\x7f<>\u202a-\u202e\u2066-\u2069]/g,"").trim().slice(0,16)||"Pilot"}
@@ -7824,20 +7869,48 @@ elD("secondHuman").onclick=()=>{
  else if(room.seats.length<8)room.seats.splice(1,0,{id:"second",name:"Spieler 2",bot:false});
  updateRoom()
 };
+elD("teamMode").onclick=()=>{
+ if(!room?.host||room.running)return;
+ room.opt.teams=!room.opt.teams;
+ updateRoom()
+};
+function teamField(r,p,row){
+ if(!r.opt.teams)return;
+ const field=document.createElement("select");
+ field.className="teamField";field.disabled=!r.host;
+ field.setAttribute("aria-label",p.name+" · Team");
+ for(let i=1;i<=8;i++)field.add(new Option(teamLetter(i),i));
+ field.value=String(p.team);field.style.setProperty("--squad",ai[p.team]);
+ field.onchange=()=>{
+  if(room!==r||!r.host||r.running||!r.seats.includes(p))return;
+  p.team=Number(field.value);updateRoom()
+ };
+ row.append(field)
+}
 function refreshLobby(){
  if(!room||duel)return;
  const r=room,num=r.seats.length,local=r.kind==="screen",two=r.seats[1]?.id==="second",total=mapCount(Math.max(2,num),r.opt.size);
  elD("arena").classList.add("wide");visD("pit",false);visD("lobby",true);visD("bayTitle",local);visD("shareCode",!local);
  txtD("waitState",local?"Lokal":"Raumcode");txtD("shareCode",r.code);txtD("bayTitle","Gefecht");
+ const active=!!r.opt.teams;
+ if(active&&r.host)for(const p of r.seats)if(!p.team){
+  const counts=Array(9).fill(0);
+  for(const other of r.seats)if(other.team)counts[other.team]++;
+  const choices=counts.filter(Boolean).length<2?[1,2]:[1,2,3,4,5,6,7,8].filter(t=>counts[t]);
+  p.team=choices.sort((a,b)=>counts[a]-counts[b])[0]
+ }
+ const mode=elD("teamMode");mode.disabled=!r.host;mode.setAttribute("aria-checked",String(active));
+ elD("lobby").classList.toggle("squads",active);
+ txtD("teamSummary",active?[...new Set(r.seats.map(p=>p.team))].sort().map(t=>teamLetter(t)+" · "+r.seats.filter(p=>p.team===t).length).join("   "):"Jeder gegen jeden");
  txtD("occupancy","Spieler  ·  "+num+"/8");txtD("nodeCount",total+" Planeten");
  visD("botControl",r.host);elD("minusBot").disabled=!r.seats.at(-1)?.bot;elD("plusBot").disabled=num>=8;
  visD("secondHuman",local);txtD("secondHuman",two?"Spieler 2 entfernen":"+ Spieler 2");elD("secondHuman").disabled=!two&&num>=8;
  visD("pilotHead",r.seats.some(p=>p.bot));const grid=elD("seatGrid");grid.replaceChildren();
  for(let i=0;i<8;i++){
-   const p=r.seats[i],li=document.createElement("div");if(p?.bot){grid.append(pilotRow(p,p.name,i+1,true));continue}li.className=p?"slot":"slot vacant";
+   const p=r.seats[i],li=document.createElement("div");if(p?.bot){const row=pilotRow(p,p.name,i+1,true);teamField(r,p,row);grid.append(row);continue}li.className=p?"slot":"slot vacant";
    li.style.setProperty("--team",p?ai[i+1]:"#8191b2");li.innerHTML="<i></i><b></b><small></small>";
    li.children[1].textContent=p?p.name:"Frei";li.children[2].textContent=p?p.bot?"KI":p.id===r.me?"Du":i===0?"Host":"":String(i+1).padStart(2,"0");
-   grid.append(li)
+   if(p)teamField(r,p,li);grid.append(li)
  }
  elD("maxSel").max=total;
  if(r.host&&r.opt.limit>total)r.opt.limit=total;
@@ -7845,11 +7918,12 @@ function refreshLobby(){
  stockLabel("roomStock",r.opt.stock??3);
  txtD("limitText",r.opt.limit||"Unbegrenzt");
  elD("maxSel").setAttribute("aria-valuetext",elD("limitText").textContent);
- elD("launchRoom").disabled=!r.host||num<2;
- txtD("launchRoom",r.host?num>=2?"Gefecht starten":"Warte auf Mitspieler":"Warte auf den Gastgeber")
+ const ready=readyTeams(r.opt,r.seats);
+ elD("launchRoom").disabled=!r.host||num<2||!ready;
+ txtD("launchRoom",r.host?num>=2?ready?active?"Teamgefecht starten":"Gefecht starten":"Mindestens zwei Teams":"Warte auf Mitspieler":"Warte auf den Gastgeber")
 }
 elD("launchRoom").onclick=()=>{
- if(!room?.host||room.running||room.seats.length<2)return;
+ if(!room?.host||room.running||room.seats.length<2||!readyTeams(room.opt,room.seats))return;
  Vd();
  const spec={seed:crypto.getRandomValues(new Uint32Array(1))[0],opt:{...room.opt},seats:room.seats.map(p=>({...p}))};
  room.unloaded=new Set(room.seats.filter(s=>!s.bot&&s.id!==room.me&&s.id!=="second").map(t=>t.id));
