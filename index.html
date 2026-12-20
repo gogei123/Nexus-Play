@@ -1949,6 +1949,10 @@ body #dock152 .info154{left:auto;right:0;width:34%;font-size:clamp(12px,1.8vh,16
 body #dock152 .info154:after{inset:auto;width:1.32em;aspect-ratio:1}
 body #dock152 .roll152 svg{height:68%;width:70%;color:#e1f7ff}
 body #dock152 .roll152:active,body #dock152 .info154:active{background:#3562a6}
+body #dock152 .purse152:disabled{opacity:1;pointer-events:none;filter:none}
+body #dock152 button.purse152:enabled{pointer-events:auto;cursor:pointer;touch-action:manipulation;border-color:#ffc962;color:#fff4cc;box-shadow:0 0 11px #ffaa364d,inset 0 0 10px #ffc14a36;min-height:34px;padding-inline:4px;gap:3px}
+body #dock152 button.purse152:enabled::after{content:attr(data-sale);color:#ffdc81;font-size:.7em}
+body #dock152 button.purse152:enabled{font-size:clamp(10px,calc(var(--cw)*.12),18px)}
 body #dock152 .purse152{box-sizing:border-box;min-width:0;max-width:100%;font-size:clamp(15px,min(2.6vh,2.7vw),23px);padding:3px 11px 3px 4px;color:#fff;box-shadow:0 3px 14px #0009,inset 0 0 8px #466eaa5e;font-variant-numeric:tabular-nums}
 body #dock152 .hand152.accept152 .purse152{color:#ffe28c;border-color:#ffc648;box-shadow:0 0 14px #ffae3377;white-space:nowrap}
 body #dock152 .prompt152,body #hud.orbit155~#dock152 .prompt152{position:fixed;inset:auto max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) auto;transform:none;width:max-content;max-width:min(360px,calc(100vw - var(--cw) - 48px));font-size:14px;line-height:1.4;padding:4px;gap:5px;border-radius:19px;pointer-events:auto}
@@ -1983,6 +1987,10 @@ body #duelHUD:has(#leftBoost:not(.hidden)) #batchB{left:56%!important}
 body #hud.academy.orbit155{--rail156:calc(clamp(90px,min(18vw,19vh),160px) + 22px);--radioWidth:min(510px,100vw - var(--rail156) - 16px);--radioLeft:max(var(--rail156),50vw - 255px);--figure:min(146px,18vw)}
 body #dock152 .funds156 .purse152{font-size:clamp(11px,calc(var(--cw)*.12),18px);padding-right:5px}
 body #dock152 .face152 .coin152{position:static}
+body #dock152 .slot152.deal158 .face152 .coin152{filter:drop-shadow(0 0 3px #ffd064)}
+@media(prefers-reduced-motion:no-preference){
+body #dock152 .slot152.raresale158 .face152 .coin152{animation:deal158 .85s ease-out}
+@keyframes deal158{45%{filter:brightness(1.7) drop-shadow(0 0 5px #ffcb45)}}}
 body #dock152 .hand152.accept152 .slot152{border-color:#b4edff}
 @media(min-height:651px) and (min-width:660px){body #dock152:not(.two){--foot:clamp(38px,5.3vh,44px)}}
 </style></head>
@@ -2037,7 +2045,7 @@ body #dock152 .hand152.accept152 .slot152{border-color:#b4edff}
  </section>
 </div>
 
-<div id="menu" class="screen"><button id="nxVersion" aria-label="Changelog v1.57">v1.57</button>
+<div id="menu" class="screen"><button id="nxVersion" aria-label="Changelog v1.65">v1.65</button>
  <div class="portal panel">
  <h1 class="novaLogo" aria-label="NEXUS"><svg viewBox="0 0 640 193" aria-hidden="true">
 <defs>
@@ -2250,7 +2258,7 @@ body #dock152 .hand152.accept152 .slot152{border-color:#b4edff}
   <button class="btn" id="rMenu">Hauptmenü</button></div>
 </div>
 
-<dialog id="nxLog" aria-labelledby="nxHeading"><header><div><small>NEXUS  /  v1.57</small><h2 id="nxHeading">Versionsverlauf</h2></div><form method="dialog"><button class="back" aria-label="Schließen" autofocus>×</button></form></header><details open><summary><b>v1.57</b><span>Orbit · Neue Kartenmotive</span></summary><p>Alle 20 Karten haben eigene Illustrationen. Die gelben Karten und Slowdown tragen die Motive aus der ersten Entwurfsrunde.</p></details><details><summary><b>v1.56</b><span>Orbit · Blitzkrieg und Sprengfalle</span></summary><p>Die neue Kartenleiste zeigt Effekte und Ziele. Ziehe Karten direkt aufs Feld, verkaufe eine ganze Auswahl und unterstütze Verbündete. Kombiniere verschiedene Ausbauten auf jeder Welt. Feste Upgradepreise und höhere Kapazitäten. Blitzkrieg ersetzt die alte Energieleiste. Neu sind versteckte Sprengfallen und vier Sekunden lange Scheinangriffe.</p></details><details><summary><b>v1.55</b><span>Flugschule · Orbit</span></summary><p>Vier neue Abschnitte mit Angriffsplaneten, Verkauf, Kartentausch und allen 18 Karten. Dein bisheriger Fortschritt bleibt erhalten.</p></details><details><summary><b>v1.54</b><span>Orbit · Durchbruch &amp; Raffinerie</span></summary><p>18 illustrierte Karten, drei verschiedene Startangebote, Tausch für 3 Coins. Neue Verkaufsanzeige und Karteninfos. Günstigere Schilde mit Prozentanzeige. Der Speicher schützt jetzt auch vor Angriffen. Ab Planetenstufe 4 gibt es zwei dauerhafte Plätze. Bei Eroberung bleibt ein zufälliger Ausbau mit mindestens Stufe I.</p><p>Angriffswelten haben 25 % weniger Abwehr, feuern aber ohne Pause. Mehrfachangriffe erreichen maximal die Hälfte der Welten eines Gegners. Überarbeitete KI, Upgrade rechts oben und speicherbares Grafikprofil.</p></details><details><summary><b>v1.53</b><span>Flottenkarten · Taktik</span></summary><p>Seitenwechsel lässt den letzten Planeten in Ruhe und sperrt Verkäufe auf geliehenen Welten. Synchron plant mit Flugzeit, Produktion und Schutz. Manuelle Angriffe bleiben verfügbar. Evakuierung rechnet mit dem erwarteten Schaden.</p></details><details><summary><b>v1.52</b><span>Flottenkarten</span></summary><p>Zieh eigene Schiffe auf die drei Karten, um die Hälfte für Coins zu verkaufen. Tippe auf eine Karte und dann auf ihr Ziel oder zieh sie direkt dorthin. Ø zeigt den mittleren Preis. Für 5 Coins tauschst du eine Karte aus.</p><p>Alle Piloten starten mit denselben drei Stapeln. Jede neue Karte gehört nur zu deinem Stapelfortschritt. Bei Täuschung und Synchronangriff wählst du zuerst eigene Welten und dann die Ziele.</p></details><details><summary><b>v1.51</b><span>Angriffstempo</span></summary><p>Von jedem Planeten kannst du einmal pro Sekunde angreifen. Jeder Angriff auf einen Gegner verlängert die Produktionspause dort um 2 Sekunden. Neutrale Ziele und Verstärkungen kosten keine Produktionszeit.</p></details><details><summary><b>v1.50</b><span>Flugschule im eigenen Tempo</span></summary><p>Der Commander begleitet dich mit neuen Tipps durch beide Kurse. Tippe auf die rote Blase für mehr Hinweise und nach jeder Aktion auf Weiter. Solange du liest, bleibt das Gefecht angehalten.</p></details><details><summary><b>v1.49</b><span>Angriff und Verteidigung</span></summary><ul><li>10 KI-Stufen, größere Karte und präzisere Touch-Ziele.</li><li>Fabriken können angreifen. Schwertplaneten entfallen. Ausbauten erhöhen die Verteidigung.</li><li>3 Sekunden Angriffssperre nach feindlicher Eroberung, 1,5 Sekunden zwischen Angriffen.</li></ul></details><details><summary><b>v1.48</b><span>Funkwissen</span></summary><ul><li>Zahlen und Schlüsselregeln sind fett markiert. Neue Tipps zu Preisen, Angriffen und Mehrfachzielen.</li></ul></details><details><summary><b>v1.47</b><span>Lesepausen</span></summary><ul><li>Nach einer Übung hält die Simulation kurz an. Mit Weiter kannst du direkt fortfahren.</li></ul></details><details><summary><b>v1.46</b><span>Lesbare Funksprüche</span></summary><ul><li>Ausführlichere Tipps bleiben auch während schneller Aktionen lesbar. Ein Tipp auf die rote Blase blättert sofort weiter.</li></ul></details><details><summary><b>v1.45</b><span>Flugschule · Anzeige</span></summary><ul><li>Commander, Abzeichen und Hintergrund werden direkt aus der Spielseite geladen. Die Kursauswahl nutzt auch schmale Fenster besser aus.</li></ul></details><details><summary><b>v1.44</b><span>Im Einsatz mit dem Commander</span></summary><ul><li>Neue Kursauswahl mit Fortschritt und Commander.</li><li>Blau zeigt den nächsten Auftrag. Tippe auf die rote Sprechblase für weitere Fakten und auf den Commander zum Ausblenden.</li><li>Erkenne im Schwerttraining selbst das schwächere Ziel.</li></ul></details><details><summary><b>v1.43</b><span>Novas Flugschule</span></summary><ul><li>Schnellstart oder fünf spielbare Abschnitte mit Kommandantin Nova. Tippe auf ihr Porträt, um den Funk ein- oder auszublenden.</li><li>Fabriken werden auf Gefechtskarten nach Erreichbarkeit verteilt. Bots bevorzugen sie weniger und sammeln länger Nachschub.</li><li>Der Schild der Verteidigungsplaneten aktiviert sich erst bei der Eroberung.</li><li>Überarbeitete Taktiken für Standard, Bastion, Speerspitze, Konter und Imperator.</li></ul></details>
+<dialog id="nxLog" aria-labelledby="nxHeading"><header><div><small>NEXUS  /  v1.65</small><h2 id="nxHeading">Versionsverlauf</h2></div><form method="dialog"><button class="back" aria-label="Schließen" autofocus>×</button></form></header><details open><summary><b>v1.65</b><span>Impossible im Gegenangriff</span></summary><p>Ab Hard sichern Bots im freien Gefecht und Multiplayer früh günstige Planeten und schicken Nachschub für den Ausbau nach vorn. Ab Nightmare retten sie Schiffe von verlorenen Fronten. Impossible greift bevorzugt ausgebaute Welten an, sobald sie ihre Flotte losschicken. Startschiffe, Produktion und Kosten bleiben gleich.</p></details><details><summary><b>v1.64</b><span>Günstigerer Ausbau</span></summary><p>Die vier Upgrades kosten 25, 50, 100 und 250 Schiffe. Die Produktion stoppt je nach Stufe bei 80, 150, 250, 400 oder 600 Schiffen. Auf Stufe 3 bauen normale Planeten 5,1 und Fabriken 6,5 Schiffe pro Sekunde. Die Verteidigung bleibt gleich.</p></details><details><summary><b>v1.63</b><span>Stärkere Gegner</span></summary><p>Im freien Gefecht und im Multiplayer reagieren Bots ab Normal schneller. Ab Hard planen sie den Ausbau gemeinsam und greifen umkämpfte Planeten gezielter an. Nightmare und Impossible bündeln ihre Flotten und finanzieren im Notfall eine Rettung mit Schiffen aus dem Hinterland. Die ersten drei Stufen bleiben unverändert.</p></details><details><summary><b>v1.62</b><span>Planeten und Fabriken</span></summary><p>Das Produktionslimit steigt von 100 bis 750 Schiffen. Die vier Upgrades kosten 25, 75, 150 und 400 Schiffe. Planeten und Fabriken produzieren langsamer. Die Verteidigung bleibt gleich.</p></details><details><summary><b>v1.61</b><span>Umkämpfte Welten</span></summary><p>Impossible startet im freien Gefecht mit 60 Schiffen und reagiert auf frühe Expansion. Neutrale Welten werden mit zunehmender Entfernung stärker bewacht, besonders Fabriken. Tippe zweimal ins Leere und dann auf die Münze, um die Hälfte der Schiffe deiner Auswahl zu verkaufen.</p></details><details><summary><b>v1.60</b><span>Stärkere Gegner ab Hard</span></summary><p>Im freien Gefecht und im Multiplayer planen die vier höchsten Bot-Stufen Angriffe und Verstärkungen nach der Ankunftszeit. Sie reagieren auf Schilde und kaufen Karten gezielter. Impossible bündelt Schiffe für größere Angriffswellen und baut früh seine Produktion aus.</p></details><details><summary><b>v1.59</b><span>Günstigere Karten</span></summary><p>Die Basispreise liegen wieder auf dem Niveau von v1.57. Bei Rückstand ziehst du weiter häufiger günstige Karten. Verstärkung bleibt variabel und der Tausch kostet 3 Coins.</p></details><details><summary><b>v1.58</b><span>Dynamische Kartenpreise</span></summary><p>Die Basispreise steigen im Schnitt um rund 10 %. Die Startkarten sind für alle gleich. Ab Sekunde 20 ziehst du bei Rückstand häufiger günstige Karten, bei Vorsprung öfter teure. Ab Sekunde 40 gilt der volle Effekt. Bereits sichtbare Preise bleiben fest. Ø zeigt den Basispreis. Tauschen kostet weiter 3 Coins.</p></details><details><summary><b>v1.57</b><span>Orbit · Neue Kartenmotive</span></summary><p>Alle 20 Karten haben eigene Illustrationen. Die gelben Karten und Slowdown tragen die Motive aus der ersten Entwurfsrunde.</p></details><details><summary><b>v1.56</b><span>Orbit · Blitzkrieg und Sprengfalle</span></summary><p>Die neue Kartenleiste zeigt Effekte und Ziele. Ziehe Karten direkt aufs Feld, verkaufe eine ganze Auswahl und unterstütze Verbündete. Kombiniere verschiedene Ausbauten auf jeder Welt. Feste Upgradepreise und höhere Kapazitäten. Blitzkrieg ersetzt die alte Energieleiste. Neu sind versteckte Sprengfallen und vier Sekunden lange Scheinangriffe.</p></details><details><summary><b>v1.55</b><span>Flugschule · Orbit</span></summary><p>Vier neue Abschnitte mit Angriffsplaneten, Verkauf, Kartentausch und allen 18 Karten. Dein bisheriger Fortschritt bleibt erhalten.</p></details><details><summary><b>v1.54</b><span>Orbit · Durchbruch &amp; Raffinerie</span></summary><p>18 illustrierte Karten, drei verschiedene Startangebote, Tausch für 3 Coins. Neue Verkaufsanzeige und Karteninfos. Günstigere Schilde mit Prozentanzeige. Der Speicher schützt jetzt auch vor Angriffen. Ab Planetenstufe 4 gibt es zwei dauerhafte Plätze. Bei Eroberung bleibt ein zufälliger Ausbau mit mindestens Stufe I.</p><p>Angriffswelten haben 25 % weniger Abwehr, feuern aber ohne Pause. Mehrfachangriffe erreichen maximal die Hälfte der Welten eines Gegners. Überarbeitete KI, Upgrade rechts oben und speicherbares Grafikprofil.</p></details><details><summary><b>v1.53</b><span>Flottenkarten · Taktik</span></summary><p>Seitenwechsel lässt den letzten Planeten in Ruhe und sperrt Verkäufe auf geliehenen Welten. Synchron plant mit Flugzeit, Produktion und Schutz. Manuelle Angriffe bleiben verfügbar. Evakuierung rechnet mit dem erwarteten Schaden.</p></details><details><summary><b>v1.52</b><span>Flottenkarten</span></summary><p>Zieh eigene Schiffe auf die drei Karten, um die Hälfte für Coins zu verkaufen. Tippe auf eine Karte und dann auf ihr Ziel oder zieh sie direkt dorthin. Ø zeigt den mittleren Preis. Für 5 Coins tauschst du eine Karte aus.</p><p>Alle Piloten starten mit denselben drei Stapeln. Jede neue Karte gehört nur zu deinem Stapelfortschritt. Bei Täuschung und Synchronangriff wählst du zuerst eigene Welten und dann die Ziele.</p></details><details><summary><b>v1.51</b><span>Angriffstempo</span></summary><p>Von jedem Planeten kannst du einmal pro Sekunde angreifen. Jeder Angriff auf einen Gegner verlängert die Produktionspause dort um 2 Sekunden. Neutrale Ziele und Verstärkungen kosten keine Produktionszeit.</p></details><details><summary><b>v1.50</b><span>Flugschule im eigenen Tempo</span></summary><p>Der Commander begleitet dich mit neuen Tipps durch beide Kurse. Tippe auf die rote Blase für mehr Hinweise und nach jeder Aktion auf Weiter. Solange du liest, bleibt das Gefecht angehalten.</p></details><details><summary><b>v1.49</b><span>Angriff und Verteidigung</span></summary><ul><li>10 KI-Stufen, größere Karte und präzisere Touch-Ziele.</li><li>Fabriken können angreifen. Schwertplaneten entfallen. Ausbauten erhöhen die Verteidigung.</li><li>3 Sekunden Angriffssperre nach feindlicher Eroberung, 1,5 Sekunden zwischen Angriffen.</li></ul></details><details><summary><b>v1.48</b><span>Funkwissen</span></summary><ul><li>Zahlen und Schlüsselregeln sind fett markiert. Neue Tipps zu Preisen, Angriffen und Mehrfachzielen.</li></ul></details><details><summary><b>v1.47</b><span>Lesepausen</span></summary><ul><li>Nach einer Übung hält die Simulation kurz an. Mit Weiter kannst du direkt fortfahren.</li></ul></details><details><summary><b>v1.46</b><span>Lesbare Funksprüche</span></summary><ul><li>Ausführlichere Tipps bleiben auch während schneller Aktionen lesbar. Ein Tipp auf die rote Blase blättert sofort weiter.</li></ul></details><details><summary><b>v1.45</b><span>Flugschule · Anzeige</span></summary><ul><li>Commander, Abzeichen und Hintergrund werden direkt aus der Spielseite geladen. Die Kursauswahl nutzt auch schmale Fenster besser aus.</li></ul></details><details><summary><b>v1.44</b><span>Im Einsatz mit dem Commander</span></summary><ul><li>Neue Kursauswahl mit Fortschritt und Commander.</li><li>Blau zeigt den nächsten Auftrag. Tippe auf die rote Sprechblase für weitere Fakten und auf den Commander zum Ausblenden.</li><li>Erkenne im Schwerttraining selbst das schwächere Ziel.</li></ul></details><details><summary><b>v1.43</b><span>Novas Flugschule</span></summary><ul><li>Schnellstart oder fünf spielbare Abschnitte mit Kommandantin Nova. Tippe auf ihr Porträt, um den Funk ein- oder auszublenden.</li><li>Fabriken werden auf Gefechtskarten nach Erreichbarkeit verteilt. Bots bevorzugen sie weniger und sammeln länger Nachschub.</li><li>Der Schild der Verteidigungsplaneten aktiviert sich erst bei der Eroberung.</li><li>Überarbeitete Taktiken für Standard, Bastion, Speerspitze, Konter und Imperator.</li></ul></details>
 <details><summary><b>v1.42</b><span>Fabrik und Verteidigung</span></summary><ul><li>Fabriken produzieren 15 % weniger als bisher und haben dieselben Kapazitätsgrenzen wie normale Planeten.</li><li>Verteidigungsplaneten produzieren mit 70 % und verteidigen mit 165 % der normalen Stärke.</li><li>Bei exakt gleich starken Flotten bleibt der Planet beim Verteidiger.</li></ul></details><details><summary><b>v1.41</b><span>Kampagnenbalance</span></summary><ul><li>Ab Level 14 wurden die Startbedingungen neu abgestimmt.</li><li>Flotten fliegen wieder in lockeren Gruppen. Große Flotten behalten ihren Tempomalus.</li><li>Schiffszahlen bleiben direkt unter den Planeten. Das Schwert ist schlanker und der Blitz leuchtet stärker.</li></ul></details><details><summary><b>v1.40</b><span>Flottentaktik</span></summary><ul><li>Die vier Spielmodi haben wieder ihre kompakten Karten mit Planeten und Flotten.</li><li>Speerspitze greift nach einem gegnerischen Flottenstart an. Logistik nutzt Fabriken, um die Front zu versorgen.</li><li>Bots wählen zwischen Boost und Blitzkrieg. Sie berücksichtigen Produktionspausen, Erschöpfung, Kapazität und Flugzeit. Vor einer Sprengung prüfen sie auch den Verlust verbündeter Schiffe.</li></ul></details><details><summary><b>v1.39</b><span>Blitzkrieg</span></summary><ul><li>Der orange Blitz verdoppelt die Produktion ausgewählter Planeten für 8 Sekunden. Danach produzieren sie 12 Sekunden lang mit 40 %. Boost und Blitz teilen eine Ladung.</li><li>Ausbaupreise steigen mit der Anzahl eigener Welten. Produktionsgrenzen liegen bei 80, 125, 200, 350 und 450. Verstärkungen dürfen darüber hinausgehen.</li><li>Angriffe starten je Planet im Abstand von 0,7 s. Jeder Start gegen Feinde pausiert die Produktion eine Sekunde.</li><li>Große Flotten fliegen langsamer. Eigene Verstärkungen sind schneller. Sechs Formationen zeigen die Flottengröße.</li><li>Schwertwelten greifen 50 % stärker an. Fabriken versorgen die Front. Verteidigungswelten produzieren 40 % langsamer.</li><li>Sprengungen brauchen 10 Schiffe und vernichten nur Flotten sowie die geopferte Welt. Bots warten doppelt so lange bis zum Aufladen.</li></ul></details><details><summary><b>v1.38</b><span>Sternenlicht</span></summary><ul><li>Neues Nexus-Logo und leuchtende Menükarten mit den Planeten der Kampagne.</li><li>Kampagne, Gefechte, Lobby, Flugschule und Einstellungen teilen sich die neue Glasoptik.</li><li>Überarbeitete Spielanzeigen, Pausenmenüs und Ergebnisse.</li></ul></details><details><summary><b>v1.37</b><span>Vorbeiflug</span></summary><ul><li>Live-Vorschau in den Grafikeinstellungen.</li><li>Kampagne II fliegt an den Planeten bis Level 21 vorbei. Der Schnellstart auf der Karte entfällt.</li><li>Flachere Startbuttons und KI direkt im gewünschten Team hinzufügen.</li></ul></details><details><summary><b>v1.36</b><span>Flottenverbände</span></summary><ul><li>Spieler antippen und ein Zielteam wählen oder direkt verschieben.</li><li>Neue Kampagnenabzeichen, blaue Startknöpfe und ein Flottenduell über dem freien Gefecht.</li><li>Die Flugschule führt mit Flugrouten und passenden Tipps durch alle neun Schritte.</li></ul></details><details><summary><b>v1.35</b><span>Zurück zu den Sternen</span></summary><ul><li>Im Hauptmenü läuft wieder ein Gefecht. Der kleine Spielknopf auf dem Kampagnenplaneten startet das aktuelle Level.</li><li>Neue, abgerundete Menüs für Multiplayer, freies Gefecht, Pause und Ergebnisse. Auf kleinen Bildschirmen wechselst du zwischen Flotte und Karte.</li><li>Die Kampagnenroute zeigt kleine Planeten. Sichtbare Scrollleisten entfallen.</li></ul></details><details><summary><b>v1.34</b><span>Im Orbit</span></summary><ul><li>Dein Kampagnenplanet startet die aktuelle Mission direkt. Über die Route in der Kampagne springst du zu jedem Level.</li><li>Größere Sternenkarte, eigene Flottensymbole und direkte Auswahl von KI-Stärke und Taktik. Die Karte zeigt ein Beispiel für dein Gefecht.</li><li>Neue Ansichten für Räume, Einstellungen, Pause und Ergebnisse.</li></ul></details><details><summary><b>v1.33</b><span>Spielmenüs</span></summary><ul><li>Neue Sternenkarten und Flottenansichten für die Lobby und das freie Gefecht. Das Plus neben Teams öffnet die Aufstellung.</li><li>Neue Darstellung für Startmenü, Kampagne, Einstellungen, Pause und Ergebnisse.</li></ul></details><details><summary><b>v1.32</b><span>Formationen</span></summary><ul><li>Im freien Gefecht und Multiplayer ziehst du Spieler und Bots in Teamspalten. Mit + fügst du eine Spalte hinzu.</li><li>Auf deinem Gerät startest du in Blau unten links. Verbündete tragen verwandte Farben.</li><li>Neue Bots starten zur Hälfte mit Standard, zur Hälfte mit einer zufälligen Taktik.</li><li>Für einen Mehrfachangriff halte das erste feindliche Ziel 0,7 Sekunden und ziehe über weitere. Ohne Auswahl starten alle eigenen Planeten bis zum Limit.</li><li>Nach einem Ausbau kannst du direkt erneut aufwerten.</li></ul></details><details><summary><b>v1.31</b><span>Teamgefechte</span></summary><ul><li>Der Gastgeber verteilt bis zu acht Menschen und Bots frei auf Teams A bis H.</li><li>Schicke Verbündeten Verstärkung. Ihr behaltet eure eigenen Planeten und gewinnt gemeinsam.</li></ul></details><details><summary><b>v1.30</b><span>Kampagnenbalance</span></summary><ul><li>Ab Level 5 nutzen Gegner den Boost. Ab Level 14 sprengen sie bedrohte Außenposten. Ab Level 21 planen sie Flächenschaden ein, ab Level 31 auch vorbeifliegende Flotten.</li><li>Startflotten und Produktionsboni wurden angepasst.</li></ul></details><details><summary><b>v1.29</b><span>Boost und KI</span></summary><ul><li>Der Boost erhöht die Produktion für 10 Sekunden auf 150 %.</li><li>Im freien Gefecht und Multiplayer nutzen Bots dieselbe Boost- und Sprenglogik. Medium lässt mehr Zeit zum Reagieren. Ab Hard können Bots gefährdete Außenposten sprengen.</li></ul></details><details><summary><b>v1.27</b><span>Lesbarkeit</span></summary><ul><li>Die Schiffszahlen sind etwas größer und die Sterne sitzen leicht höher.</li></ul></details><details><summary><b>v1.26</b><span>Planetenanzeige</span></summary><ul><li>Die Schiffszahl steht wieder unter dem Planeten. Die Sterne sitzen oben auf dem Ring.</li></ul></details><details><summary><b>v1.25</b><span>Schiffszahlen</span></summary><ul><li>Die weißen Ziffern mit schwarzer Kontur sitzen jetzt gleich groß am oberen Planetenrand. Der Hintergrund entfällt.</li></ul></details><details><summary><b>v1.24</b><span>Flottenanzeige</span></summary><ul><li>Alle Schiffszahlen sitzen in einheitlicher Größe auf dem oberen Planetenrand. Die Farbe der Umrandung zeigt die Zugehörigkeit.</li></ul></details><details><summary><b>v1.23</b><span>Ausbau und KI</span></summary><ul><li>Normal, Speed und Verteidigung produzieren 1,8 / 3 / 5,5 / 8,5 / 13 Schiffe pro Sekunde.</li><li>Fabriken produzieren 4 / 6 / 8,5 / 11 / 16,5. Die Kosten bleiben bei 25 / 50 / 80 / 180 Schiffen.</li><li>Bots wägen Ausbau gegen Expansion ab. Starke Gegner sparen auf sicheren Planeten und greifen ausgebaute Ziele gezielter an.</li></ul></details><details><summary><b>v1.22</b><span>Fabrikproduktion</span></summary><ul><li>Normale Planeten, Speed und Verteidigung produzieren 1,8 / 3 / 5 / 7,5 / 10 Schiffe pro Sekunde.</li><li>Fabriken produzieren 4 / 6 / 8 / 10 / 13 Schiffe pro Sekunde.</li><li>Die vier Upgrades kosten 25 / 50 / 80 / 180 Schiffe.</li></ul></details><details><summary><b>v1.21</b><span>Unbegrenzte Produktion</span></summary><ul><li>Alle Planetengrößen produzieren je nach Stufe 1,8 / 3 / 5 / 8 / 12 Schiffe pro Sekunde. Die vier Upgrades kosten 25 / 50 / 80 / 250 Schiffe.</li><li>Das Produktionslimit steigt von 75 auf 150 und entfällt mit dem zweiten Upgrade. Ab dann ist der Ring bei 300 Schiffen voll.</li><li>Kleinere, runde Schiffszahlen mit schwarzem Rand.</li></ul></details><details><summary><b>v1.20</b><span>Raumcodes</span></summary><ul><li>Drei Ziffern zum Beitreten. Auch führende Nullen zählen.</li><li>Ein leuchtendes Symbol mit drei Aufwärtspfeilen wertet die Auswahl auf.</li><li>Weiße Pixelziffern mit schwarzem Rand auf allen Planeten.</li></ul></details><details><summary><b>v1.19</b><span>Neutrale Welten</span></summary><ul><li>Nahe Startziele bleiben günstig. Weiter entfernte Planeten haben oft mehr Schiffe. Ab Level 15 auch in der Kampagne.</li><li>Sechs Stufen für neutrale Besatzungen im freien Gefecht und Multiplayer.</li><li>Über dem Produktionslimit bleiben alle Schiffe erhalten. Sterne erscheinen ab Stufe 2. Kleine Planeten zeigen größere Zahlen.</li></ul></details><details><summary><b>v1.18</b><span>Klare Zahlen</span></summary><ul><li>Weiße Schiffszahlen in schlichter Schrift auf den Planeten. Die Sterne haben einen kräftigeren schwarzen Rand und eine feine weiße Kontur.</li></ul></details><details><summary><b>v1.17</b><span>Gravur</span></summary><ul><li>Schiffszahlen sind in die Planetenoberfläche eingelassen. Aufrechte Sterne auf dem Außenring zeigen die Stufe.</li><li>Der Boost zeigt Restzeit und einen leuchtenden Zeiger. Die Vorschau zeigt Verluste an Schiffen und Stufen.</li></ul></details><details><summary><b>v1.16</b><span>Sternenflotten</span></summary><ul><li>Doppeltippe ins Leere für die Gruppenauswahl. Haben alle genug Schiffe, kannst du sie gemeinsam ausbauen.</li><li>Sterne zeigen die Stufe. Die Schiffszahlen haben eigene Ziffern.</li><li>Zum Vorschauen den Finger auf der Welt halten oder die Maus darüber bewegen. Tippe daneben, um das Aufladen abzubrechen.</li><li>Fünf Tempostufen von 0,5× bis 3×. Neue Taktiken im freien Gefecht und Multiplayer – Assassine, Imperator, Konter und Geier.</li></ul></details><details><summary><b>v1.15</b><span>Schockwelle</span></summary><ul><li>Sprengungen kosten gegnerische Welten im Kern 80 % ihrer Schiffe und eine Stufe, im Außenring 35 % der Schiffe.</li><li>Alle Flotten im Kern und alle Flotten mit Kurs auf die gesprengte Welt verglühen.</li><li>Der Boost lässt sich nach drei Sekunden wieder aufladen.</li><li>Schiffszahlen leuchten direkt auf den Planeten. Ein Upgrade hebt die Auswahl der Welt auf.</li></ul></details><details><summary><b>v1.14</b><span>Online-Räume</span></summary><ul><li>Vier Buchstaben verbinden bis zu acht Spieler über einen gemeinsamen Raumserver. Ihr könnt aus verschiedenen WLANs oder über Mobilfunk beitreten.</li><li>Im Serverbetrieb versucht Nexus bei kurzen Unterbrechungen, deinen Platz wiederherzustellen. Bleibt der Gastgeber offline, endet die Partie.</li><li>Der separate WLAN-Modus behält seine drei Ziffern. Spielen am selben Bildschirm bleibt offline möglich.</li></ul></details><details><summary><b>v1.13</b><span>Versionsverlauf</span></summary><ul><li>Die aktuelle Version steht oben links im Startmenü. Das Changelog ist über die Versionsnummer und die Einstellungen erreichbar.</li></ul></details><details ><summary><b>v1.12</b><span>Bosskampf zurückgenommen</span></summary><ul><li>Der Testmodus wurde entfernt. Die Fassung mit individueller KI ist wiederhergestellt.</li></ul></details><details ><summary><b>v1.11</b><span>Bosskampf · Testfassung</span></summary><ul><li>Zehn Mutterschiff-Stufen für Solo und Koop mit bis zu fünf Spielern. Karten und Trefferpunkte skalierten mit der Gruppe. Angriffswarnungen, Kernfenster und Bestzeiten wurden getestet.</li></ul></details><details ><summary><b>v1.10</b><span>Individuelle KI</span></summary><ul><li>Im freien Gefecht und als Gastgeber im Multiplayer für jeden Bot Stärke und Taktik separat wählen. Gäste sehen die Auswahl.</li><li>Blitz, Industrie, Bastion, Belagerung oder Zufällig ergeben mit sechs Stärken 30 Kombinationen.</li></ul></details><details ><summary><b>v1.9</b><span>Direkte Flottensteuerung</span></summary><ul><li>Die Kreiserkennung wurde vollständig entfernt. Antippen, Ziehen und Überstreichen bleiben erhalten.</li></ul></details><details ><summary><b>v1.8</b><span>Zwei Kampagnen</span></summary><ul><li>40 Level in zwei Kampagnen. Zwei Schalter springen mit Animation zwischen ihnen. Ab Level 14 warten neue Karten, Startvorteile für Gegner und vier spezialisierte KI-Taktiken.</li><li>Gleiche Zielvorschau, Flugbahnen, Kollisionen und Landungen im Einzelspieler und Multiplayer. Keine Befehlssperre mehr. Zwischen Netzwerkupdates bewegen sich Flotten weiter.</li><li>Alternativ zur Symmetrie gibt es Zufallskarten mit geprüften Startchancen. Der Ton startet ausgeschaltet.</li></ul></details><details ><summary><b>v1.7</b><span>Ausbau bis Stufe 5</span></summary><ul><li>Der neue Ausbauknopf zeigt Preis und Fortschritt. Die vier Upgrades kosten 25, 50, 100 und 250 Schiffe.</li><li>Stufe 4 und 5 liefern jeweils zusätzlich 0,9 Schiffe pro Sekunde. Die Mindestkapazität steigt auf 250 und 315.</li><li>Eine Kreisbewegung über 180 Grad reicht zur Auswahl.</li></ul></details><details ><summary><b>v1.6</b><span>Kompaktes Sternenmenü</span></summary><ul><li>Kleineres Menü, leicht transparente Tasten und eine ungedimmte Galaxie. Speed leuchtet grün.</li><li>Die Lasso-Linie verschwindet. Direktes Überstreichen und unsichtbares Einkreisen bleiben möglich.</li></ul></details><details ><summary><b>v1.5</b><span>Räume und Galaxien</span></summary><ul><li>Normale Gefechte mit dreistelligem Raumcode, bis zu acht Plätzen und KI. Internet, WLAN und gemeinsamer Bildschirm werden unterstützt.</li><li>Symmetrische Zufallskarten in fünf Größen, sechs KI-Stärken, einstellbare Sonderplanetendichte und Auswahlgrenze.</li><li>Neue Lobby und Menüeffekte. Das WLAN-Symbol kennzeichnet Speed. Ein Lasso ergänzt die Auswahl per Maus und Touch.</li></ul></details><details ><summary><b>v1.4</b><span>Kernkontrolle</span></summary><ul><li>Erstes Duell für zwei Spieler am gemeinsamen Bildschirm oder auf getrennten Geräten. Eine direkte Verbindung über Einladungs- und Antwortcode bringt beide ins Spiel.</li></ul></details><details ><summary><b>v1.3</b><span>Adminmodus und Neon-Symbole</span></summary><ul><li>Der Adminschalter öffnet alle Level. Fabrik, Verteidigung und Speed erhalten freie Leuchtsymbole. Der Zusatzring der Fabrik entfällt.</li><li>Drei Neonpfeile zeigen den Boost, ein Kreis die Restzeit. Sprengungen starten sofort mit Trümmern und Kamerawackeln.</li><li>Individuelle Grafikoptionen und stärkere Effekte auf Maximal.</li></ul></details><details ><summary><b>v1.2</b><span>Flugschule und Boost</span></summary><ul><li>Die spielbare Flugschule erklärt die Steuerung. Die Kampagne zeigt einzelne Planeten mit Vorschau, Wischen und Pfeiltasten.</li><li>Jeder Befehl entsendet 50 % der Schiffe. Die Prozentleiste entfällt. Das ursprüngliche Schiffsleuchten ist zurück. Die Grafikstufe lässt sich im Startmenü wählen.</li><li>Boost ersetzt Überladung. Eine Ladung zum Start, danach lädt die Sprengung eines eigenen Planeten den Boost auf. Neue Explosion und deutlichere Symbole für Spezialwelten.</li></ul></details><details ><summary><b>v1.1</b><span>Kontrollzentrum und neue Welten</span></summary><ul><li>Spielregeln, KI, Produktion, Flotten und Planeten während einer Pause ändern. Sektoren direkt im Training starten.</li><li>Überarbeitete Kampagnenauswahl und zehn neue Oberflächen. Eroberte Planeten übernehmen zu 50 % die Besitzerfarbe.</li><li>Fünf Grafikstufen, 20 % weniger Schiffsleuchten und weniger Rechenarbeit bei Pausen, verdecktem Fenster und Darstellung.</li></ul></details><details ><summary><b>v1.0</b><span>Erste spielbare Fassung</span></summary><ul><li>Die ursprüngliche Galaxie mit Kampagne und freiem Gefecht bildet die Grundlage der Hauptversion.</li></ul></details></dialog>
 <script>
 (()=>{
@@ -7078,7 +7086,7 @@ function oh(i){if(i>=14)return frontConfig(i);let e=i<=4?1:i<=11?2:3;return{mode
    ai:owners.slice(1).map(o=>({o,diff:i.diff})),stats:{cap:0,prod:0,lost:0,sent:0,peak:1}};
   if(i.rows){buildFront(g,i,e);if(i.level>=15)stockNeutral(g.nodes,i.seed,3)}else buildDuel(g);
   census(g);jd(g);px(g,e);return g
- }Nt=1e3,kt=Math.round(Al(1e3*(sn-(i.mode==="demo"||i.mode==="tutorial"&&i.part<7?0:Math.min(160,Math.max(90,Math.min(sn*.18,nn*.19)))+24))/nn*1.05,720,1900));let t=i.mode==="demo"?[1,2,3,4]:Array.from({length:i.ai+1},(_,j)=>j+1),n=50,s=[],r=kt/2,a=Nt/2,o=kt/2-n-40,l=Nt/2-n-40,c=Array.from({length:4+(e()*2|0)},()=>({x:n+140+e()*(kt-2*n-280),y:n+140+e()*(Nt-2*n-280)})),h=f=>{if(f==="clusters"){let v=c[e()*c.length|0],T=e()*6.283,S=Math.pow(e(),.7)*230;return{x:v.x+Math.cos(T)*S,y:v.y+Math.sin(T)*S}}if(f==="ring"){let v=e()*6.283,T=e()<.75?.7+e()*.3:e()*.3;return{x:r+Math.cos(v)*o*T,y:a+Math.sin(v)*l*T}}if(f==="spiral"){let v=e()<.5?0:1,T=e(),S=v*Math.PI+T*4.4+(e()-.5)*.5,w=.1+T*.9;return{x:r+Math.cos(S)*o*w,y:a+Math.sin(S)*l*w}}return{x:n+e()*(kt-2*n),y:n+e()*(Nt-2*n)}},u=58;for(let f=0;s.length<i.nodes&&f<9e3;f++){f%2500===2499&&(u-=12);let v=e()<.22?3:e()<.5?2:1,T=Rd[v],S=h(f<6e3?i.layout:"random");S.x<n+T||S.x>kt-n-T||S.y<n+T||S.y>Nt-n-T||s.every(w=>Math.hypot(w.x-S.x,w.y-S.y)>w.r+T+u+18)&&s.push({id:s.length,x:S.x,y:S.y,s:v,r:T,owner:0,ships:0,type:"normal",level:1,pulse:e()*6,flash:0})}for(let f of s){let v=e();f.type=v<.14?"factory":v<.26?"fortress":v<.36?"relay":v<.46?"attack":"normal",f.ships=Math.round((2+f.s*3+e()*5)*(1+i.garrison))}let d=i.mode==="demo"?s[e()*s.length|0]:{x:0,y:Nt*.55},p=[s.reduce((f,v)=>zn(v,d)<zn(f,d)?v:f)];for(;p.length<t.length;){let f=null,v=-1;for(let T of s)if(!p.includes(T)){let S=Math.min(...p.map(w=>zn(w,T)));S>v&&(v=S,f=T)}p.push(f)}p.forEach((f,v)=>{f.owner=t[v],f.s=3,f.r=Rd[3],f.type="normal",f.home=!0,f.ships=i.mode!=="demo"&&t[v]===1?60:40});let m=new Set;for(let f of s)s.filter(v=>v!==f).sort((v,T)=>zn(v,f)-zn(T,f)).slice(0,2).forEach(v=>m.add(Math.min(f.id,v.id)+","+Math.max(f.id,v.id)));let x=i.mode==="demo",g={cfg:i,nodes:s,owners:t,demo:x,fleets:[],parts:[],time:0,speed:1,paused:!1,over:!1,edges:[...m].map(f=>f.split(",").map(v=>s[+v])),sel:new Set,ovr:{a:0,ready:true},checkT:1,tut:0,ai:t.filter(f=>x||f!==1).map(f=>({o:f,t:x?1+e()*2:4+(1-Math.min(i.diff,1))*12+e()*2,diff:i.diff})),stats:{cap:0,prod:0,lost:0,sent:0,peak:1}};if(i.mode==="skirmish"){g.teams=i.teams;stockNeutral(g.nodes,i.seed,i.stock);placeIndustry(g.nodes);if(i.pilots)setupSkirmishBots(g,i)}if(i.mode==="tutorial")buildGuide(g,i.part);return census(g),jd(g),px(g,e),g}function localRate(i){
+ }Nt=1e3,kt=Math.round(Al(1e3*(sn-(i.mode==="demo"||i.mode==="tutorial"&&i.part<7?0:Math.min(160,Math.max(90,Math.min(sn*.18,nn*.19)))+24))/nn*1.05,720,1900));let t=i.mode==="demo"?[1,2,3,4]:Array.from({length:i.ai+1},(_,j)=>j+1),n=50,s=[],r=kt/2,a=Nt/2,o=kt/2-n-40,l=Nt/2-n-40,c=Array.from({length:4+(e()*2|0)},()=>({x:n+140+e()*(kt-2*n-280),y:n+140+e()*(Nt-2*n-280)})),h=f=>{if(f==="clusters"){let v=c[e()*c.length|0],T=e()*6.283,S=Math.pow(e(),.7)*230;return{x:v.x+Math.cos(T)*S,y:v.y+Math.sin(T)*S}}if(f==="ring"){let v=e()*6.283,T=e()<.75?.7+e()*.3:e()*.3;return{x:r+Math.cos(v)*o*T,y:a+Math.sin(v)*l*T}}if(f==="spiral"){let v=e()<.5?0:1,T=e(),S=v*Math.PI+T*4.4+(e()-.5)*.5,w=.1+T*.9;return{x:r+Math.cos(S)*o*w,y:a+Math.sin(S)*l*w}}return{x:n+e()*(kt-2*n),y:n+e()*(Nt-2*n)}},u=58;for(let f=0;s.length<i.nodes&&f<9e3;f++){f%2500===2499&&(u-=12);let v=e()<.22?3:e()<.5?2:1,T=Rd[v],S=h(f<6e3?i.layout:"random");S.x<n+T||S.x>kt-n-T||S.y<n+T||S.y>Nt-n-T||s.every(w=>Math.hypot(w.x-S.x,w.y-S.y)>w.r+T+u+18)&&s.push({id:s.length,x:S.x,y:S.y,s:v,r:T,owner:0,ships:0,type:"normal",level:1,pulse:e()*6,flash:0})}for(let f of s){let v=e();f.type=v<.14?"factory":v<.26?"fortress":v<.36?"relay":v<.46?"attack":"normal",f.ships=Math.round((2+f.s*3+e()*5)*(1+i.garrison))}let d=i.mode==="demo"?s[e()*s.length|0]:{x:0,y:Nt*.55},p=[s.reduce((f,v)=>zn(v,d)<zn(f,d)?v:f)];for(;p.length<t.length;){let f=null,v=-1;for(let T of s)if(!p.includes(T)){let S=Math.min(...p.map(w=>zn(w,T)));S>v&&(v=S,f=T)}p.push(f)}p.forEach((f,v)=>{f.owner=t[v],f.s=3,f.r=Rd[3],f.type="normal",f.home=!0,f.ships=i.mode!=="demo"&&t[v]===1?60:40});let m=new Set;for(let f of s)s.filter(v=>v!==f).sort((v,T)=>zn(v,f)-zn(T,f)).slice(0,2).forEach(v=>m.add(Math.min(f.id,v.id)+","+Math.max(f.id,v.id)));let x=i.mode==="demo",g={cfg:i,nodes:s,owners:t,demo:x,fleets:[],parts:[],time:0,speed:1,paused:!1,over:!1,edges:[...m].map(f=>f.split(",").map(v=>s[+v])),sel:new Set,ovr:{a:0,ready:true},checkT:1,tut:0,ai:t.filter(f=>x||f!==1).map(f=>({o:f,t:x?1+e()*2:4+(1-Math.min(i.diff,1))*12+e()*2,diff:i.diff})),stats:{cap:0,prod:0,lost:0,sent:0,peak:1}};if(i.mode==="skirmish"){g.teams=i.teams;stockNeutral(g.nodes,i.seed,i.stock);placeIndustry(g.nodes);stockNeutral(g.nodes,i.seed,i.stock);if(i.pilots)setupSkirmishBots(g,i)}if(i.mode==="tutorial")buildGuide(g,i.part);return census(g),jd(g),px(g,e),g}function localRate(i){
  if(!i.owner||X.guide&&i.owner!==1)return 0;
  return tierRate(i,rules.factory)*(X.demo?1:i.owner===1?rules.prod:(X.cfg.aiBonus||1)*rules.botProd)
 }
@@ -7706,7 +7714,7 @@ const school143=[
  ["Schnellstart",[[.19,.53,"normal",1,75],[.37,.28,"factory",0,3],[.51,.56,"relay",0,2],[.67,.29,"fortress",0,1],[.82,.52,"normal",2,9]],[
  ["pick",0,null,"Deine Heimat","Siehst du den blauen Planeten? Tipp ihn an.",["Die Zahl darunter verrät dir, wie viele Schiffe du hast. Schau mal, wie voll der Ring ist.","Willst du mehr wissen? Tipp auf die rote Blase. Mit „Weiter“ gibst du das Tempo vor.","Tipp auf mein Bild, wenn du freie Sicht brauchst."]],
  ["fly",0,1,"Erste Eroberung","Hol dir die Fabrik mit dem Zahnrad.",["Schau, wie viele zurückbleiben. Du schickst immer die Hälfte los, der Rest hält die Stellung.","Bei Gleichstand bleibt der Planet beim Verteidiger. Schick lieber ein Schiff mehr."]],
- ["up",1,null,"Ausbau","Tipp deine neue Fabrik an.",["Das erste Upgrade kostet hier 25 Schiffe. Die holen wir mit der höheren Produktion wieder rein.","Deine Fabrik baut anfangs 2,5 Schiffe pro Sekunde. Nach dem Ausbau sind es 4."]],
+ ["up",1,null,"Ausbau","Tipp deine neue Fabrik an.",["Das erste Upgrade kostet hier 25 Schiffe. Die holen wir mit der höheren Produktion wieder rein.","Deine Fabrik baut anfangs 2,3 Schiffe pro Sekunde. Nach dem Ausbau sind es 3,8."]],
  ["fly",0,2,"Tempo","Zieh von deiner Heimat zum grünen Signal.",["Gleich probieren wir eine Abkürzung aus. Von hier starten deine Schiffe 70 % schneller.","Auch deine Fabrik kann direkt angreifen. Für lange Wege nehme ich lieber Speed."]],
  ["fly",2,3,"Schild","Zieh vom grünen Signal zum Schild.",["Siehst du das Schild? Solange es neutral ist, bietet es keinen Schutz. Jetzt ist der beste Moment.","Sobald es dir gehört, verteidigst du hier 65 % stärker."]],
  ["fly",0,4,"Finale","Zum Schluss zieh von deiner Heimat zu Rot.",["Sieh nach, ob noch rote Schiffe unterwegs sind. Auch die letzten feindlichen Flotten müssen weg.","Willst du alle auf einmal losschicken? Ein Doppeltipp ins Leere wählt alle deine Welten."]]]],
@@ -7714,10 +7722,10 @@ const school143=[
  ["pick",0,null,"Deine Flotte","Fangen wir links an. Tipp auf Blau.",["Siehst du die Zahl unter deiner Welt? So viele Schiffe stehen für dich bereit.","An der Farbe des Rings erkennst du, wem die Welt gehört. Der Ring zeigt auch, wie voll sie ist.","Grau gehört noch niemandem. Rot spielt hier gegen dich.","Wird ein Planet blasser? Dann baut er langsamer oder pausiert. Die Farbe des Rings bleibt."]],
  ["fly",0,1,"Überzahl","Zieh von Blau zum kleinen Planeten oben.",["Du musst keine Schiffe abzählen. Die Hälfte fliegt los, die andere Hälfte bleibt hier.","Bei Gleichstand hält der Verteidiger den Planeten. Plane ein paar Schiffe extra ein.","Lass dich von der Größe nicht täuschen. Kleine und große normale Welten bauen gleich schnell.","Bei 15 Schiffen fliegen 7 los. Wir runden immer ab."]],
  ["fly",1,2,"Kettenreaktion","Nimm jetzt von oben die Welt darunter ein.",["Genau deshalb hole ich mir nahe Welten zuerst. Je früher sie uns gehören, desto früher bauen sie Schiffe.","Eine große Flotte braucht länger. Für ein knappes Rennen reicht oft eine kleine Staffel.","Kreuzen wir eine feindliche Flotte, verlieren beide Seiten gleich viele Schiffe.","Mit 100 Schiffen fliegst du bei 75 % Tempo, mit 250 bei 55 %, ab 500 bei 40 %."]],
- ["up",0,null,"Investieren","Zurück zur Heimat. Tipp sie an.",["Hier lohnen sich 25 Schiffe fürs Upgrade. Statt 1,8 bekommst du dann 3 pro Sekunde.","Zähl die Sterne am Ring. Jeder steht für eine Ausbaustufe.","Noch genug Schiffe übrig? Du kannst direkt erneut auf den Pfeil tippen.","Pro Sekunde bekommst du je nach Ausbau 3, 5,5, 8,5 oder 13 Schiffe."]],
+ ["up",0,null,"Investieren","Zurück zur Heimat. Tipp sie an.",["Hier lohnen sich 25 Schiffe fürs Upgrade. Statt 1,5 bekommst du dann 2,8 pro Sekunde.","Zähl die Sterne am Ring. Jeder steht für eine Ausbaustufe.","Noch genug Schiffe übrig? Du kannst direkt erneut auf den Pfeil tippen.","Pro Sekunde bekommst du je nach Ausbau 2,8, 5,1, 8,5 oder 11,5 Schiffe."]],
  ["done",-1,null,"Sektor gesichert","Bereit für den nächsten Abschnitt?",["Hier wartet Rot auf uns. Im echten Gefecht baut dein Gegner während deines Anflugs weiter Schiffe.","Ich suche mir am Anfang nahe Welten mit wenigen Verteidigern. So bleibt zu Hause genug übrig."]]]],
  ["Versorgung",[[.19,.44,"factory",1,61],[.41,.56,"normal",1,45],[.59,.3,"fortress",0,12],[.8,.5,"normal",2,9]],[
- ["fly",0,1,"Nachschub","Zieh vom Zahnrad zur blauen Welt daneben.",["Schau, wie schnell der Nachschub ankommt. Zwischen deinen Welten fliegst du 35 % schneller.","Die Fabrik baut 2,5 Schiffe pro Sekunde. Du kannst von dort auch direkt angreifen.","Mit jedem Ausbau steigt der Ertrag auf 4, 7, 10,5 und schließlich 15,5 Schiffe pro Sekunde.","Auch die Fabrik hat das gleiche Limit wie eine normale Welt. Schick regelmäßig Nachschub los."]],
+ ["fly",0,1,"Nachschub","Zieh vom Zahnrad zur blauen Welt daneben.",["Schau, wie schnell der Nachschub ankommt. Zwischen deinen Welten fliegst du 35 % schneller.","Die Fabrik baut 2,3 Schiffe pro Sekunde. Du kannst von dort auch direkt angreifen.","Mit jedem Ausbau steigt der Ertrag auf 3,8, 6,5, 10,5 und schließlich 13,5 Schiffe pro Sekunde.","Auch die Fabrik hat das gleiche Limit wie eine normale Welt. Schick regelmäßig Nachschub los."]],
  ["all",-1,null,"Mobilisieren","Tipp zweimal schnell ins Leere.",["So hast du mit einem Doppeltipp ins Leere alle deine Welten auf einmal im Griff.","Du willst nur ein paar davon? Zieh über mehrere blaue Welten.","Zum Abwählen genügt ein einzelner Tipp ins Leere."]],
  ["batch",-1,null,"Gemeinsam ausbauen","Tipp unten auf den doppelten Pfeil.",["Beide Planeten zahlen mit eigenen Schiffen. Der Knopf erscheint erst, wenn alle genug Schiffe haben.","Der Ausbau kostet immer 25, 50, 100 und 250 Schiffe. Die Zahl deiner Welten spielt dabei keine Rolle."]],
  ["fly",1,2,"Engpass sichern","Zieh von der vorderen blauen Welt zum Schild.",["Solange das Schild grau ist, kannst du es normal erobern. Greif zu, bevor Rot es tut.","Einmal in deiner Hand, hält das Schild 65 % mehr aus.","Dafür baut es 30 % langsamer. Zum Glück haben wir die Fabrik."]],
@@ -7749,7 +7757,7 @@ const drills155=[
  ["Karten · Aufbau",[
  ["sell","Zieh die linke blaue Welt zu den Karten.","Du verkaufst die Hälfte, abgerundet. Für jedes Schiff gibt es 1 Coin. Schau beim Ziehen auf die Vorschau."],
  ["cycle","Tipp unter der leuchtenden Karte auf den Pfeil.","Tauschen kostet 3 Coins. Jeder Stapel hat für alle dieselbe Reihenfolge. Nur du bestimmst, wann du weiterziehst."],
- ["yard","Zieh die Flottenfabrik auf die linke Welt.","Die Flottenfabrik erhöht die Produktion um 15, 30 oder 50 %. Das kleine i erklärt jede Karte. Ø zeigt den mittleren Preis."],
+ ["yard","Zieh die Flottenfabrik auf die linke Welt.","Die Flottenfabrik erhöht die Produktion um 15, 30 oder 50 %. Das kleine i erklärt jede Karte. Ø ist der Basispreis. Bei Rückstand ziehst du öfter günstige Karten. Sichtbare Preise bleiben fest."],
  ["armor","Gib der oberen blauen Welt eine Panzerung.","Die Panzerung erhöht die Abwehr um 15, 30 oder 50 %. Verschiedene Ausbauten kannst du jederzeit kombinieren."],
  ["port","Setz das Verkaufsdock links ein.","Beim Verkauf bekommst du hier bis zu 100 % mehr Coins. Bei mehreren Ausbauten geht bei Eroberung einer verloren. Die übrigen fallen um eine Stufe, nie unter I."],
  ["cell","Gib der vollen Welt links einen Speicher.","Der grüne Ring speichert 30, 65 oder 100 % des Überschusses. Die Reserve füllt Lücken und fängt Schaden zuerst ab."],
@@ -7799,7 +7807,7 @@ function setup155(s){
  if(key==="armor"){n.level=1;n.fx152={yard:15}}
  if(key==="jam")t.fx152={guard:500,shield:100};
  if(key==="life"||key==="evac")n.ships=10;
- if(key==="plan")n.ships=78;
+ if(key==="plan")n.ships=78; if(key==="cell"||key==="refinery")s.nodes[0].ships=tierCap(s.nodes[0]);
  const b=bank152(s,1);b.coins=key==="sell"?0:key==="cycle"?40:200;
  const keys=drills155[g.part-7][1].map(r=>r[0]).filter(k=>!["sell","cycle"].includes(k));
  g.slot=g.step%3;
@@ -7821,7 +7829,7 @@ function success155(key){
  if(["speed","weak","pierce","jam"].includes(key)){n.ships=76;issue139(X,[n],[t])}
  if(key==="sell"||key==="cycle")guideNext()
 }
-function hand155(s,i,pos){return s.guide?.market&&!pos?s.guide.hand[i]:offer152(seed152(s),i,pos)}
+function hand155(s,i,pos,o=1){return s.guide?.market&&!pos?s.guide.hand[i]:current158(s,o,i)}
 
 
 const coachBtn=Fe("#nova143"),bolt143=Fe("#lightSolo");
@@ -8254,7 +8262,7 @@ Z_.addEventListener("webglcontextrestored",wake);
 // Nexus • room simulation.
 
 // Base costs and unboosted rates for campaign, local and network matches.
-const tierPrices=[0,25,50,100,250,0],tierProduction=[0,1.8,3,5.5,8.5,13],factoryProduction=[0,2.5,4,7,10.5,15.5];
+const tierPrices=[0,25,50,100,250,0],tierProduction=[0,1.5,2.8,5.1,8.5,11.5],factoryProduction=[0,2.3,3.8,6.5,10.5,13.5];
 // Select one safe investment. Hold back at most one source, never the only base.
 function investment(mine,worlds,role,k,available,threat,local,sim){
  if(mine.length<2||local&&!rules.upgrade)return null;
@@ -8565,26 +8573,29 @@ function mapLinks(nodes){
 function stockNeutral(nodes,seed,stock=3,copies=1){
  const homes=nodes.filter(n=>n.home),free=nodes.filter(n=>!n.owner);
  if(!homes.length||!free.length)return;
- const cheap=new Set(),distance=new Map();
- const take=free.length>=homes.length*10?4:free.length>=homes.length*6?3:2;
- for(const home of homes){
-  const ranked=free.map(n=>[n,Math.hypot(n.x-home.x,n.y-home.y)]).sort((a,b)=>a[1]-b[1]);
+ const count=free.length/homes.length,inner=count>=7?2:1,near=inner+(count>=10?3:2);
+ const bands=new Map(),ranges=new Map();
+ for(const h of homes){
+  const ranked=free.map(n=>[n,Math.hypot(n.x-h.x,n.y-h.y)]).sort((a,b)=>a[1]-b[1]);
   ranked.forEach(([n,d],i)=>{
-    if(i<take)cheap.add(n);
-    distance.set(n,Math.min(distance.get(n)??Infinity,d))
+   const k=Math.floor(n.id/copies);
+   bands.set(k,Math.min(bands.get(k)??2,i<inner?0:i<near?1:2));
+   ranges.set(k,Math.min(ranges.get(k)??Infinity,d))
   })
  }
- const far=free.filter(n=>!cheap.has(n)),low=Math.min(...far.map(n=>distance.get(n))),high=Math.max(...far.map(n=>distance.get(n)));
+ const far=[...ranges].filter(([k])=>bands.get(k)===2).map(p=>p[1]),low=Math.min(...far),high=Math.max(...far);
  for(const n of free){
-  const roll=roomRand(seed^Math.imul(Math.floor(n.id/copies)+1,0x632be5ab));
-  if(cheap.has(n)){n.ships=5+Math.floor(roll()*11);continue}
-  const d=high-low>1e-6?Math.round((distance.get(n)-low)/(high-low)*1e6)/1e6:.5;
-  const u=roll(),v=roll(),depth=.68*d+.32*v;
-  const standard=u<.045*d?51+29*depth:u<.14+.29*d?31+19*depth:16+14*depth;
-  const budgets=[9+6*depth,15+15*depth,standard,23+27*depth,30+35*depth,42+38*depth];
-  n.ships=Math.min(80,Math.round(Math.max(...budgets.slice(0,stock))))
+  const k=Math.floor(n.id/copies),rnd=roomRand(seed^Math.imul(k+1,0x632be5ab)),band=bands.get(k);
+  const depth=high-low>1e-6?Math.round((ranges.get(k)-low)/(high-low)*1e6)/1e6:.5;
+  const u=rnd(),v=rnd(),d=.68*depth+.32*v;
+  const base=band===0?6+6*u:band===1?16+8*u:32+27*d+7*u;
+  const scale=[0,.45,.72,1,1.18,1.38,1.65][stock]||1;
+  n.ships=Math.min(80,Math.max(5,Math.round((base+premium161(n.type))*scale)))
  }
 }
+function premium161(type){return type==="factory"?12:type==="normal"?0:7}
+
+
 function scatterMap(nodes,width,count,random,seed,stock){
  const copy=nodes.map(n=>({...n}));
  let best=null,high=-1;
@@ -8625,7 +8636,10 @@ function scatterMap(nodes,width,count,random,seed,stock){
   }
  }
  stockNeutral(best,seed,stock,high<.8?count:1);
- placeIndustry(best,1,Math.min(.825,openingBalance(best,count)));return {nodes:best,width,edges:mapLinks(best),balance:openingBalance(best,count)}
+ const initial=best.map(n=>n.type),minimum=Math.min(.825,openingBalance(best,count));
+ placeIndustry(best,1,minimum);stockNeutral(best,seed,stock,high<.8?count:1);
+ if(openingBalance(best,count)<minimum){best.forEach((n,j)=>n.type=initial[j]);stockNeutral(best,seed,stock,high<.8?count:1)}
+ return {nodes:best,width,edges:mapLinks(best),balance:openingBalance(best,count)}
 }
 
 
@@ -8639,8 +8653,8 @@ function validPilot(p){
 function pilotConfig(p,o,seed,base=2){
  const r=roomRand(seed^Math.imul(o,0x7f4a7c15));
  const tactic=p.tactic||[1,2,3,4,5,6,7,8,10,11][Math.floor(r()*10)];
- const rank=p.strength??base,strength=[0,0,1,1,1,2,2,3,4,5][rank];
- return {o,strength,rank,tactic,role:"-RFWSAIKGNTL"[tactic],next:Math.round(([8,6.8,5.8,4.9,4.1,3.6,3.1,2.65,2.1,1.55][rank]+r()*.55)*matchRate)}
+ const rank=p.strength??base,strength=[0,0,1,1,2,3,3,3,4,5][rank];
+ return {o,strength,rank,tactic,role:"-RFWSAIKGNTL"[tactic],next:rank===9?5:Math.round(([8,6.8,5.8,4.3,3.45,2.7,2.3,1.8,1.1,1.55][rank]+r()*.55)*matchRate)}
 }
 function priorityFactor(role,n,t){
  switch(role){
@@ -8654,6 +8668,7 @@ function priorityFactor(role,n,t){
 function setupSkirmishBots(g,cfg){
  g.ai=g.ai.map(({o})=>{
   const bot=pilotConfig(cfg.pilots[o-2],o,cfg.seed);
+  if(bot.rank===9)for(const n of g.nodes)if(n.home&&n.owner===o)n.ships=60;
   return {...bot,t:bot.next/matchRate,custom:true}
  })
 }
@@ -8763,7 +8778,7 @@ function roomGalaxy(count,opt,seed){
  const offset=Math.floor(random()*4);
  for(let k=0;k<nSpecial;k++)for(const id of specials[k])nodes[id].type=["factory","fortress","relay","attack"][(offset+k)%4];
  if(opt.shape===1)return scatterMap(nodes,width,count,random,seed,opt.stock);
- stockNeutral(nodes,seed,opt.stock,count);placeIndustry(nodes,count);
+ stockNeutral(nodes,seed,opt.stock,count);placeIndustry(nodes,count);stockNeutral(nodes,seed,opt.stock,count);
  // Rotationally symmetric backbone plus short branches. Connections are visual, as in skirmish.
  const parent=nodes.map(n=>n.id),degree=nodes.map(()=>0);
  function root(i){while(parent[i]!==i)i=parent[i];return i}
@@ -8846,7 +8861,7 @@ const deck152=[
  ["twin","Flottenbund",[[120,180]],[],"Zwei eigene Welten verbinden"],
  ["cell","Speicher",[[20,40],[50,90],[90,150]],[30,65,100],"Überschuss als Reserve und Schutz"],
  ["shield","Schutzschild",[[20,40],[45,75],[75,105]],[50,85,100],"Schaden abfangen · 5 s"],
- ["reinforce","Verstärkung",[[35,35],[75,75],[150,150]],[25,50,100],"Schiffe sofort"],
+ ["reinforce","Verstärkung",[[30,40],[65,85],[135,165]],[25,50,100],"Schiffe sofort"],
  ["speed","Speed",[[30,60]],[],"Alle Flotten +75 % · 10 s"],
  ["weak","Abwehrbruch",[[30,50],[50,80],[80,120]],[20,35,50],"Verteidigung · 10 s"],
  ["swap","Seitenwechsel",[[150,250]],[],"5 s Kontrolle · Kein Verkauf, keine letzte Welt"],
@@ -8858,32 +8873,92 @@ const deck152=[
  ["refinery","Raffinerie",[[30,50],[60,100],[120,180]],[15,25,40],"Überschuss in Coins umwandeln"],
  ["jam","Systemstörung",[[60,100]],[],"Alle Eigenschaften aus · 6 s"]
 ];
+// Sample once per half second. Only the authority prices the next offer.
+const value158=new Map(deck152.map(([key,,bands,values])=>[key,v=>{
+ const [a,b]=bands[Math.max(0,values.indexOf(v))];return (a+b)/2
+}]));
+function assets158(s){
+ const a=Array(9).fill(0);
+ for(const n of s.nodes){
+  if(n.off||!n.owner)continue;
+  const f=n.fx152||{},o=f.lease?f.original:n.owner;
+  a[o]+=n.ships+({factory:50,attack:45,fortress:45,relay:40}[n.type]||35)+[0,0,25,80,190,450][n.level]+.85*(f.stored||0);
+  if(n.trap156&&!n.fuse156)a[o]+=.6*value158.get("trap")();
+  if(n.blitz)a[o]+=value158.get("rush")(n.surge156)*n.blitz/8;
+  if(f.partner!=null)a[o]+=.375*value158.get("twin")();
+  if(f.guard)a[o]+=value158.get("shield")(f.shield)*f.guard/5;
+  if(f.lease)a[n.owner]+=value158.get("swap")()*f.lease/5;
+  for(const k of ["armor","yard","slow","cell","refinery","port","evac","life","pierce"])
+   if(f[k])a[o]+=value158.get(k)(f[k])*(["evac","life","pierce"].includes(k)?.6:.75)
+ }
+ for(const f of s.fleets)if(!f.illusion)a[f.owner]+=f.n;
+ s.banks152?.forEach((b,o)=>{if(b)a[o]+=b.coins+b.speed*value158.get("speed")()/10+(b.plan ? .6*value158.get("plan")() : 0)});
+ return a
+}
+function sample158(s){
+ const t=orderClock(s);
+ if(s.guide||s.next158>t)return;
+ s.next158=t+.5-1e-8;
+ const history=s.history158??=[];
+ history.push(assets158(s));if(history.length>20)history.shift()
+}
+function tilt158(s,o){
+ const t=orderClock(s),h=s.history158;
+ if(!(t>=20)||!h?.length||s.guide)return 0;
+ const active=new Set();
+ for(const n of s.nodes)if(n.owner&&!n.off)active.add(n.fx152?.lease?n.fx152.original:n.owner);
+ for(const f of s.fleets)if(f.n&&!f.illusion)active.add(f.owner);
+ const score=i=>h.reduce((v,row)=>v+row[i],0)/h.length;
+ const rival=[...active].filter(i=>!allied(s,i,o));if(!rival.length)return 0;
+ let mine=score(o),ref;
+ if(s.teams){
+  const mean=i=>{const team=[...active].filter(j=>allied(s,i,j));return team.reduce((v,j)=>v+score(j),0)/Math.max(1,team.length)};
+  mine=(mine+mean(o))/2;ref=Math.max(...rival.map(mean))
+ }else{
+  const r=rival.map(score).sort((a,b)=>b-a);
+  ref=s.cfg?.mode==="campaign"||r.length===1?r[0]:(r[0]+r[1])/2
+ }
+ return Math.max(-1,Math.min(1,2*(mine/Math.max(1,ref)-1)))*(t<40?.5:1)
+}
+function advance158(s,o,b,i){
+ b.pos[i]++;(b.tilt??=[0,0,0])[i]=tilt158(s,o)
+}
+function current158(s,o,i){
+ const b=bank152(s,o);
+ return offer152(seed152(s),i,b.pos[i],b.tilt?.[i]||0)
+}
+
 const open154=new Map();
-function offer152(seed,pile,pos){
- if(pos!==0)return draw154(seed,pile,pos);
+function offer152(seed,pile,pos,x=0){
+ if(pos!==0)return draw154(seed,pile,pos,null,x);
  if(!open154.has(seed)){
   if(open154.size>=64)open154.clear();
   let hand;
   for(let i=0;i<512;i++){
    hand=[0,1,2].map(j=>draw154(seed^Math.imul(i,0x3535f7ad),j,0));
-   if(new Set(hand.map(c=>c.key)).size===3&&hand.some(c=>c.price<=35)&&hand.filter(c=>c.price>100).length<=1&&hand.some(c=>["reinforce","speed","shield","weak","jam"].includes(c.key)))break;
+   if(new Set(hand.map(c=>c.key)).size===3&&hand.some(c=>c.price<=40)&&hand.filter(c=>c.price>110).length<=1&&hand.some(c=>["reinforce","speed","shield","weak","jam"].includes(c.key)))break;
    hand=null
   }
   open154.set(seed,hand||[0,1,2].map((j)=>draw154(seed,j,0,["reinforce","yard","speed"][j])))
  }
  return {...open154.get(seed)[pile]}
 }
-function draw154(seed,pile,pos,force){
+function draw154(seed,pile,pos,force,x=0){
  const rnd=roomRand((seed^Math.imul(pile+1,0x93af76bd)^Math.imul(pos+11,0x52851cb5))>>>0);
  const weight=d=>10+(d[2].length>1?d[2].length:0);
  let roll=rnd()*deck152.reduce((v,d)=>v+weight(d),0);
  const d=deck152.find(row=>row[0]===force)||deck152.find(row=>(roll-=weight(row))<0)||deck152[0];
  const [key,name,bands,values,info]=d,l=Math.floor(rnd()*bands.length),[lo,hi]=bands[l],avg=(lo+hi)/2;
- // Gaussian weights on the actual five-coin grid (roughly 4% at 80 and 120).
- const w=p=>Math.exp(-1.7*((p-avg)/Math.max(1,hi-avg))**2);
- let total=0;for(let p=lo;p<=hi;p+=5)total+=w(p);
- let price=lo,r=rnd()*total;
- while(price<hi&&(r-=w(price))>0)price+=5;
+ // Same quantile per pile position for every player. Only the weights change.
+ const floor=key==="reinforce"?values[l]:5,span=hi-avg;
+ const first=Math.max(floor,lo-(x<0?(x<-.5?10:5):0)),last=hi+(x>0?(x>.5?10:5):0);
+ const w=p=>{
+  const z=Math.max(-1,Math.min(1,(p-avg)/span)),extra=Math.abs(p-avg)-span;
+  return Math.exp(-1.7*z*z+1.4*x*z)*(extra<=0?1:(extra===5?.65:.35)*x*x)
+ };
+ let total=0;for(let p=first;p<=last;p+=5)total+=w(p);
+ let price=first,r=rnd()*total;
+ while(price<last&&(r-=w(price))>0)price+=5;
  return {key,name,level:l+1,levels:bands.length,value:values[l]||0,price,avg,info,pos,pile}
 }
 function bank152(s,o){
@@ -8957,10 +9032,10 @@ function transact152(s,o,cmd){
  if(!Number.isInteger(index)||index<0||index>2||!Array.isArray(data)||data[0]!==b.pos[index])return false;
  if(action==="cycle"){
   if(b.coins<3)return false;
-  b.coins-=3;b.pos[index]++;return true
+  b.coins-=3;advance158(s,o,b,index);return true
  }
  if(action!=="card")return false;
- const c=s.guide?.market?s.guide.hand[index]:offer152(seed152(s),index,b.pos[index]),k=c.key;
+ const c=s.guide?.market?s.guide.hand[index]:current158(s,o,index),k=c.key;
  if(b.coins<c.price)return false;
  const src=decode(data[1]),dst=decode(data[2]);
  if(!src||!dst||src.some(n=>!n)||dst.some(n=>!n))return false;
@@ -9004,7 +9079,7 @@ function transact152(s,o,cmd){
   else if(k==="slow"){f.slow=c.value;f.radius=blastCore*[0,.75,1,1.5][c.level]}
   else f[k]=c.value||1
  }
- b.coins-=c.price;b.pos[index]++;return true
+ b.coins-=c.price;advance158(s,o,b,index);return true
 }
 function move152(s,a,z,num){
  if(num<=0||s.fleets.length>=360)return false;
@@ -9098,6 +9173,7 @@ function traps156(s,dt){
 }
 function stepCards152(s,dt){
  if(s.guide&&!s.guide.market||s.demo)return;
+ sample158(s);
  if(s.nodes.some(n=>n.fuse156>0))traps156(s,dt);
  const zones=[],watch=[],twins=[],transit=new Map();
  for(const n of s.nodes){
@@ -9170,7 +9246,7 @@ function storage152(n,cap){
  const take=Math.min(f.stored,cap-n.ships);n.ships+=take;f.stored-=take
 }
 function packCards152(s){
- return {banks:s.banks152?.map(b=>b&&[b.coins,...b.pos,b.speed,b.sale,b.ids,b.plan||null])||[],fx:s.nodes.filter(n=>!n.off&&(n.fx152||n.trap156||n.surge156)).map(n=>[n.id,{...n.fx152,...(n.surge156?{surge:n.surge156}:{}),...(n.trap156?{trapOwner:n.trap156,trapBy:n.trapBy156,fuse:n.fuse156||0}:{})}])}
+ return {banks:s.banks152?.map(b=>b&&[b.coins,...b.pos,b.speed,b.sale,b.ids,b.plan||null,b.tilt||[0,0,0]])||[],fx:s.nodes.filter(n=>!n.off&&(n.fx152||n.trap156||n.surge156)).map(n=>[n.id,{...n.fx152,...(n.surge156?{surge:n.surge156}:{}),...(n.trap156?{trapOwner:n.trap156,trapBy:n.trapBy156,fuse:n.fuse156||0}:{})}])}
 }
 
 
@@ -9180,8 +9256,9 @@ function botCards152(s){
  s.nextCards152=now+.40;
  for(const bot of s.bots||s.ai||[]){
   const o=bot.o,b=bank152(s,o),rank=bot.rank??Math.max(1,Math.min(8,Math.round((bot.diff??.45)*8)));
-  if(b.think>now||now<27-rank*2)continue;
-  b.think=now+Math.max(.7,5.2-rank*.49);
+  const expert=bot.rank>=6&&!s.guide;
+  if(b.think>now||now<(expert?6:27-rank*2))continue;
+  b.think=now+(expert?[1.6,1.1,.76,.39][rank-6]:Math.max(.7,5.2-rank*.49));
   const own=s.nodes.filter(n=>!n.off&&n.owner===o&&!n.fx152?.lease);
   const enemy=s.nodes.filter(n=>!n.off&&hostile152(s,o,n));
   if(!own.length||!enemy.length)continue;
@@ -9201,8 +9278,41 @@ function botCards152(s){
   const value=n=>tierRate(n)+n.ships*.03+(n.type==="attack"?2:0);
   const richest=own.filter(n=>!damage.has(n)&&!n.blitz&&!n.fx152?.rescue).sort((a,b)=>b.ships-a.ships)[0];
   const front=own.slice().sort((a,b)=>risk(b)-risk(a))[0],panic=risk(front)>.55;
+  // Buy a rescue only if the card actually changes the projected result.
+  if(expert&&rank>=8&&damage.size){
+   let saved=false;
+   for(const n of own.filter(n=>damage.has(n)).sort((a,b)=>value(b)-value(a))){
+    const eta=flight.get(n),loss=damage.get(n);
+    if(eta>1.8||n.fx152?.life||n.fx152?.rescue)continue;
+    const reserve=predicted153(s,n,eta);
+    if(loss<reserve)continue;
+    const offers=b.pos.map((_,i)=>current158(s,o,i)).filter(c=>{
+     if(!eligible152(s,o,c,n))return false;
+     return c.key==="reinforce"&&c.value+reserve>loss||
+      c.key==="shield"&&!n.fx152?.jam&&!n.fx152?.guard&&loss*(1-c.value/100)<=reserve||
+      c.key==="life"&&n.level>=3
+    }).sort((a,b)=>a.price-b.price);
+    const card=offers[0];
+    if(!card||card.price>loss+18*n.level+reserve*.5)continue;
+    const funding=[];let proceeds=0;
+    if(b.coins<card.price){
+     const donors=own.filter(a=>a!==n&&!damage.has(a)&&a.ships>=10&&closestHostile(a,enemy)>195)
+      .sort((a,b)=>effect152(b,"port")-effect152(a,"port")||b.ships-a.ships);
+     for(const a of donors){
+      if(funding.length>=(s.opt?.limit||64))break;
+      proceeds+=Math.floor(a.ships/2)*(100+effect152(a,"port"));
+      funding.push(a.id);if(b.coins+Math.round(proceeds/100)>=card.price)break
+     }
+     if(b.coins+Math.round(proceeds/100)<card.price||!transact152(s,o,["sell",funding]))continue;
+     b.tradeAt=now+4
+    }
+    if(transact152(s,o,["card",card.pile,[card.pos,[n.id],[]]])){saved=true;break}
+   }
+   if(saved)continue
+  }
+
   const picks=b.pos.map((pos,i)=>{
-   const c=offer152(seed152(s),i,pos),k=c.key;
+   const c=current158(s,o,i),k=c.key;
    let src=[],dst=[],score=0;
    const select=(nodes,rate)=>{
     for(const n of nodes)if(eligible152(s,o,c,n)){
@@ -9232,12 +9342,49 @@ function botCards152(s){
     src=own.filter(n=>n.ships>=16).sort((a,b)=>b.ships-a.ships).slice(0,Math.min(3,s.opt?.limit||3)).map(n=>n.id);
     if(src.length){dst=[t.id];score=k==="fake"?8:23}
    }
+   if(expert&&score){
+    const target=src.length?find152(s,src[0]):null;
+    if(k==="shield"&&target){
+     const u=flight.get(target),prevent=(damage.get(target)||0)*c.value/100;
+     if(u>2.2||prevent<c.price*.42&&risk(target)<.9)score=0;
+     else score+=prevent
+    }
+    if(k==="reinforce"&&target&&risk(target)<.72)score=0;
+    if(k==="yard"&&target)score*=target.level>=3?1.7:.6;
+    if(k==="rush")score*=Math.min(2,src.reduce((t,id)=>t+tierRate(find152(s,id)),0)*8*c.value/100/c.price);
+    if(k==="fake")score*=.25;
+    if(k==="plan")score*=c.price<=c.avg&&own.length>3?1.05:.25;
+    if(k==="weak"&&target)score*=Math.min(2,(hits.get(target)||0)/Math.max(1,c.price));
+    if(k==="speed"&&hits.size<2&&[...hits.values()].reduce((v,w)=>v+w,0)<60)score*=.25;
+    if(k==="weak"&&target&&flight.get(target)>2.4)score=0;
+    if(k==="jam"&&target&&!target.fx152?.guard&&defense139(target)<1.4)score*=.2;
+    if(k==="rush"&&c.level===1&&!panic)score*=.3;
+    score*=Math.max(.7,Math.min(1.5,c.avg/c.price))
+   }
    return {c,src,dst,score:score/(1+c.price/120)}
   }).sort((a,b)=>b.score-a.score);
-  const choice=picks.find(p=>p.score>0&&p.c.price<=b.coins);
+  const choice=picks.find(p=>p.score>(expert?12:0)&&p.c.price<=b.coins);
   if(choice){
    const {c,src,dst}=choice;
    if(transact152(s,o,["card",c.pile,[c.pos,src,dst]]))continue
+  }
+  if(expert&&now>=(b.tradeAt||0)&&own.length>=2){
+   // Cash out a doomed garrison only when no normal reinforcement can arrive.
+   const doomed=own.find(n=>risk(n)>1.5&&flight.get(n)<.48&&n.ships>=10&&!n.fx152?.life&&!n.fx152?.evac);
+   if(doomed&&!s.fleets.some(f=>f.owner===o&&(f.to===doomed||f.to===doomed.id))){
+    if(transact152(s,o,["sell",[doomed.id]])){b.tradeAt=now+1;continue}
+   }
+   if(!richest)continue;
+   const pick=picks.find(p=>p.score>=25&&p.c.price>b.coins&&
+    p.c.price<=b.coins+Math.round(Math.floor(richest.ships/2)*(1+effect152(richest,"port")/100))&&
+    (panic&&["shield","reinforce","life","evac"].includes(p.c.key)||
+     p.c.key==="rush"&&p.src.length>=4&&panic&&p.c.price<=p.c.avg||
+     p.c.key==="yard"&&p.score>=48&&tierRate(find152(s,p.src[0]))*p.c.value*.6>=p.c.price&&p.c.price<=p.c.avg||
+     p.c.key==="speed"&&p.score>=32&&hits.size>=2||p.c.key==="weak"&&p.score>=55||p.c.key==="jam"&&p.score>=52));
+   if(pick&&richest.ships>=22&&!(richest.lock149>now)&&transact152(s,o,["sell",[richest.id]])){
+    b.tradeAt=now+4;
+    transact152(s,o,["card",pick.c.pile,[pick.c.pos,pick.src,pick.dst]]);continue
+   }
   }
   if(now<(b.tradeAt||0))continue;
   const best=picks[0],poor=picks[2];
@@ -9252,7 +9399,7 @@ function botCards152(s){
 
 function validCards152(c,n,size){
  const id=v=>Number.isInteger(v)&&v>=0&&v<size,ids=a=>Array.isArray(a)&&a.length<=size&&a.every(id);
- return !!c&&Array.isArray(c.fx)&&c.fx.length<=size&&c.fx.every(row=>Array.isArray(row)&&id(row[0])&&row[1]&&typeof row[1]==="object"&&Object.values(row[1]).every(Number.isFinite))&&Array.isArray(c.banks)&&c.banks.length<=n+1&&c.banks.every(b=>b==null||Array.isArray(b)&&b.length===8&&Number.isSafeInteger(b[0])&&b.slice(0,6).every(v=>Number.isFinite(v)&&v>=0)&&ids(b[6])&&(!b[7]||Array.isArray(b[7])&&b[7].length===2&&b[7].every(ids)))
+ return !!c&&Array.isArray(c.fx)&&c.fx.length<=size&&c.fx.every(row=>Array.isArray(row)&&id(row[0])&&row[1]&&typeof row[1]==="object"&&Object.values(row[1]).every(Number.isFinite))&&Array.isArray(c.banks)&&c.banks.length<=n+1&&c.banks.every(b=>b==null||Array.isArray(b)&&b.length===9&&Array.isArray(b[8])&&b[8].length===3&&b[8].every(x=>Number.isFinite(x)&&Math.abs(x)<=1)&&Number.isSafeInteger(b[0])&&b.slice(0,6).every(v=>Number.isFinite(v)&&v>=0)&&ids(b[6])&&(!b[7]||Array.isArray(b[7])&&b[7].length===2&&b[7].every(ids)))
 }
 
 
@@ -9430,9 +9577,313 @@ function forecast140(s,n,seconds){
  const base=s.local?localRate(n):tierRate(n),cap=s.local?sh(n):tierCap(n);
  return produce139(ghost,base,cap,1,seconds)
 }
+// Upper difficulties share the same legal commands and combat model as the player.
+const policy160={tempo:.23,attack:1.6,factory:1.8,margin:.18};
+const tuning161=[1.5,.4,25];
+function pilot160(s,bot){
+ const g=s.local?X:s,o=bot.o,rank=bot.rank,role=bot.role,now=orderClock(g);
+ const {tempo,attack,factory,margin}=rank===9?policy160:{tempo:.43,attack:2,factory:1.7,margin:.1};
+ const interval=tempo*[3.05,2.2,1.4,1][rank-6];
+ // Prefer close targets when an attack would stall a valuable producer.
+ const horizon=[4,3.3,2.8,2.4][rank-6];
+ const supplyFloor=[70,50,35,25][rank-6];
+ bot.next=s.step+Math.max(4,Math.round(interval*matchRate*(.9+.2*s.rand())));
+ const all=g.nodes.filter(n=>!n.off),mine=all.filter(n=>n.owner===o);
+ if(!mine.length)return;
+ const ally=n=>allied(g,n.owner,o),enemy=all.filter(n=>n.owner&&!ally(n)),targets=all.filter(n=>!ally(n));
+ if(!targets.length)return;
+ const use=a=>s.local?s.execute(a):roomOrder(g,o,a),limit=s.opt.limit||64;
+ const rate=s.local?localRate:tierRate,cap=s.local?sh:tierCap,def=s.local?ia:defense139;
+ const dist=(a,b)=>Math.max(0,Math.hypot(a.x-b.x,a.y-b.y)-a.r-b.r);
+ const half=a=>Math.floor(a.ships/2),cost=s.local?Ws:tierCost;
+ const zones=all.some(n=>n.fx152?.slow),fast=g.banks152?.[o]?.speed;
+ const eta=(a,n)=>{
+  const v=80*speed139(special152(a)==="relay",n.owner===o,half(a),s.local?rules.relay:1.7);
+  return zones||fast?arrival153(g,o,a,n,v,a.r):dist(a,n)/(v*(s.local?rules.flight:1))
+ };
+ const incoming=new Map();
+ for(const f of g.fleets){
+  if(!f.n||f.dead||f.illusion&&allied(g,f.owner,o))continue;
+  const n=typeof f.to==="number"?g.nodes[f.to]:f.to;if(!n||n.off)continue;
+  const t=arrival153(g,f.owner,f,n,f.speed),own=allied(g,f.owner,o);
+  const a=incoming.get(n)||[];a.push({t,own,q:f.n*(n.owner&&!allied(g,n.owner,f.owner)?damage153(g,n,t,f.strike):1)});incoming.set(n,a)
+ }
+ // Read visible departures, including an opponent's race for neutral planets.
+ const memory=bot.scan161||new Map(),open=new Set();
+ let out=0,home=0;
+ {
+  const next=new Map();
+  for(const z of enemy){
+   const prev=memory.get(z.id);
+   if(prev&&prev.owner===z.owner&&(prev.ships>z.ships*1.35+2||prev.until>now))open.add(z);
+   next.set(z.id,{owner:z.owner,ships:z.ships,until:prev&&prev.ships>z.ships*1.35+2?now+3:prev?.until||0});
+   home+=z.ships
+  }
+  for(const f of g.fleets)if(!allied(g,f.owner,o)&&!(typeof f.to==="number"?g.nodes[f.to]:f.to)?.owner)out+=f.n;
+  bot.scan161=next
+ }
+ const spreading=(out>home*.38||enemy.length>mine.length+1);
+ const foes=new Set(enemy.map(z=>z.owner)).size;
+ const empire=enemy.length/Math.max(1,foes);
+ const racing=out>home*.25||empire>=mine.length+1&&now<40;
+ if(racing)bot.raceUntil=now+4;
+ const respond=(now<10||now<bot.raceUntil);
+ const [strategy,guardRatio,siege]=respond?tuning161:[.9,.18,21];
+ const finish=mine.length>=2*enemy.length&&enemy.length>0, exposed=new Set();
+ const noUpgrade=new Set(),gaps=new Map(),busy=new Set(),front=new Map(),under=new Set();
+ const send=(a,n)=>{
+  const ok=use(["send",a.map(x=>x.id),n.id]);
+  if(ok&&n.owner&&!ally(n))bot.lastStrike=now;
+  return ok
+ };
+ for(const n of all)if(ally(n)){
+  let closest=Infinity,potential=0;
+  for(const z of enemy){
+   const d=dist(n,z)/(special152(z)==="relay"?136:80);
+   closest=Math.min(closest,d);
+   if(d<3.6)potential+=half(z)/(1+d*.6)
+  }
+  front.set(n,closest);
+  const arrivals=incoming.get(n)||[];let balance=0,need=0,deadline=Infinity;
+  for(const f of arrivals.sort((a,b)=>a.t-b.t)){
+   balance+=f.own?-f.q:f.q;
+   if(f.own)continue;
+   const gap=balance-n.ships-reserve154(n)-forecast140(s,n,f.t);
+   if(gap>need){need=gap;deadline=f.t}
+   if(gap>-half(n)-3)under.add(n)
+   if(gap>-tierCost(n)-4)noUpgrade.add(n)
+  }
+  if(need>0)gaps.set(n,[need,deadline]);
+  if(!finish&&potential>half(n)*1.25&&closest<2.6)exposed.add(n)
+  if(rank>=8&&!finish&&n.owner===o&&n.level>=2&&closest<3&&n.ships-cost(n)+rate(n)*closest<potential*1.2)noUpgrade.add(n)
+ }
+ if(mine.length<=2&&now<24)for(const a of mine){
+  let incomingThreat=0;
+  for(const z of enemy){
+   const t=dist(z,a)/(special152(z)==="relay"?136:80);
+   incomingThreat+=Math.max(0,half(z)-t*rate(a))
+  }
+  if(incomingThreat>half(a)*0.95&&!spreading)exposed.add(a)
+ }
+ const free=a=>!busy.has(a)&&!under.has(a)&&half(a)>=3;
+ for(const [n,[gap,deadline]] of [...gaps].sort((a,b)=>rate(b[0])-rate(a[0]))){
+  const donors=mine.filter(a=>a!==n&&free(a)&&!exposed.has(a)&&eta(a,n)<deadline+.03).sort((a,b)=>eta(a,n)-eta(b,n));
+  let total=0;const help=[];
+  for(const a of donors){help.push(a);total+=half(a);if(total>gap+2||help.length>=limit)break}
+  if(total>gap&&send(help,n))help.forEach(a=>busy.add(a));
+  else if(rank>=8&&n.owner===o&&half(n)>2&&deadline<.65&&!n.fx152?.life&&mine.length>1){
+   const safe=mine.filter(a=>a!==n&&!gaps.has(a)).sort((a,b)=>eta(n,a)-eta(n,b))[0];
+   if(safe&&send([n],safe))busy.add(n)
+  }
+ }
+ // Grow safe production before spending on remote targets. Keep strong rear worlds producing.
+ const neutral=targets.filter(n=>!n.owner),early=mine.length<=2&&neutral.length>0;
+ for(const a of mine){
+  // Start with cheap, nearby colonies before committing to the next upgrade.
+  if(now<21&&a.level<3&&neutral.some(n=>n.ships<=17&&n.ships+1<=half(a)&&!incoming.has(n)&&eta(a,n)<3.8))continue;
+  if(!free(a)||noUpgrade.has(a)||exposed.has(a)&&(a.level>2||a.ships<cost(a)+22)||a.level>=5||a.fx152?.lease||a.stall>0||s.local&&!rules.upgrade)continue;
+  const price=cost(a),rear=front.get(a)>3,buffer=rear?1:7;
+  if(incoming.get(a)?.some(f=>!f.own&&a.ships-price+forecast140(s,a,f.t)<=f.q+3))continue;
+  if(early&&a.level>=2&&now<4||a.level===4&&(!rear||now<90))continue;
+  if(a.ships>=price+buffer&&use(["up",a.id])){
+   if(a.ships<buffer+10)busy.add(a)
+  }else if(!finish&&a.level<4&&front.get(a)>2.1&&a.ships>=price*0.22&&price-a.ships<rate(a)*16)busy.add(a)
+ }
+ // Invest from developed worlds. Avoid duplicate funding while supply is in flight.
+ if(!finish&&mine.length>=2&&now>(bot.financeAt||0)&&(!s.local||rules.upgrade)){
+  let project,high=0;
+  for(const z of mine){
+   if(z.level>3||z.fx152?.lease||front.get(z)<2.4||incoming.has(z)||under.has(z)||exposed.has(z)||z.stall>0)continue;
+   const wait=(cost(z)+2-z.ships)/rate(z);
+   if(wait<4)continue;
+   for(const a of mine){
+    if(a===z||!free(a)||exposed.has(a)||a.level<4||front.get(a)<2.6||half(a)<6||half(a)>cost(z)*2)continue;
+    const t=eta(a,z);
+    if(t>4||t+1>wait||z.ships+half(a)+t*rate(z)<cost(z)*0.2)continue;
+    const score=(Math.min(wait-t,half(a)/rate(z))*(z.level+1))/((t+1)*half(a));
+    if(score>high){high=score;project={a,z}}
+   }
+  }
+  if(project&&send([project.a],project.z)){
+   busy.add(project.a);busy.add(project.z);
+   bot.financeAt=now+[2,1,.6,.25][rank-6]
+  }
+ }
+
+ // Lift range and development restrictions when upgrades are disabled or the front stalls.
+ const breakout=(s.local&&!rules.upgrade)||(now>35&&now-(bot.lastStrike||0)>10&&
+  (!neutral.length||mine.some(a=>a.ships>=cap(a)*.8)));
+ let ready=mine.filter(a=>(breakout||a.level>=4||front.get(a)<1.7||finish||early||now<15)&&free(a)&&Math.max(a.lock149||0,a.nextShot||0)<=now+.001);
+ // Break a blockade by combining the largest safe sources, even with a small selection limit.
+ if(finish&&ready.length>1){
+  const victim=enemy.slice().sort((a,b)=>a.ships*def(a)-b.ships*def(b))[0];
+  const hitters=ready.filter(a=>half(a)>=5).sort((a,b)=>half(b)/(2+eta(b,victim))-half(a)/(2+eta(a,victim))).slice(0,limit);
+  const hits=incoming.get(victim)||[];
+  let force=0,latest=0;
+  for(const a of hitters){
+   const t=eta(a,victim);force+=half(a)*damage153(g,victim,t,effect152(a,"pierce"));latest=Math.max(latest,t)
+  }
+  if(hitters.length&&!hits.some(f=>f.own)&&force>1.3*(victim.ships+forecast140(s,victim,latest)+reserve154(victim)+hits.reduce((q,f)=>q+f.q,0))&&send(hitters,victim)){
+   hitters.forEach(a=>busy.add(a));ready=ready.filter(a=>!busy.has(a))
+  }
+ }
+ const booked=new Set();
+ // Split only against one empire and only if each part should win on arrival.
+ if(rank>=8&&limit>=1&&ready.length&&enemy.length>=4&&now>=8){
+  const a=ready.reduce((best,n)=>n.ships>best.ships?n:best);
+  if(half(a)>=28&&!exposed.has(a)){
+   const part=Math.floor(half(a)/2),options=[];
+   for(const n of enemy){
+    if(incoming.has(n))continue;
+    const t=arrival153(g,o,a,n,80*speed139(special152(a)==="relay",false,part,s.local?rules.relay:1.7),a.r);
+    if(part*damage153(g,n,t,effect152(a,"pierce"))>n.ships+forecast140(s,n,t)+reserve154(n)+3)options.push(n)
+   }
+   for(const n of options){
+    const pair=allowedTargets(all,options.filter(z=>z.owner===n.owner)).slice(0,2);
+    if(pair.length===2&&use(["spread",[a.id],pair.map(z=>z.id)])){
+     pair.forEach(z=>booked.add(z));busy.add(a);ready=ready.filter(x=>x!==a);break
+    }
+   }
+  }
+ }
+ // Price the best simultaneous strike against projected reinforcements.
+ if(rank>=8&&ready.length>=2&&limit>=2&&enemy.length&&now>22&&!finish&&now>=(bot.siegeAt||0)){
+  let best,high=0;
+  for(const z of enemy){
+   if(booked.has(z))continue;
+   const f=incoming.get(z)||[];
+   if(f.some(h=>h.own))continue;
+   const available=[];
+   for(const a of ready){
+    const t=eta(a,z),num=half(a);
+    if(t>5||a.stall>0||num<18||exposed.has(a)&&t>2)continue;
+    const power=num*damage153(g,z,t,effect152(a,"pierce"));
+    if(power>0)available.push({a,t,power,num})
+   }
+   if(available.length<2)continue;
+   available.sort((a,b)=>a.t-b.t);
+   const group=[];let force=0,ships=0;
+   for(const q of available){
+    group.push(q.a);force+=q.power;ships+=q.num;
+    if(group.length>limit)break;
+    if(group.length<2||force<z.ships+10)continue;
+    let need=z.ships+reserve154(z)+forecast140(s,z,q.t);
+    for(const h of f)if(h.t<q.t)need+=h.q;
+    for(const n of enemy)if(n!==z&&allied(g,n.owner,z.owner)&&dist(n,z)<(q.t-.45)*108)need+=half(n)*.35;
+    if(force<need*1.35+6)continue;
+    const gain=(rate(z)+2)*(1+Math.min(1,(force-need)/35))/(.9+q.t+ships*.008);
+    if(gain>high){high=gain;best={group:group.slice(),z}}
+    break
+   }
+  }
+  if(best&&send(best.group,best.z)){
+   best.group.forEach(n=>busy.add(n));booked.add(best.z);
+   bot.siegeAt=now+1.6
+  }
+ }
+
+ const grace=[8,5,2,0][rank-6];
+ const lanes=new Map(),claimed=new Set();
+ for(const n of neutral)if(incoming.get(n)?.some(f=>!f.own))claimed.add(n);
+ for(const n of targets){
+  if(n.owner&&now<grace&&!under.size)continue;
+  const inc=incoming.get(n)||[];
+  if(!n.owner&&inc.some(f=>f.own))continue;
+  const path=[];
+  for(const a of ready){
+   const t=eta(a,n);if(t>16&&mine.length>2&&neutral.length)continue;
+   path.push({a,t})
+  }
+  path.sort((a,b)=>a.t-b.t);lanes.set(n,path)
+ }
+ for(let wave=0;wave<Math.min(ready.length,rank-3);wave++){
+  let best,high=0;
+  for(const [n,path] of lanes){
+   if(booked.has(n))continue;
+   const inc=incoming.get(n)||[];
+   let force=0,group=[],expense=0;
+   for(const {a,t} of path){
+    if(busy.has(a))continue;
+    if(group.length>=limit)break;
+    const q=half(a);
+    if(n.owner&&!finish&&!breakout&&t+q*.007>horizon)continue;
+    if(n.owner&&q<(finish?4:6)&&a.type!=="attack")continue;
+    if(exposed.has(a)&&(!n.owner||t>3))continue;
+    const punish=n.owner&&(open.has(n)||spreading||n.ships<9)&&t<2.7;
+    if(n.owner&&!finish&&now>22&&a.type!=="attack"&&(a.stall>0||q<(punish?5:siege)))continue;
+    if(a.stall>1&&!finish&&n.owner&&a.type!=="attack")continue;
+    const impact=n.owner?damage153(g,n,t,effect152(a,"pierce")):1;
+    if(impact<=0)continue;
+    force+=q*impact;expense+=q;group.push(a);
+    let guard=n.ships+reserve154(n);
+    if(n.owner)guard+=forecast140(s,n,t);
+    if(claimed.has(n)){
+     // Contest the surviving garrison, rather than paying for the same neutral twice.
+     let rival=0,first=Infinity;
+     for(const f of inc)if(!f.own){rival+=f.q;first=Math.min(first,f.t)}
+     if(first<t-.12)guard=Math.abs(guard-rival)+Math.max(0,t-first)*tierRate(n);
+     else guard+=Math.max(0,rival-(first-t)*tierRate(n))
+    }else for(const f of inc)if(f.t<=t+.15)guard+=f.own?-f.q:f.q;
+    if(guard<0)break;
+    if(n.owner&&!finish&&guardRatio&&t>1.3){
+     let cover=0;
+     for(const z of enemy)if(z!==n&&allied(g,z.owner,n.owner)&&dist(z,n)<(t-.65)*108)cover+=half(z);
+     guard+=Math.min(guard*.7,cover*guardRatio)
+    }
+    if(force<guard+(n.owner?Math.max(1.5,guard*(.06+(finish?0:margin))):1))continue;
+    const yieldRate=rate({...n,owner:o,level:Math.max(1,n.level-1)});
+    let value=(1+yieldRate*.36)*(n.owner?attack:1);
+    if(n.owner)value*=strategy*(punish?2.1:1)*(n.ships<10?1.4:1);
+    else value*=(claimed.has(n)?1.35:1)*(guard<=14?1.6:1);
+    if(n.type==="factory")value*=factory;
+    if(n.type==="relay"||n.type==="attack")value*=1.24;
+    if(role==="R"||role==="T")value*=n.owner?1.38:1;
+    if(role==="L"&&n.owner&&n.level>=3)value*=1.6;
+    if(role==="W"&&n.type==="fortress")value*=1.5;
+    if(role==="F"&&!n.owner)value*=1.22;
+    if(role==="I"&&n.owner&&n.level>=3)value*=1.5;
+    if(role==="T"&&n.owner)value*=1.3;
+    if(n.owner&&n.stall>0)value*=role==="K"?2:1.25;
+    if(n.owner&&role==="A")value*=1+rate(n)*.24;
+    if(n.owner&&role==="G"&&n.ships<12)value*=1.8;
+    if(role==="I"||role==="N")value*=n.owner&&n.level>=3?1.5:1;
+    if(n.owner&&inc.some(f=>f.own))value*=.76;
+    if(rank===9&&n.owner)value*=(n.level>=3?1.9:1)*(n.stall>0||open.has(n)?1.5:1);
+    if(rank===9&&!n.owner&&now<44)value*=guard<14?2.3:guard>30?.35:1;
+    if(rank<9)value*=1+s.rand()*[.55,.32,.13][rank-6];
+    value*=1+(priorityFactor(role,n,t)-1)*.52;
+    value/=1.2+t+.053*guard+.012*expense+.25*group.length;
+    if(value>high){high=value;best={group,n}}
+    break
+   }
+  }
+  if(!best)break;
+  if(best.n.owner&&!finish&&!respond&&best.group.length===1&&best.group[0].type!=="attack"&&best.group[0].level<4&&best.group[0].ships<cost(best.group[0])&&eta(best.group[0],best.n)>3.5){
+   booked.add(best.n);continue
+  }
+  send(best.group,best.n);booked.add(best.n);best.group.forEach(a=>busy.add(a))
+ }
+ // Concentrate reserves on safe staging worlds just behind the front.
+ const inbound=new Map();
+ for(const a of mine){
+  if(!free(a)||exposed.has(a)||a.ships<supplyFloor||front.get(a)<1.8||(a.level<4&&!finish&&!breakout))continue;
+  let z=null,best=Infinity;
+  for(const n of mine){
+   if(a===n||front.get(n)+.6>=front.get(a)||gaps.has(n)||n.ships+(inbound.get(n)||0)>=cap(n)*.8)continue;
+   const t=eta(a,n),frontier=front.get(n),stock=n.ships+(inbound.get(n)||0);
+   if(t>5||exposed.has(n)&&t>2&&stock<10)continue;
+   const score=frontier+t*.66+stock/160-(special152(n)==="attack"||special152(n)==="relay"?.75:0);
+   if(score<best){best=score;z=n}
+  }
+  const num=half(a);
+  if(z&&send([a],z)){busy.add(a);inbound.set(z,(inbound.get(z)||0)+num)}
+ }
+}
+
 function botTurn(s,bot){
+ if(bot.rank>=6)return pilot160(s,bot);
  const k=bot.strength??s.opt.strength,role=bot.role,rand=s.rand,o=bot.o;
- bot.next=s.step+Math.round([265,205,158,133,110,93,85,76,68,54][bot.rank??9]*(role==="R"?.87:role==="S"?1.12:1)*(.8+.4*rand()));
+ bot.next=s.step+Math.round([265,205,158,116,88,68,85,76,68,54][bot.rank??9]*(role==="R"?.87:role==="S"?1.12:1)*(.8+.4*rand()));
  const worlds=s.nodes.filter(n=>!n.off),mine=worlds.filter(n=>n.owner===o);
  if(!mine.length||!k&&rand()<.25)return;
  const use=a=>s.local?s.execute(a):roomOrder(s,o,a),b=s.local?s.power:s.boost[o];
@@ -9686,7 +10137,7 @@ function validFrame(m){
 function applyFrame(s){
  const d=duel;if(!d||d.done)return;
  const prior=d.lastFrame;d.lastFrame=s;X.time=s.step/matchRate;
- X.banks152=s.cards.banks.map(b=>b&&({coins:b[0],pos:b.slice(1,4),speed:b[4],sale:b[5],ids:b[6],plan:b[7]}));
+ X.banks152=s.cards.banks.map(b=>b&&({coins:b[0],pos:b.slice(1,4),speed:b[4],sale:b[5],ids:b[6],plan:b[7],tilt:b[8]}));
  const statuses=new Map(s.cards.fx);
  for(const n of X.nodes.slice()){
   const [o,ships,level]=s.nodes[n.id],former=n.owner;
@@ -9858,7 +10309,7 @@ elD("roomScores").onclick=()=>elD("rankPane").classList.toggle("hidden");
 
 // Multiplayer. Room addresses are short invitations, not passwords.
 let room=null,peerLoader=null;
-const roomVersion="nx-room-c59",lanEntry=location.pathname==="/Nexus-WLAN.html"&&/^https?:$/.test(location.protocol);
+const roomVersion="nx-room-c64",lanEntry=location.pathname==="/Nexus-WLAN.html"&&/^https?:$/.test(location.protocol);
 function newKey(){return Array.from(crypto.getRandomValues(new Uint8Array(12)),n=>n.toString(16).padStart(2,"0")).join("")}
 function randomCode(){return String(crypto.getRandomValues(new Uint32Array(1))[0]%1000).padStart(3,"0")}
 function callSign(v){return String(v||"").replace(/[\x00-\x1f\x7f<>\u202a-\u202e\u2066-\u2069]/g,"").trim().slice(0,16)||"Pilot"}
@@ -10822,7 +11273,7 @@ function hint152(c){
 function ready152(){return X&&!X.demo&&(!X.guide||X.guide.market)&&!X.over&&(duel?canDuel():Ks())}
 function panel152(o){
  const el=document.createElement("div");el.className="hand152";
- el.innerHTML='<div class="prompt152" hidden><span></span><button type="button" class="go152">Los</button><button type="button" class="quit152" aria-label="Abbrechen">×</button></div><div class="purse152">'+coin152+'<b>0</b></div><div class="pile152"></div>';
+ el.innerHTML='<div class="prompt152" hidden><span></span><button type="button" class="go152">Los</button><button type="button" class="quit152" aria-label="Abbrechen">×</button></div><button type="button" class="purse152" disabled>'+coin152+'<b>0</b></button><div class="pile152"></div>';
  dock152.appendChild(el);
  const h={el,o,slots:[],purse:el.querySelector("b"),box:el.querySelector(".prompt152")};
  for(let i=0;i<3;i++){
@@ -10842,6 +11293,16 @@ function panel152(o){
   };
   slot.btn.onclick=e=>{if(!e.detail&&ready152())arm152(h,slot)}
  }
+ const wallet=h.purse.parentElement;
+ wallet.onclick=()=>{
+  if(!ready152()||X.guide||drag152||h.armed||h.info)return;
+  const sel=duel?duel.sel[o]:X.sel;
+  if(!sel.size)return;
+  const sale=offerSale154(o,{sweep:[]});
+  if(sale.ids.length&&post152(h,["sell",sale.ids])){
+   sel.clear();forgetUpgrade(o);cancel152(h);wallet.disabled=true
+  }
+ };
  h.box.querySelector(".quit152").onclick=()=>clear156(h);
  h.box.querySelector(".go152").onclick=()=>submit152(h);
  return h
@@ -11005,14 +11466,19 @@ function sellZone154(h,x,y){
 
 function offerSale154(o,p){
  const sel=duel?duel.sel[o]:X.sel;
- const nodes=[...(sel.size>1&&sel.has(p.start||p.n)?sel:new Set([...sel,...p.sweep]))].filter(n=>n.owner===o&&!n.fx152?.lease&&X.nodes.includes(n)&&n.ships>=2).slice(0,duel?.sim.opt.limit||64);
+ const nodes=[...(!(p.start||p.n)||sel.size>1&&sel.has(p.start||p.n)?sel:new Set([...sel,...p.sweep]))].filter(n=>n.owner===o&&!n.fx152?.lease&&X.nodes.includes(n)&&n.ships>=2).slice(0,duel?.sim.opt.limit||64);
  let count=0,gain=0;
  for(const n of nodes){const num=Math.floor(n.ships/2);count+=num;gain+=num*(100+effect152(n,"port"))}
  return {ids:nodes.map(n=>n.id),count,gain:Math.round(gain/100)}
 }
+function saleOrigin161(o,p){
+ const start=p.start||p.n;
+ if(start)return start.owner===o&&p.sweep.size>0;
+ return !X.guide&&!p.targets&&(duel?duel.sel[o]:X.sel).size>0
+}
 function sell152(o,p,x,y){
  const h=panels152.find(v=>v.o===o);
- if(!h||!p.moved||dock152.hidden||(p.start||p.n)?.owner!==o||!p.sweep.size||!sellZone154(h,x,y).inside)return false;
+ if(!h||!p.moved||dock152.hidden||!saleOrigin161(o,p)||!sellZone154(h,x,y).inside)return false;
  const {ids}=offerSale154(o,p);
  if(!ids.length)notice152(h,"Zum Verkauf brauchst du mindestens 2 Schiffe auf einer eigenen, nicht geliehenen Welt.");
  else{cancel152(h);post152(h,["sell",ids]);(duel?duel.sel[o]:X.sel).clear();forgetUpgrade(o)}
@@ -11051,7 +11517,7 @@ function refresh152(){
   const p=duel?[...duel.pointers.values()].find(p=>p.o===h.o):We;
   h.zone=null;
   let amount=0,preview="";
-  if(p?.moved&&p.sweep?.size&&(p.n||p.start)?.owner===h.o){
+  if(p?.moved&&saleOrigin161(h.o,p)){
    const zone=sellZone154(h,p.px??p.x,p.py??p.y);
    if(zone.inside){
     const sale=offerSale154(h.o,p);
@@ -11063,6 +11529,14 @@ function refresh152(){
   const label=preview||String(b.coins)+(b.speed?" · "+Math.ceil(b.speed)+"s":"");
   h.el.classList.toggle("funds156",label.length>5);
   const selection=duel?duel.sel[h.o]:X.sel;
+  const wallet=h.purse.parentElement;
+  const gain=!X.guide&&!h.armed&&!h.info&&selection.size&&!preview?offerSale154(h.o,{sweep:[]}).gain:0;
+  if(h.walletGain!==gain){
+   h.walletGain=gain;wallet.disabled=!gain;
+   wallet.title=gain?"Auswahl verkaufen · +"+gain+" Coins":"Coins";
+   wallet.setAttribute?.("aria-label",wallet.title);
+   wallet.setAttribute?.("data-sale","+"+gain)
+  }
   if(!h.armed&&!h.info){
    if(selection.size>1&&!h.message&&!X.guide){
     notice152(h,"");h.reset=true
@@ -11074,7 +11548,7 @@ function refresh152(){
    const slot=h.slots[i],{btn,node,roll}=slot;
    if(slot.c?.pos!==b.pos[i]){
     if(slot===h.armed)cancel152(h);
-    const c=slot.c=hand155(X,i,b.pos[i]);
+    const c=slot.c=hand155(X,i,b.pos[i],h.o);
     if(X.guide?.market){
      const key=lesson143()[2],active=!X.guide.success&&i===X.guide.slot&&key!=="sell";
      node.classList.toggle("lesson155",active);
@@ -11083,6 +11557,7 @@ function refresh152(){
     node.style.setProperty("--ink",tint152(c.key));
     node.style.setProperty("--scene","var(--orbit-"+c.key+")");
     slot.info.title="Info · "+c.name;slot.info.setAttribute?.("aria-label","Info zu "+c.name);
+    node.classList.toggle("deal158",c.price<=c.avg*.9);node.classList.toggle("raresale158",c.price<=c.avg*.8);
     node.style.setProperty("--family","var(--cat-"+family156[c.key]+")");
     btn.innerHTML='<i class="cat156" aria-label="'+family156[c.key]+'"></i><strong>'+c.name+'</strong><b class="brief156">'+label156(c)+'</b><span><small>Ø '+String(c.avg).replace(".",",")+'</small>'+c.price+coin152+'</span>'+(c.levels>1?'<em class="rank154 tier154-'+c.level+'" aria-label="Stufe '+c.level+'"></em>':"");
     btn.title="";btn.setAttribute?.("aria-label",c.name+" · "+family156[c.key]+" · "+label156(c)+" · "+c.price+" Coins");
@@ -11200,6 +11675,7 @@ three/build/three.module.js:
    * SPDX-License-Identifier: MIT
    *)
 */
+
 </script>
 <script>
 (()=>{
