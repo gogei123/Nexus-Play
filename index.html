@@ -2002,12 +2002,32 @@ body :is(#skirmish,#arena) .board .brief166{color:#c4e7ff;font:600 13px/1.35 sys
 body :is(#skirmish,#arena) .board select.raid166:not([hidden]){display:block;background:#112748;color:#edfaff;font:700 14px system-ui;padding:8px 12px;border:1px solid #6097bb99;border-radius:11px;width:100%;margin-bottom:10px;min-height:40px}
 .brief166:empty,body .board .raid166[hidden],body .board .seg button[hidden],body .board .teamBar[hidden],#mission166[hidden],#pace166[hidden]{display:none!important}
 #mission166{position:absolute;left:50%;transform:translateX(-50%);top:calc(68px + env(safe-area-inset-top));width:min(416px,65vw);border:1px solid #ff9a97b8;border-radius:13px;background:#110d22ef;color:white;overflow:hidden;text-align:center;pointer-events:none;box-shadow:0 3px 16px #020719bb;text-shadow:0 1px 3px #010519;font:750 clamp(12px,1.55vw,15px)/1.3 system-ui}
+#mission166.boss168{width:min(466px,64vw);font-variant-numeric:tabular-nums;border-color:#ffc575a8}
+#mission166.boss168 #meter166{background:linear-gradient(100deg,#932442,#c05327)}
+#thresholds168{position:absolute;inset:0 0 auto;height:4px;opacity:.95}
+#pending168{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(120deg,#ffdc834d 0 4px,#17092177 4px 8px);transition:width .12s,left .12s}
+#mission166.boss168.alarm168{border-color:var(--attack168);box-shadow:0 0 14px #110c24,0 0 8px var(--attack168)}
+#mission166.alarm168 #alert166{color:var(--attack168);background:#100c1df7}
+#mission166.cool168{border-color:#6bfce2}
+#mission166.cool168 #alert166{color:#8ffff0;background:#05242afa}
+@media(max-width:650px){#mission166.boss168{width:calc(100vw - 132px);font-size:11px}}
 #meter166{position:absolute;inset:0 auto 0 0;background:linear-gradient(100deg,#8c1539,#ce4329);transition:width .12s linear}
 #status166,#alert166:not(:empty){position:relative;display:block;padding:5px 8px}
 #alert166:not(:empty){background:#300d1be8;color:#ffdd9e;font-size:.94em}
 #pace166{position:absolute;right:max(12px,env(safe-area-inset-right));top:calc(68px + env(safe-area-inset-top));background:#0b1c36eb;color:white;border:1px solid #82cefaaa;border-radius:13px;font:800 16px system-ui;width:46px;height:42px;pointer-events:auto}
 @media(max-height:540px){#mission166,#pace166{top:52px}#status166,#alert166:not(:empty){padding:2px 6px}}
-</style></head>
+</style><style>
+body #dock152 .face152 .cat156{position:absolute;top:3%;left:4%;display:block;width:auto;aspect-ratio:auto;background:#09152beb;border:1px solid #82d9ff85;color:#9beaff;font:800 clamp(8px,calc(var(--cw)*.091),13px)/1.2 system-ui;letter-spacing:.015em;border-radius:5px;padding:2px 4px;filter:none}
+body #dock152 [data-category="Taktik"] .face152 .cat156{color:#e4c7ff;border-color:#c995ff88}
+body #dock152 .slot152.empty167,body #dock152 .slot152.held167{border:2px dashed #95d5ff9c}
+body #dock152 .slot152.empty167{background:linear-gradient(150deg,#112c4f85,#070f287a);box-shadow:inset 0 0 20px #589bfd0c}
+body #dock152 .empty167 :is(.info154,.roll152){display:none}
+body #dock152 .empty167 .face152{height:100%;width:100%;justify-content:center;align-items:center;color:#b1d9f9;font:700 clamp(10px,calc(var(--cw)*.119),16px) system-ui;touch-action:none}
+body #dock152 .empty167 .face152 i{font:300 calc(var(--cw)*.33)/1 system-ui;color:#89cafa}
+body #dock152 .empty167.hover167{background:#145374ae;border-color:#a6f6ff;box-shadow:0 0 16px #60eaff66}
+body #dock152 .held167 .roll152{display:flex;justify-content:center;align-items:center;gap:3px;font-size:clamp(11px,calc(var(--cw)*.125),17px);line-height:1}body #dock152 .held167 .roll152 .coin152{width:1em;height:1em}
+</style>
+</head>
 <body>
 <canvas id="gl"></canvas>
 <canvas id="ov"></canvas>
@@ -2059,7 +2079,7 @@ body :is(#skirmish,#arena) .board select.raid166:not([hidden]){display:block;bac
  </section>
 </div>
 
-<div id="menu" class="screen"><button id="nxVersion" aria-label="Changelog v1.66">v1.66</button>
+<div id="menu" class="screen"><button id="nxVersion" aria-label="Changelog v1.68">v1.68</button>
  <div class="portal panel">
  <h1 class="novaLogo" aria-label="NEXUS"><svg viewBox="0 0 640 193" aria-hidden="true">
 <defs>
@@ -2147,7 +2167,7 @@ body :is(#skirmish,#arena) .board select.raid166:not([hidden]){display:block;bac
   </div>
   <div id="lobby" class="hidden">
    <div class="briefTabs" role="group" aria-label="Gefecht einrichten"><button type="button" aria-pressed="true" data-page="crew">Flotte</button><button type="button" aria-pressed="false" data-page="map">Karte</button></div><div class="board" data-page="crew">
-   <section class="crew"><div class="choiceStrip modes166" id="roomMode166" role="group" aria-label="Spielmodus"><button data-mode="">Klassisch</button><button data-mode="raid">Bosskampf</button><button data-mode="royale">Battle Royale</button></div><p class="brief166" id="roomInfo166"></p><select id="roomDiff166" class="raid166" hidden aria-label="Bossstärke"><option value="0">Boss · Leicht</option><option value="1">Boss · Normal</option><option value="2">Boss · Schwer</option><option value="3">Boss · Brutal</option></select>
+   <section class="crew"><div class="choiceStrip modes166" id="roomMode166" role="group" aria-label="Spielmodus"><button data-mode="">Klassisch</button><button data-mode="raid">Bosskampf</button><button data-mode="royale">Battle Royale</button></div><p class="brief166" id="roomInfo166"></p><select id="roomDiff166" class="raid166" hidden aria-label="Bossstärke"><option value="0">Boss 1 · Training</option><option value="1">Boss 2 · Sehr leicht</option><option value="2">Boss 3 · Leicht</option><option value="3">Boss 4 · Normal</option><option value="4">Boss 5 · Fortgeschritten</option><option value="5">Boss 6 · Anspruchsvoll</option><option value="6">Boss 7 · Schwer</option><option value="7">Boss 8 · Sehr schwer</option><option value="8">Boss 9 · Brutal</option><option value="9">Boss 10 · Albtraum</option></select>
     <div class="caption"><strong id="occupancy">Spieler</strong><div id="botControl">KI <button id="minusBot" aria-label="KI entfernen">−</button><button id="plusBot" aria-label="KI hinzufügen">+</button></div></div>
 <div class="teamBar"><span>Teams</span><div class="fleetRail" aria-hidden="true" id="teamModeRail"></div><button id="teamMode" aria-label="Teams erstellen" title="Teams erstellen" aria-pressed="false">+</button><button hidden id="AddTeam" class="moreTeam" aria-label="Team hinzufügen" title="Team hinzufügen">+</button></div>   <div id="pilotHead" class="pilotHead"><span>Spieler</span><span>Stärke</span><span>Taktik</span></div><div id="seatGrid"></div><div class="teamPages" aria-label="Teamspalten wechseln"><button type="button" aria-label="Vorige Teams"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" aria-label="Weitere Teams"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
    <button id="secondHuman" class="hidden"></button></section>
@@ -2169,7 +2189,7 @@ body :is(#skirmish,#arena) .board select.raid166:not([hidden]){display:block;bac
   </div>
  </div>
 </div>
-<div id="duelHUD" class="hidden"><div id="mission166" hidden><div id="meter166"></div><strong id="status166"></strong><span id="alert166"></span></div><button id="pace166" hidden>1×</button><button type="button" class="bolt139" id="lightA" title="Blitzkrieg · 8 s doppelte Produktion, danach 12 s bei 40 %" aria-label="Blitzkrieg aktivieren"><svg aria-hidden="true" viewBox="0 0 96 96"><circle transform="rotate(-90 48 48)" cx="48" cy="48" r="41" pathLength="100" stroke-dasharray="0 100" fill="none" stroke="currentColor" stroke-width="4"/><path d="M52 20 29 52H45L39 76 67 43H51L61 20Z" fill="currentColor" stroke="#fff1ba" stroke-width="2" stroke-linejoin="round"/></svg></button><button type="button" class="bolt139" id="lightB" title="Blitzkrieg · 8 s doppelte Produktion, danach 12 s bei 40 %" aria-label="Blitzkrieg aktivieren"><svg aria-hidden="true" viewBox="0 0 96 96"><circle transform="rotate(-90 48 48)" cx="48" cy="48" r="41" pathLength="100" stroke-dasharray="0 100" fill="none" stroke="currentColor" stroke-width="4"/><path d="M52 20 29 52H45L39 76 67 43H51L61 20Z" fill="currentColor" stroke="#fff1ba" stroke-width="2" stroke-linejoin="round"/></svg></button><button type="button" class="batchUpgrade" hidden id="batchB"><svg viewBox="0 0 84 84" fill="none" aria-hidden="true">
+<div id="duelHUD" class="hidden"><div id="mission166" hidden><div id="meter166"></div><div id="pending168" hidden></div><div id="thresholds168" hidden></div><strong id="status166"></strong><span id="alert166"></span></div><button id="pace166" hidden>1×</button><button type="button" class="bolt139" id="lightA" title="Blitzkrieg · 8 s doppelte Produktion, danach 12 s bei 40 %" aria-label="Blitzkrieg aktivieren"><svg aria-hidden="true" viewBox="0 0 96 96"><circle transform="rotate(-90 48 48)" cx="48" cy="48" r="41" pathLength="100" stroke-dasharray="0 100" fill="none" stroke="currentColor" stroke-width="4"/><path d="M52 20 29 52H45L39 76 67 43H51L61 20Z" fill="currentColor" stroke="#fff1ba" stroke-width="2" stroke-linejoin="round"/></svg></button><button type="button" class="bolt139" id="lightB" title="Blitzkrieg · 8 s doppelte Produktion, danach 12 s bei 40 %" aria-label="Blitzkrieg aktivieren"><svg aria-hidden="true" viewBox="0 0 96 96"><circle transform="rotate(-90 48 48)" cx="48" cy="48" r="41" pathLength="100" stroke-dasharray="0 100" fill="none" stroke="currentColor" stroke-width="4"/><path d="M52 20 29 52H45L39 76 67 43H51L61 20Z" fill="currentColor" stroke="#fff1ba" stroke-width="2" stroke-linejoin="round"/></svg></button><button type="button" class="batchUpgrade" hidden id="batchB"><svg viewBox="0 0 84 84" fill="none" aria-hidden="true">
 <path d="M24 10H60L78 28V56L60 74H24L6 56V28Z" fill="#061327" fill-opacity=".92" stroke="currentColor" stroke-width="1.7"/>
 <path d="M17 25L27 15H57L67 25M17 59L27 69H57L67 59" stroke="currentColor" opacity=".55" stroke-width="2"/>
 <g class="upWings" fill="currentColor"><path d="M13 44L24 33L31 40V48L24 41L13 52ZM53 40L60 33L71 44V52L60 41L53 48Z"/>
@@ -2239,7 +2259,7 @@ body :is(#skirmish,#arena) .board select.raid166:not([hidden]){display:block;bac
   <div class="panel">
     <header class="skyHead"><svg class="battleArt" aria-hidden="true" viewBox="0 0 900 126" preserveAspectRatio="none"><g transform="translate(0 0) scale(1)" fill="#69fbff"><g transform="translate(230 74) rotate(-16) scale(1)"><path opacity=".58" d="M-112 0L-10 -2V2Z"/><path d="M22 0L-15 -11L-8 0L-15 11Z"/><path fill="#2466d8" d="M22 0H-8L-15 11Z"/><path fill="white" d="M22 0L-12 -3L-9 2Z"/><ellipse fill="white" cx="-12" rx="4" ry="2"/></g><g transform="translate(182 58) rotate(-16) scale(0.65)"><path opacity=".58" d="M-112 0L-10 -2V2Z"/><path d="M22 0L-15 -11L-8 0L-15 11Z"/><path fill="#2466d8" d="M22 0H-8L-15 11Z"/><path fill="white" d="M22 0L-12 -3L-9 2Z"/><ellipse fill="white" cx="-12" rx="4" ry="2"/></g><g transform="translate(201 99) rotate(-16) scale(0.56)"><path opacity=".58" d="M-112 0L-10 -2V2Z"/><path d="M22 0L-15 -11L-8 0L-15 11Z"/><path fill="#2466d8" d="M22 0H-8L-15 11Z"/><path fill="white" d="M22 0L-12 -3L-9 2Z"/><ellipse fill="white" cx="-12" rx="4" ry="2"/></g><g transform="translate(270 41) rotate(-16) scale(0.39)"><path opacity=".58" d="M-112 0L-10 -2V2Z"/><path d="M22 0L-15 -11L-8 0L-15 11Z"/><path fill="#2466d8" d="M22 0H-8L-15 11Z"/><path fill="white" d="M22 0L-12 -3L-9 2Z"/><ellipse fill="white" cx="-12" rx="4" ry="2"/></g><g transform="translate(142 92) rotate(-16) scale(0.42)"><path opacity=".58" d="M-112 0L-10 -2V2Z"/><path d="M22 0L-15 -11L-8 0L-15 11Z"/><path fill="#2466d8" d="M22 0H-8L-15 11Z"/><path fill="white" d="M22 0L-12 -3L-9 2Z"/><ellipse fill="white" cx="-12" rx="4" ry="2"/></g><g transform="translate(153 39) rotate(-16) scale(0.32)"><path opacity=".58" d="M-112 0L-10 -2V2Z"/><path d="M22 0L-15 -11L-8 0L-15 11Z"/><path fill="#2466d8" d="M22 0H-8L-15 11Z"/><path fill="white" d="M22 0L-12 -3L-9 2Z"/><ellipse fill="white" cx="-12" rx="4" ry="2"/></g><path d="M267 61l22 -7 -19 8Z"/><path d="M291 54l22 -7 -19 8Z"/><path d="M241 87l22 -7 -19 8Z"/><path d="M305 31l22 -7 -19 8Z"/><path d="M121 72l22 -7 -19 8Z"/><path d="M350 18l22 -7 -19 8Z"/><path d="M375 12l22 -7 -19 8Z"/><path d="M180 116l22 -7 -19 8Z"/></g><g transform="translate(900 126) scale(-1)" fill="#ff869d"><g transform="translate(230 74) rotate(-16) scale(1)"><path opacity=".58" d="M-112 0L-10 -2V2Z"/><path d="M22 0L-15 -11L-8 0L-15 11Z"/><path fill="#d72868" d="M22 0H-8L-15 11Z"/><path fill="white" d="M22 0L-12 -3L-9 2Z"/><ellipse fill="white" cx="-12" rx="4" ry="2"/></g><g transform="translate(182 58) rotate(-16) scale(0.65)"><path opacity=".58" d="M-112 0L-10 -2V2Z"/><path d="M22 0L-15 -11L-8 0L-15 11Z"/><path fill="#d72868" d="M22 0H-8L-15 11Z"/><path fill="white" d="M22 0L-12 -3L-9 2Z"/><ellipse fill="white" cx="-12" rx="4" ry="2"/></g><g transform="translate(201 99) rotate(-16) scale(0.56)"><path opacity=".58" d="M-112 0L-10 -2V2Z"/><path d="M22 0L-15 -11L-8 0L-15 11Z"/><path fill="#d72868" d="M22 0H-8L-15 11Z"/><path fill="white" d="M22 0L-12 -3L-9 2Z"/><ellipse fill="white" cx="-12" rx="4" ry="2"/></g><g transform="translate(270 41) rotate(-16) scale(0.39)"><path opacity=".58" d="M-112 0L-10 -2V2Z"/><path d="M22 0L-15 -11L-8 0L-15 11Z"/><path fill="#d72868" d="M22 0H-8L-15 11Z"/><path fill="white" d="M22 0L-12 -3L-9 2Z"/><ellipse fill="white" cx="-12" rx="4" ry="2"/></g><g transform="translate(142 92) rotate(-16) scale(0.42)"><path opacity=".58" d="M-112 0L-10 -2V2Z"/><path d="M22 0L-15 -11L-8 0L-15 11Z"/><path fill="#d72868" d="M22 0H-8L-15 11Z"/><path fill="white" d="M22 0L-12 -3L-9 2Z"/><ellipse fill="white" cx="-12" rx="4" ry="2"/></g><g transform="translate(153 39) rotate(-16) scale(0.32)"><path opacity=".58" d="M-112 0L-10 -2V2Z"/><path d="M22 0L-15 -11L-8 0L-15 11Z"/><path fill="#d72868" d="M22 0H-8L-15 11Z"/><path fill="white" d="M22 0L-12 -3L-9 2Z"/><ellipse fill="white" cx="-12" rx="4" ry="2"/></g><path d="M267 61l22 -7 -19 8Z"/><path d="M291 54l22 -7 -19 8Z"/><path d="M241 87l22 -7 -19 8Z"/><path d="M305 31l22 -7 -19 8Z"/><path d="M121 72l22 -7 -19 8Z"/><path d="M350 18l22 -7 -19 8Z"/><path d="M375 12l22 -7 -19 8Z"/><path d="M180 116l22 -7 -19 8Z"/></g></svg><div class="panorama" aria-hidden="true"><i class="disc mist mainWorld"></i><i class="disc rust nearWorld"></i><span class="skippingStars"></span><span class="orbitDust"></span></div><button class="back" data-back aria-label="Zurück"></button><h2>Freies Gefecht</h2></header>
    <div class="briefTabs" role="group" aria-label="Gefecht einrichten"><button type="button" aria-pressed="true" data-page="crew">Flotte</button><button type="button" aria-pressed="false" data-page="map">Karte</button></div><div class="board" data-page="crew"><section class="crew">
-    <div class="choiceStrip modes166" id="soloMode166" role="group" aria-label="Spielmodus"><button data-mode="">Klassisch</button><button data-mode="raid">Bosskampf</button><button data-mode="royale">Battle Royale</button></div><p class="brief166" id="soloInfo166"></p><select id="soloDiff166" class="raid166" hidden aria-label="Bossstärke"><option value="0">Boss · Leicht</option><option value="1">Boss · Normal</option><option value="2">Boss · Schwer</option><option value="3">Boss · Brutal</option></select>
+    <div class="choiceStrip modes166" id="soloMode166" role="group" aria-label="Spielmodus"><button data-mode="">Klassisch</button><button data-mode="raid">Bosskampf</button><button data-mode="royale">Battle Royale</button></div><p class="brief166" id="soloInfo166"></p><select id="soloDiff166" class="raid166" hidden aria-label="Bossstärke"><option value="0">Boss 1 · Training</option><option value="1">Boss 2 · Sehr leicht</option><option value="2">Boss 3 · Leicht</option><option value="3">Boss 4 · Normal</option><option value="4">Boss 5 · Fortgeschritten</option><option value="5">Boss 6 · Anspruchsvoll</option><option value="6">Boss 7 · Schwer</option><option value="7">Boss 8 · Sehr schwer</option><option value="8">Boss 9 · Brutal</option><option value="9">Boss 10 · Albtraum</option></select>
     <div class="label"><b id="crew166">KI-Flotte</b> <span id="soloOccupancy"></span></div>
     <div class="seg" data-key="ai"><button data-v="0" hidden>Solo</button><button data-v="1">1</button><button data-v="2" class="on">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button><button data-v="7">7</button></div>
 <div class="teamBar"><span>Teams</span><div class="fleetRail" aria-hidden="true" id="soloTeamsRail"></div><button id="soloTeams" aria-label="Teams erstellen" title="Teams erstellen" aria-pressed="false">+</button><button hidden id="soloAddTeam" class="moreTeam" aria-label="Team hinzufügen" title="Team hinzufügen">+</button></div><div id="soloHead" class="pilotHead"><span>Spieler</span><span>Stärke</span><span>Taktik</span></div><div id="soloPilots"></div><div class="teamPages" aria-label="Teamspalten wechseln"><button type="button" aria-label="Vorige Teams"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" aria-label="Weitere Teams"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
@@ -2274,7 +2294,7 @@ body :is(#skirmish,#arena) .board select.raid166:not([hidden]){display:block;bac
   <button class="btn" id="rMenu">Hauptmenü</button></div>
 </div>
 
-<dialog id="nxLog" aria-labelledby="nxHeading"><header><div><small>NEXUS  /  v1.66</small><h2 id="nxHeading">Versionsverlauf</h2></div><form method="dialog"><button class="back" aria-label="Schließen" autofocus>×</button></form></header><details open><summary><b>v1.66</b><span>Bosskampf und Battle Royale</span></summary><p>Im freien Gefecht und im Multiplayer wählst du den Spielmodus. Greift das gepanzerte Mutterschiff in drei Phasen an, allein oder mit bis zu drei Verbündeten. In Battle Royale zeigt der gestrichelte Kreis den nächsten sicheren Bereich. Auch die letzte Flotte kann noch eine Welt erobern.</p></details><details><summary><b>v1.65</b><span>Impossible im Gegenangriff</span></summary><p>Ab Hard sichern Bots im freien Gefecht und Multiplayer früh günstige Planeten und schicken Nachschub für den Ausbau nach vorn. Ab Nightmare retten sie Schiffe von verlorenen Fronten. Impossible greift bevorzugt ausgebaute Welten an, sobald sie ihre Flotte losschicken. Startschiffe, Produktion und Kosten bleiben gleich.</p></details><details><summary><b>v1.64</b><span>Günstigerer Ausbau</span></summary><p>Die vier Upgrades kosten 25, 50, 100 und 250 Schiffe. Die Produktion stoppt je nach Stufe bei 80, 150, 250, 400 oder 600 Schiffen. Auf Stufe 3 bauen normale Planeten 5,1 und Fabriken 6,5 Schiffe pro Sekunde. Die Verteidigung bleibt gleich.</p></details><details><summary><b>v1.63</b><span>Stärkere Gegner</span></summary><p>Im freien Gefecht und im Multiplayer reagieren Bots ab Normal schneller. Ab Hard planen sie den Ausbau gemeinsam und greifen umkämpfte Planeten gezielter an. Nightmare und Impossible bündeln ihre Flotten und finanzieren im Notfall eine Rettung mit Schiffen aus dem Hinterland. Die ersten drei Stufen bleiben unverändert.</p></details><details><summary><b>v1.62</b><span>Planeten und Fabriken</span></summary><p>Das Produktionslimit steigt von 100 bis 750 Schiffen. Die vier Upgrades kosten 25, 75, 150 und 400 Schiffe. Planeten und Fabriken produzieren langsamer. Die Verteidigung bleibt gleich.</p></details><details><summary><b>v1.61</b><span>Umkämpfte Welten</span></summary><p>Impossible startet im freien Gefecht mit 60 Schiffen und reagiert auf frühe Expansion. Neutrale Welten werden mit zunehmender Entfernung stärker bewacht, besonders Fabriken. Tippe zweimal ins Leere und dann auf die Münze, um die Hälfte der Schiffe deiner Auswahl zu verkaufen.</p></details><details><summary><b>v1.60</b><span>Stärkere Gegner ab Hard</span></summary><p>Im freien Gefecht und im Multiplayer planen die vier höchsten Bot-Stufen Angriffe und Verstärkungen nach der Ankunftszeit. Sie reagieren auf Schilde und kaufen Karten gezielter. Impossible bündelt Schiffe für größere Angriffswellen und baut früh seine Produktion aus.</p></details><details><summary><b>v1.59</b><span>Günstigere Karten</span></summary><p>Die Basispreise liegen wieder auf dem Niveau von v1.57. Bei Rückstand ziehst du weiter häufiger günstige Karten. Verstärkung bleibt variabel und der Tausch kostet 3 Coins.</p></details><details><summary><b>v1.58</b><span>Dynamische Kartenpreise</span></summary><p>Die Basispreise steigen im Schnitt um rund 10 %. Die Startkarten sind für alle gleich. Ab Sekunde 20 ziehst du bei Rückstand häufiger günstige Karten, bei Vorsprung öfter teure. Ab Sekunde 40 gilt der volle Effekt. Bereits sichtbare Preise bleiben fest. Ø zeigt den Basispreis. Tauschen kostet weiter 3 Coins.</p></details><details><summary><b>v1.57</b><span>Orbit · Neue Kartenmotive</span></summary><p>Alle 20 Karten haben eigene Illustrationen. Die gelben Karten und Slowdown tragen die Motive aus der ersten Entwurfsrunde.</p></details><details><summary><b>v1.56</b><span>Orbit · Blitzkrieg und Sprengfalle</span></summary><p>Die neue Kartenleiste zeigt Effekte und Ziele. Ziehe Karten direkt aufs Feld, verkaufe eine ganze Auswahl und unterstütze Verbündete. Kombiniere verschiedene Ausbauten auf jeder Welt. Feste Upgradepreise und höhere Kapazitäten. Blitzkrieg ersetzt die alte Energieleiste. Neu sind versteckte Sprengfallen und vier Sekunden lange Scheinangriffe.</p></details><details><summary><b>v1.55</b><span>Flugschule · Orbit</span></summary><p>Vier neue Abschnitte mit Angriffsplaneten, Verkauf, Kartentausch und allen 18 Karten. Dein bisheriger Fortschritt bleibt erhalten.</p></details><details><summary><b>v1.54</b><span>Orbit · Durchbruch &amp; Raffinerie</span></summary><p>18 illustrierte Karten, drei verschiedene Startangebote, Tausch für 3 Coins. Neue Verkaufsanzeige und Karteninfos. Günstigere Schilde mit Prozentanzeige. Der Speicher schützt jetzt auch vor Angriffen. Ab Planetenstufe 4 gibt es zwei dauerhafte Plätze. Bei Eroberung bleibt ein zufälliger Ausbau mit mindestens Stufe I.</p><p>Angriffswelten haben 25 % weniger Abwehr, feuern aber ohne Pause. Mehrfachangriffe erreichen maximal die Hälfte der Welten eines Gegners. Überarbeitete KI, Upgrade rechts oben und speicherbares Grafikprofil.</p></details><details><summary><b>v1.53</b><span>Flottenkarten · Taktik</span></summary><p>Seitenwechsel lässt den letzten Planeten in Ruhe und sperrt Verkäufe auf geliehenen Welten. Synchron plant mit Flugzeit, Produktion und Schutz. Manuelle Angriffe bleiben verfügbar. Evakuierung rechnet mit dem erwarteten Schaden.</p></details><details><summary><b>v1.52</b><span>Flottenkarten</span></summary><p>Zieh eigene Schiffe auf die drei Karten, um die Hälfte für Coins zu verkaufen. Tippe auf eine Karte und dann auf ihr Ziel oder zieh sie direkt dorthin. Ø zeigt den mittleren Preis. Für 5 Coins tauschst du eine Karte aus.</p><p>Alle Piloten starten mit denselben drei Stapeln. Jede neue Karte gehört nur zu deinem Stapelfortschritt. Bei Täuschung und Synchronangriff wählst du zuerst eigene Welten und dann die Ziele.</p></details><details><summary><b>v1.51</b><span>Angriffstempo</span></summary><p>Von jedem Planeten kannst du einmal pro Sekunde angreifen. Jeder Angriff auf einen Gegner verlängert die Produktionspause dort um 2 Sekunden. Neutrale Ziele und Verstärkungen kosten keine Produktionszeit.</p></details><details><summary><b>v1.50</b><span>Flugschule im eigenen Tempo</span></summary><p>Der Commander begleitet dich mit neuen Tipps durch beide Kurse. Tippe auf die rote Blase für mehr Hinweise und nach jeder Aktion auf Weiter. Solange du liest, bleibt das Gefecht angehalten.</p></details><details><summary><b>v1.49</b><span>Angriff und Verteidigung</span></summary><ul><li>10 KI-Stufen, größere Karte und präzisere Touch-Ziele.</li><li>Fabriken können angreifen. Schwertplaneten entfallen. Ausbauten erhöhen die Verteidigung.</li><li>3 Sekunden Angriffssperre nach feindlicher Eroberung, 1,5 Sekunden zwischen Angriffen.</li></ul></details><details><summary><b>v1.48</b><span>Funkwissen</span></summary><ul><li>Zahlen und Schlüsselregeln sind fett markiert. Neue Tipps zu Preisen, Angriffen und Mehrfachzielen.</li></ul></details><details><summary><b>v1.47</b><span>Lesepausen</span></summary><ul><li>Nach einer Übung hält die Simulation kurz an. Mit Weiter kannst du direkt fortfahren.</li></ul></details><details><summary><b>v1.46</b><span>Lesbare Funksprüche</span></summary><ul><li>Ausführlichere Tipps bleiben auch während schneller Aktionen lesbar. Ein Tipp auf die rote Blase blättert sofort weiter.</li></ul></details><details><summary><b>v1.45</b><span>Flugschule · Anzeige</span></summary><ul><li>Commander, Abzeichen und Hintergrund werden direkt aus der Spielseite geladen. Die Kursauswahl nutzt auch schmale Fenster besser aus.</li></ul></details><details><summary><b>v1.44</b><span>Im Einsatz mit dem Commander</span></summary><ul><li>Neue Kursauswahl mit Fortschritt und Commander.</li><li>Blau zeigt den nächsten Auftrag. Tippe auf die rote Sprechblase für weitere Fakten und auf den Commander zum Ausblenden.</li><li>Erkenne im Schwerttraining selbst das schwächere Ziel.</li></ul></details><details><summary><b>v1.43</b><span>Novas Flugschule</span></summary><ul><li>Schnellstart oder fünf spielbare Abschnitte mit Kommandantin Nova. Tippe auf ihr Porträt, um den Funk ein- oder auszublenden.</li><li>Fabriken werden auf Gefechtskarten nach Erreichbarkeit verteilt. Bots bevorzugen sie weniger und sammeln länger Nachschub.</li><li>Der Schild der Verteidigungsplaneten aktiviert sich erst bei der Eroberung.</li><li>Überarbeitete Taktiken für Standard, Bastion, Speerspitze, Konter und Imperator.</li></ul></details>
+<dialog id="nxLog" aria-labelledby="nxHeading"><header><div><small>NEXUS  /  v1.68</small><h2 id="nxHeading">Versionsverlauf</h2></div><form method="dialog"><button class="back" aria-label="Schließen" autofocus>×</button></form></header><details open><summary><b>v1.68</b><span>Bosskampf in sechs Phasen</span></summary><p>Wähle eine von zehn Stufen. Du hast 40 bis 75 Sekunden zum Aufbauen. Der Boss greift mit zehn verschiedenen Mustern an. Seine Außenposten starten erst in Phase 2.</p><p>Die markierten Ziele bleiben bis zum Angriff fest. Schilde wehren EMP, Ionenstörung, Energieentzug, Todesstrahl und Supernova ab. Bei der Supernova schützt ein Schild ab drei Sekunden vor dem Start bis zum Wellentreffer. Nach Spezialangriffen setzt das Bordgeschütz vier Sekunden aus.</p><p>Die Striche am Lebensbalken zeigen die Phasengrenzen. Auch ohne Treffer wechselt der Boss nach einiger Zeit die Phase. Schraffierter Schaden wird nach dem Eröffnungsangriff der Phase angerechnet.</p></details><details><summary><b>v1.67</b><span>Upgrade, Taktik und Reserve</span></summary><p>Oben findest du dauerhafte Upgrades für eigene Planeten, darunter Taktikkarten. Zieh eine Karte in den gestrichelten Platz, um sie zum aktuellen Preis aufzuheben. Die nächste Karte rückt sofort nach. Du bezahlst erst beim Einsatz. Das Verwerfen kostet 3 Coins.</p></details><details><summary><b>v1.66</b><span>Bosskampf und Battle Royale</span></summary><p>Im freien Gefecht und im Multiplayer wählst du den Spielmodus. Greift das gepanzerte Mutterschiff in drei Phasen an, allein oder mit bis zu drei Verbündeten. In Battle Royale zeigt der gestrichelte Kreis den nächsten sicheren Bereich. Auch die letzte Flotte kann noch eine Welt erobern.</p></details><details><summary><b>v1.65</b><span>Impossible im Gegenangriff</span></summary><p>Ab Hard sichern Bots im freien Gefecht und Multiplayer früh günstige Planeten und schicken Nachschub für den Ausbau nach vorn. Ab Nightmare retten sie Schiffe von verlorenen Fronten. Impossible greift bevorzugt ausgebaute Welten an, sobald sie ihre Flotte losschicken. Startschiffe, Produktion und Kosten bleiben gleich.</p></details><details><summary><b>v1.64</b><span>Günstigerer Ausbau</span></summary><p>Die vier Upgrades kosten 25, 50, 100 und 250 Schiffe. Die Produktion stoppt je nach Stufe bei 80, 150, 250, 400 oder 600 Schiffen. Auf Stufe 3 bauen normale Planeten 5,1 und Fabriken 6,5 Schiffe pro Sekunde. Die Verteidigung bleibt gleich.</p></details><details><summary><b>v1.63</b><span>Stärkere Gegner</span></summary><p>Im freien Gefecht und im Multiplayer reagieren Bots ab Normal schneller. Ab Hard planen sie den Ausbau gemeinsam und greifen umkämpfte Planeten gezielter an. Nightmare und Impossible bündeln ihre Flotten und finanzieren im Notfall eine Rettung mit Schiffen aus dem Hinterland. Die ersten drei Stufen bleiben unverändert.</p></details><details><summary><b>v1.62</b><span>Planeten und Fabriken</span></summary><p>Das Produktionslimit steigt von 100 bis 750 Schiffen. Die vier Upgrades kosten 25, 75, 150 und 400 Schiffe. Planeten und Fabriken produzieren langsamer. Die Verteidigung bleibt gleich.</p></details><details><summary><b>v1.61</b><span>Umkämpfte Welten</span></summary><p>Impossible startet im freien Gefecht mit 60 Schiffen und reagiert auf frühe Expansion. Neutrale Welten werden mit zunehmender Entfernung stärker bewacht, besonders Fabriken. Tippe zweimal ins Leere und dann auf die Münze, um die Hälfte der Schiffe deiner Auswahl zu verkaufen.</p></details><details><summary><b>v1.60</b><span>Stärkere Gegner ab Hard</span></summary><p>Im freien Gefecht und im Multiplayer planen die vier höchsten Bot-Stufen Angriffe und Verstärkungen nach der Ankunftszeit. Sie reagieren auf Schilde und kaufen Karten gezielter. Impossible bündelt Schiffe für größere Angriffswellen und baut früh seine Produktion aus.</p></details><details><summary><b>v1.59</b><span>Günstigere Karten</span></summary><p>Die Basispreise liegen wieder auf dem Niveau von v1.57. Bei Rückstand ziehst du weiter häufiger günstige Karten. Verstärkung bleibt variabel und der Tausch kostet 3 Coins.</p></details><details><summary><b>v1.58</b><span>Dynamische Kartenpreise</span></summary><p>Die Basispreise steigen im Schnitt um rund 10 %. Die Startkarten sind für alle gleich. Ab Sekunde 20 ziehst du bei Rückstand häufiger günstige Karten, bei Vorsprung öfter teure. Ab Sekunde 40 gilt der volle Effekt. Bereits sichtbare Preise bleiben fest. Ø zeigt den Basispreis. Tauschen kostet weiter 3 Coins.</p></details><details><summary><b>v1.57</b><span>Orbit · Neue Kartenmotive</span></summary><p>Alle 20 Karten haben eigene Illustrationen. Die gelben Karten und Slowdown tragen die Motive aus der ersten Entwurfsrunde.</p></details><details><summary><b>v1.56</b><span>Orbit · Blitzkrieg und Sprengfalle</span></summary><p>Die neue Kartenleiste zeigt Effekte und Ziele. Ziehe Karten direkt aufs Feld, verkaufe eine ganze Auswahl und unterstütze Verbündete. Kombiniere verschiedene Ausbauten auf jeder Welt. Feste Upgradepreise und höhere Kapazitäten. Blitzkrieg ersetzt die alte Energieleiste. Neu sind versteckte Sprengfallen und vier Sekunden lange Scheinangriffe.</p></details><details><summary><b>v1.55</b><span>Flugschule · Orbit</span></summary><p>Vier neue Abschnitte mit Angriffsplaneten, Verkauf, Kartentausch und allen 18 Karten. Dein bisheriger Fortschritt bleibt erhalten.</p></details><details><summary><b>v1.54</b><span>Orbit · Durchbruch &amp; Raffinerie</span></summary><p>18 illustrierte Karten, drei verschiedene Startangebote, Tausch für 3 Coins. Neue Verkaufsanzeige und Karteninfos. Günstigere Schilde mit Prozentanzeige. Der Speicher schützt jetzt auch vor Angriffen. Ab Planetenstufe 4 gibt es zwei dauerhafte Plätze. Bei Eroberung bleibt ein zufälliger Ausbau mit mindestens Stufe I.</p><p>Angriffswelten haben 25 % weniger Abwehr, feuern aber ohne Pause. Mehrfachangriffe erreichen maximal die Hälfte der Welten eines Gegners. Überarbeitete KI, Upgrade rechts oben und speicherbares Grafikprofil.</p></details><details><summary><b>v1.53</b><span>Flottenkarten · Taktik</span></summary><p>Seitenwechsel lässt den letzten Planeten in Ruhe und sperrt Verkäufe auf geliehenen Welten. Synchron plant mit Flugzeit, Produktion und Schutz. Manuelle Angriffe bleiben verfügbar. Evakuierung rechnet mit dem erwarteten Schaden.</p></details><details><summary><b>v1.52</b><span>Flottenkarten</span></summary><p>Zieh eigene Schiffe auf die drei Karten, um die Hälfte für Coins zu verkaufen. Tippe auf eine Karte und dann auf ihr Ziel oder zieh sie direkt dorthin. Ø zeigt den mittleren Preis. Für 5 Coins tauschst du eine Karte aus.</p><p>Alle Piloten starten mit denselben drei Stapeln. Jede neue Karte gehört nur zu deinem Stapelfortschritt. Bei Täuschung und Synchronangriff wählst du zuerst eigene Welten und dann die Ziele.</p></details><details><summary><b>v1.51</b><span>Angriffstempo</span></summary><p>Von jedem Planeten kannst du einmal pro Sekunde angreifen. Jeder Angriff auf einen Gegner verlängert die Produktionspause dort um 2 Sekunden. Neutrale Ziele und Verstärkungen kosten keine Produktionszeit.</p></details><details><summary><b>v1.50</b><span>Flugschule im eigenen Tempo</span></summary><p>Der Commander begleitet dich mit neuen Tipps durch beide Kurse. Tippe auf die rote Blase für mehr Hinweise und nach jeder Aktion auf Weiter. Solange du liest, bleibt das Gefecht angehalten.</p></details><details><summary><b>v1.49</b><span>Angriff und Verteidigung</span></summary><ul><li>10 KI-Stufen, größere Karte und präzisere Touch-Ziele.</li><li>Fabriken können angreifen. Schwertplaneten entfallen. Ausbauten erhöhen die Verteidigung.</li><li>3 Sekunden Angriffssperre nach feindlicher Eroberung, 1,5 Sekunden zwischen Angriffen.</li></ul></details><details><summary><b>v1.48</b><span>Funkwissen</span></summary><ul><li>Zahlen und Schlüsselregeln sind fett markiert. Neue Tipps zu Preisen, Angriffen und Mehrfachzielen.</li></ul></details><details><summary><b>v1.47</b><span>Lesepausen</span></summary><ul><li>Nach einer Übung hält die Simulation kurz an. Mit Weiter kannst du direkt fortfahren.</li></ul></details><details><summary><b>v1.46</b><span>Lesbare Funksprüche</span></summary><ul><li>Ausführlichere Tipps bleiben auch während schneller Aktionen lesbar. Ein Tipp auf die rote Blase blättert sofort weiter.</li></ul></details><details><summary><b>v1.45</b><span>Flugschule · Anzeige</span></summary><ul><li>Commander, Abzeichen und Hintergrund werden direkt aus der Spielseite geladen. Die Kursauswahl nutzt auch schmale Fenster besser aus.</li></ul></details><details><summary><b>v1.44</b><span>Im Einsatz mit dem Commander</span></summary><ul><li>Neue Kursauswahl mit Fortschritt und Commander.</li><li>Blau zeigt den nächsten Auftrag. Tippe auf die rote Sprechblase für weitere Fakten und auf den Commander zum Ausblenden.</li><li>Erkenne im Schwerttraining selbst das schwächere Ziel.</li></ul></details><details><summary><b>v1.43</b><span>Novas Flugschule</span></summary><ul><li>Schnellstart oder fünf spielbare Abschnitte mit Kommandantin Nova. Tippe auf ihr Porträt, um den Funk ein- oder auszublenden.</li><li>Fabriken werden auf Gefechtskarten nach Erreichbarkeit verteilt. Bots bevorzugen sie weniger und sammeln länger Nachschub.</li><li>Der Schild der Verteidigungsplaneten aktiviert sich erst bei der Eroberung.</li><li>Überarbeitete Taktiken für Standard, Bastion, Speerspitze, Konter und Imperator.</li></ul></details>
 <details><summary><b>v1.42</b><span>Fabrik und Verteidigung</span></summary><ul><li>Fabriken produzieren 15 % weniger als bisher und haben dieselben Kapazitätsgrenzen wie normale Planeten.</li><li>Verteidigungsplaneten produzieren mit 70 % und verteidigen mit 165 % der normalen Stärke.</li><li>Bei exakt gleich starken Flotten bleibt der Planet beim Verteidiger.</li></ul></details><details><summary><b>v1.41</b><span>Kampagnenbalance</span></summary><ul><li>Ab Level 14 wurden die Startbedingungen neu abgestimmt.</li><li>Flotten fliegen wieder in lockeren Gruppen. Große Flotten behalten ihren Tempomalus.</li><li>Schiffszahlen bleiben direkt unter den Planeten. Das Schwert ist schlanker und der Blitz leuchtet stärker.</li></ul></details><details><summary><b>v1.40</b><span>Flottentaktik</span></summary><ul><li>Die vier Spielmodi haben wieder ihre kompakten Karten mit Planeten und Flotten.</li><li>Speerspitze greift nach einem gegnerischen Flottenstart an. Logistik nutzt Fabriken, um die Front zu versorgen.</li><li>Bots wählen zwischen Boost und Blitzkrieg. Sie berücksichtigen Produktionspausen, Erschöpfung, Kapazität und Flugzeit. Vor einer Sprengung prüfen sie auch den Verlust verbündeter Schiffe.</li></ul></details><details><summary><b>v1.39</b><span>Blitzkrieg</span></summary><ul><li>Der orange Blitz verdoppelt die Produktion ausgewählter Planeten für 8 Sekunden. Danach produzieren sie 12 Sekunden lang mit 40 %. Boost und Blitz teilen eine Ladung.</li><li>Ausbaupreise steigen mit der Anzahl eigener Welten. Produktionsgrenzen liegen bei 80, 125, 200, 350 und 450. Verstärkungen dürfen darüber hinausgehen.</li><li>Angriffe starten je Planet im Abstand von 0,7 s. Jeder Start gegen Feinde pausiert die Produktion eine Sekunde.</li><li>Große Flotten fliegen langsamer. Eigene Verstärkungen sind schneller. Sechs Formationen zeigen die Flottengröße.</li><li>Schwertwelten greifen 50 % stärker an. Fabriken versorgen die Front. Verteidigungswelten produzieren 40 % langsamer.</li><li>Sprengungen brauchen 10 Schiffe und vernichten nur Flotten sowie die geopferte Welt. Bots warten doppelt so lange bis zum Aufladen.</li></ul></details><details><summary><b>v1.38</b><span>Sternenlicht</span></summary><ul><li>Neues Nexus-Logo und leuchtende Menükarten mit den Planeten der Kampagne.</li><li>Kampagne, Gefechte, Lobby, Flugschule und Einstellungen teilen sich die neue Glasoptik.</li><li>Überarbeitete Spielanzeigen, Pausenmenüs und Ergebnisse.</li></ul></details><details><summary><b>v1.37</b><span>Vorbeiflug</span></summary><ul><li>Live-Vorschau in den Grafikeinstellungen.</li><li>Kampagne II fliegt an den Planeten bis Level 21 vorbei. Der Schnellstart auf der Karte entfällt.</li><li>Flachere Startbuttons und KI direkt im gewünschten Team hinzufügen.</li></ul></details><details><summary><b>v1.36</b><span>Flottenverbände</span></summary><ul><li>Spieler antippen und ein Zielteam wählen oder direkt verschieben.</li><li>Neue Kampagnenabzeichen, blaue Startknöpfe und ein Flottenduell über dem freien Gefecht.</li><li>Die Flugschule führt mit Flugrouten und passenden Tipps durch alle neun Schritte.</li></ul></details><details><summary><b>v1.35</b><span>Zurück zu den Sternen</span></summary><ul><li>Im Hauptmenü läuft wieder ein Gefecht. Der kleine Spielknopf auf dem Kampagnenplaneten startet das aktuelle Level.</li><li>Neue, abgerundete Menüs für Multiplayer, freies Gefecht, Pause und Ergebnisse. Auf kleinen Bildschirmen wechselst du zwischen Flotte und Karte.</li><li>Die Kampagnenroute zeigt kleine Planeten. Sichtbare Scrollleisten entfallen.</li></ul></details><details><summary><b>v1.34</b><span>Im Orbit</span></summary><ul><li>Dein Kampagnenplanet startet die aktuelle Mission direkt. Über die Route in der Kampagne springst du zu jedem Level.</li><li>Größere Sternenkarte, eigene Flottensymbole und direkte Auswahl von KI-Stärke und Taktik. Die Karte zeigt ein Beispiel für dein Gefecht.</li><li>Neue Ansichten für Räume, Einstellungen, Pause und Ergebnisse.</li></ul></details><details><summary><b>v1.33</b><span>Spielmenüs</span></summary><ul><li>Neue Sternenkarten und Flottenansichten für die Lobby und das freie Gefecht. Das Plus neben Teams öffnet die Aufstellung.</li><li>Neue Darstellung für Startmenü, Kampagne, Einstellungen, Pause und Ergebnisse.</li></ul></details><details><summary><b>v1.32</b><span>Formationen</span></summary><ul><li>Im freien Gefecht und Multiplayer ziehst du Spieler und Bots in Teamspalten. Mit + fügst du eine Spalte hinzu.</li><li>Auf deinem Gerät startest du in Blau unten links. Verbündete tragen verwandte Farben.</li><li>Neue Bots starten zur Hälfte mit Standard, zur Hälfte mit einer zufälligen Taktik.</li><li>Für einen Mehrfachangriff halte das erste feindliche Ziel 0,7 Sekunden und ziehe über weitere. Ohne Auswahl starten alle eigenen Planeten bis zum Limit.</li><li>Nach einem Ausbau kannst du direkt erneut aufwerten.</li></ul></details><details><summary><b>v1.31</b><span>Teamgefechte</span></summary><ul><li>Der Gastgeber verteilt bis zu acht Menschen und Bots frei auf Teams A bis H.</li><li>Schicke Verbündeten Verstärkung. Ihr behaltet eure eigenen Planeten und gewinnt gemeinsam.</li></ul></details><details><summary><b>v1.30</b><span>Kampagnenbalance</span></summary><ul><li>Ab Level 5 nutzen Gegner den Boost. Ab Level 14 sprengen sie bedrohte Außenposten. Ab Level 21 planen sie Flächenschaden ein, ab Level 31 auch vorbeifliegende Flotten.</li><li>Startflotten und Produktionsboni wurden angepasst.</li></ul></details><details><summary><b>v1.29</b><span>Boost und KI</span></summary><ul><li>Der Boost erhöht die Produktion für 10 Sekunden auf 150 %.</li><li>Im freien Gefecht und Multiplayer nutzen Bots dieselbe Boost- und Sprenglogik. Medium lässt mehr Zeit zum Reagieren. Ab Hard können Bots gefährdete Außenposten sprengen.</li></ul></details><details><summary><b>v1.27</b><span>Lesbarkeit</span></summary><ul><li>Die Schiffszahlen sind etwas größer und die Sterne sitzen leicht höher.</li></ul></details><details><summary><b>v1.26</b><span>Planetenanzeige</span></summary><ul><li>Die Schiffszahl steht wieder unter dem Planeten. Die Sterne sitzen oben auf dem Ring.</li></ul></details><details><summary><b>v1.25</b><span>Schiffszahlen</span></summary><ul><li>Die weißen Ziffern mit schwarzer Kontur sitzen jetzt gleich groß am oberen Planetenrand. Der Hintergrund entfällt.</li></ul></details><details><summary><b>v1.24</b><span>Flottenanzeige</span></summary><ul><li>Alle Schiffszahlen sitzen in einheitlicher Größe auf dem oberen Planetenrand. Die Farbe der Umrandung zeigt die Zugehörigkeit.</li></ul></details><details><summary><b>v1.23</b><span>Ausbau und KI</span></summary><ul><li>Normal, Speed und Verteidigung produzieren 1,8 / 3 / 5,5 / 8,5 / 13 Schiffe pro Sekunde.</li><li>Fabriken produzieren 4 / 6 / 8,5 / 11 / 16,5. Die Kosten bleiben bei 25 / 50 / 80 / 180 Schiffen.</li><li>Bots wägen Ausbau gegen Expansion ab. Starke Gegner sparen auf sicheren Planeten und greifen ausgebaute Ziele gezielter an.</li></ul></details><details><summary><b>v1.22</b><span>Fabrikproduktion</span></summary><ul><li>Normale Planeten, Speed und Verteidigung produzieren 1,8 / 3 / 5 / 7,5 / 10 Schiffe pro Sekunde.</li><li>Fabriken produzieren 4 / 6 / 8 / 10 / 13 Schiffe pro Sekunde.</li><li>Die vier Upgrades kosten 25 / 50 / 80 / 180 Schiffe.</li></ul></details><details><summary><b>v1.21</b><span>Unbegrenzte Produktion</span></summary><ul><li>Alle Planetengrößen produzieren je nach Stufe 1,8 / 3 / 5 / 8 / 12 Schiffe pro Sekunde. Die vier Upgrades kosten 25 / 50 / 80 / 250 Schiffe.</li><li>Das Produktionslimit steigt von 75 auf 150 und entfällt mit dem zweiten Upgrade. Ab dann ist der Ring bei 300 Schiffen voll.</li><li>Kleinere, runde Schiffszahlen mit schwarzem Rand.</li></ul></details><details><summary><b>v1.20</b><span>Raumcodes</span></summary><ul><li>Drei Ziffern zum Beitreten. Auch führende Nullen zählen.</li><li>Ein leuchtendes Symbol mit drei Aufwärtspfeilen wertet die Auswahl auf.</li><li>Weiße Pixelziffern mit schwarzem Rand auf allen Planeten.</li></ul></details><details><summary><b>v1.19</b><span>Neutrale Welten</span></summary><ul><li>Nahe Startziele bleiben günstig. Weiter entfernte Planeten haben oft mehr Schiffe. Ab Level 15 auch in der Kampagne.</li><li>Sechs Stufen für neutrale Besatzungen im freien Gefecht und Multiplayer.</li><li>Über dem Produktionslimit bleiben alle Schiffe erhalten. Sterne erscheinen ab Stufe 2. Kleine Planeten zeigen größere Zahlen.</li></ul></details><details><summary><b>v1.18</b><span>Klare Zahlen</span></summary><ul><li>Weiße Schiffszahlen in schlichter Schrift auf den Planeten. Die Sterne haben einen kräftigeren schwarzen Rand und eine feine weiße Kontur.</li></ul></details><details><summary><b>v1.17</b><span>Gravur</span></summary><ul><li>Schiffszahlen sind in die Planetenoberfläche eingelassen. Aufrechte Sterne auf dem Außenring zeigen die Stufe.</li><li>Der Boost zeigt Restzeit und einen leuchtenden Zeiger. Die Vorschau zeigt Verluste an Schiffen und Stufen.</li></ul></details><details><summary><b>v1.16</b><span>Sternenflotten</span></summary><ul><li>Doppeltippe ins Leere für die Gruppenauswahl. Haben alle genug Schiffe, kannst du sie gemeinsam ausbauen.</li><li>Sterne zeigen die Stufe. Die Schiffszahlen haben eigene Ziffern.</li><li>Zum Vorschauen den Finger auf der Welt halten oder die Maus darüber bewegen. Tippe daneben, um das Aufladen abzubrechen.</li><li>Fünf Tempostufen von 0,5× bis 3×. Neue Taktiken im freien Gefecht und Multiplayer – Assassine, Imperator, Konter und Geier.</li></ul></details><details><summary><b>v1.15</b><span>Schockwelle</span></summary><ul><li>Sprengungen kosten gegnerische Welten im Kern 80 % ihrer Schiffe und eine Stufe, im Außenring 35 % der Schiffe.</li><li>Alle Flotten im Kern und alle Flotten mit Kurs auf die gesprengte Welt verglühen.</li><li>Der Boost lässt sich nach drei Sekunden wieder aufladen.</li><li>Schiffszahlen leuchten direkt auf den Planeten. Ein Upgrade hebt die Auswahl der Welt auf.</li></ul></details><details><summary><b>v1.14</b><span>Online-Räume</span></summary><ul><li>Vier Buchstaben verbinden bis zu acht Spieler über einen gemeinsamen Raumserver. Ihr könnt aus verschiedenen WLANs oder über Mobilfunk beitreten.</li><li>Im Serverbetrieb versucht Nexus bei kurzen Unterbrechungen, deinen Platz wiederherzustellen. Bleibt der Gastgeber offline, endet die Partie.</li><li>Der separate WLAN-Modus behält seine drei Ziffern. Spielen am selben Bildschirm bleibt offline möglich.</li></ul></details><details><summary><b>v1.13</b><span>Versionsverlauf</span></summary><ul><li>Die aktuelle Version steht oben links im Startmenü. Das Changelog ist über die Versionsnummer und die Einstellungen erreichbar.</li></ul></details><details ><summary><b>v1.12</b><span>Bosskampf zurückgenommen</span></summary><ul><li>Der Testmodus wurde entfernt. Die Fassung mit individueller KI ist wiederhergestellt.</li></ul></details><details ><summary><b>v1.11</b><span>Bosskampf · Testfassung</span></summary><ul><li>Zehn Mutterschiff-Stufen für Solo und Koop mit bis zu fünf Spielern. Karten und Trefferpunkte skalierten mit der Gruppe. Angriffswarnungen, Kernfenster und Bestzeiten wurden getestet.</li></ul></details><details ><summary><b>v1.10</b><span>Individuelle KI</span></summary><ul><li>Im freien Gefecht und als Gastgeber im Multiplayer für jeden Bot Stärke und Taktik separat wählen. Gäste sehen die Auswahl.</li><li>Blitz, Industrie, Bastion, Belagerung oder Zufällig ergeben mit sechs Stärken 30 Kombinationen.</li></ul></details><details ><summary><b>v1.9</b><span>Direkte Flottensteuerung</span></summary><ul><li>Die Kreiserkennung wurde vollständig entfernt. Antippen, Ziehen und Überstreichen bleiben erhalten.</li></ul></details><details ><summary><b>v1.8</b><span>Zwei Kampagnen</span></summary><ul><li>40 Level in zwei Kampagnen. Zwei Schalter springen mit Animation zwischen ihnen. Ab Level 14 warten neue Karten, Startvorteile für Gegner und vier spezialisierte KI-Taktiken.</li><li>Gleiche Zielvorschau, Flugbahnen, Kollisionen und Landungen im Einzelspieler und Multiplayer. Keine Befehlssperre mehr. Zwischen Netzwerkupdates bewegen sich Flotten weiter.</li><li>Alternativ zur Symmetrie gibt es Zufallskarten mit geprüften Startchancen. Der Ton startet ausgeschaltet.</li></ul></details><details ><summary><b>v1.7</b><span>Ausbau bis Stufe 5</span></summary><ul><li>Der neue Ausbauknopf zeigt Preis und Fortschritt. Die vier Upgrades kosten 25, 50, 100 und 250 Schiffe.</li><li>Stufe 4 und 5 liefern jeweils zusätzlich 0,9 Schiffe pro Sekunde. Die Mindestkapazität steigt auf 250 und 315.</li><li>Eine Kreisbewegung über 180 Grad reicht zur Auswahl.</li></ul></details><details ><summary><b>v1.6</b><span>Kompaktes Sternenmenü</span></summary><ul><li>Kleineres Menü, leicht transparente Tasten und eine ungedimmte Galaxie. Speed leuchtet grün.</li><li>Die Lasso-Linie verschwindet. Direktes Überstreichen und unsichtbares Einkreisen bleiben möglich.</li></ul></details><details ><summary><b>v1.5</b><span>Räume und Galaxien</span></summary><ul><li>Normale Gefechte mit dreistelligem Raumcode, bis zu acht Plätzen und KI. Internet, WLAN und gemeinsamer Bildschirm werden unterstützt.</li><li>Symmetrische Zufallskarten in fünf Größen, sechs KI-Stärken, einstellbare Sonderplanetendichte und Auswahlgrenze.</li><li>Neue Lobby und Menüeffekte. Das WLAN-Symbol kennzeichnet Speed. Ein Lasso ergänzt die Auswahl per Maus und Touch.</li></ul></details><details ><summary><b>v1.4</b><span>Kernkontrolle</span></summary><ul><li>Erstes Duell für zwei Spieler am gemeinsamen Bildschirm oder auf getrennten Geräten. Eine direkte Verbindung über Einladungs- und Antwortcode bringt beide ins Spiel.</li></ul></details><details ><summary><b>v1.3</b><span>Adminmodus und Neon-Symbole</span></summary><ul><li>Der Adminschalter öffnet alle Level. Fabrik, Verteidigung und Speed erhalten freie Leuchtsymbole. Der Zusatzring der Fabrik entfällt.</li><li>Drei Neonpfeile zeigen den Boost, ein Kreis die Restzeit. Sprengungen starten sofort mit Trümmern und Kamerawackeln.</li><li>Individuelle Grafikoptionen und stärkere Effekte auf Maximal.</li></ul></details><details ><summary><b>v1.2</b><span>Flugschule und Boost</span></summary><ul><li>Die spielbare Flugschule erklärt die Steuerung. Die Kampagne zeigt einzelne Planeten mit Vorschau, Wischen und Pfeiltasten.</li><li>Jeder Befehl entsendet 50 % der Schiffe. Die Prozentleiste entfällt. Das ursprüngliche Schiffsleuchten ist zurück. Die Grafikstufe lässt sich im Startmenü wählen.</li><li>Boost ersetzt Überladung. Eine Ladung zum Start, danach lädt die Sprengung eines eigenen Planeten den Boost auf. Neue Explosion und deutlichere Symbole für Spezialwelten.</li></ul></details><details ><summary><b>v1.1</b><span>Kontrollzentrum und neue Welten</span></summary><ul><li>Spielregeln, KI, Produktion, Flotten und Planeten während einer Pause ändern. Sektoren direkt im Training starten.</li><li>Überarbeitete Kampagnenauswahl und zehn neue Oberflächen. Eroberte Planeten übernehmen zu 50 % die Besitzerfarbe.</li><li>Fünf Grafikstufen, 20 % weniger Schiffsleuchten und weniger Rechenarbeit bei Pausen, verdecktem Fenster und Darstellung.</li></ul></details><details ><summary><b>v1.0</b><span>Erste spielbare Fassung</span></summary><ul><li>Die ursprüngliche Galaxie mit Kampagne und freiem Gefecht bildet die Grundlage der Hauptversion.</li></ul></details></dialog>
 <script>
 (()=>{
@@ -6966,10 +6986,14 @@ function mx(i){let e=Math.min(.1,i-Nd);if(Hs)Hs.count=Math.round(Gs.length*look.
  if(Nd=i,ca.rotation.z+=e*.008*look.spin/100,Zs.rotation.y+=e*.02*look.spin/100,!X||!X.nodes[0]?.v&&!(duel?.sim.zone&&!X.nodes.length))return;let t=!X.demo&&X.ovr.a>0, edgesDirty=false;for(let o of X.nodes){let l=o.v,c=o.owner;
  if(o.flagship){
   if(!o.ships){l.g.visible=false;continue}
-  const phase=duel.lastFrame.raid.phase;
+  const state=duel.lastFrame,raid=state.raid,phase=raid.phase;
+  const charge=raid.locked?1-(raid.next-state.step)/duel.sim.raid.warning:0;
+  const vent=raid.cool>state.step,flash=raid.shot>=0&&state.step-raid.shot<8;
+  const hue=vent?0x75fff1:raid.locked?raidMoves168[raid.attack][2]:[0,0x68cfff,0xffcb59,0x927aff,0xff8c3b,0xff4265,0xff1742][phase];
   l.body.rotation.y=-.32+.09*Math.sin(i*.29*look.spin/100);
   l.body.position.y=3*Math.sin(i*1.7);
-  l.core.color.set([0,0xffac43,0xff5728,0xff1649][phase]).multiplyScalar(1.3+.38*Math.sin(i*phase*3));
+  l.core.color.set(flash?0xffffff:hue).multiplyScalar(1.35+charge*2+.38*Math.sin(i*phase*2));
+  for(const light of l.engines)light.material.color.set(vent?0x84ffde:phase>=5?0xff653b:0x50caff);
   l.engines.forEach((v,j)=>v.scale.set(39+5*Math.sin(i*7+j),20,1));
   continue
  }
@@ -7836,7 +7860,7 @@ const school143=[
 const drills155=[
  ["Karten · Aufbau",[
  ["sell","Zieh die linke blaue Welt zu den Karten.","Du verkaufst die Hälfte, abgerundet. Für jedes Schiff gibt es 1 Coin. Schau beim Ziehen auf die Vorschau."],
- ["cycle","Tipp unter der leuchtenden Karte auf den Pfeil.","Tauschen kostet 3 Coins. Jeder Stapel hat für alle dieselbe Reihenfolge. Nur du bestimmst, wann du weiterziehst."],
+ ["cycle","Tipp unter der leuchtenden Karte auf den Pfeil.","Oben findest du Upgrades, darunter Taktik. Tauschen kostet 3 Coins. Im Gefecht kannst du eine Karte in die gestrichelte Reserve ziehen. Du zahlst erst beim Einsatz."],
  ["yard","Zieh die Flottenfabrik auf die linke Welt.","Die Flottenfabrik erhöht die Produktion um 15, 30 oder 50 %. Das kleine i erklärt jede Karte. Ø ist der Basispreis. Bei Rückstand ziehst du öfter günstige Karten. Sichtbare Preise bleiben fest."],
  ["armor","Gib der oberen blauen Welt eine Panzerung.","Die Panzerung erhöht die Abwehr um 15, 30 oder 50 %. Verschiedene Ausbauten kannst du jederzeit kombinieren."],
  ["port","Setz das Verkaufsdock links ein.","Beim Verkauf bekommst du hier bis zu 100 % mehr Coins. Bei mehreren Ausbauten geht bei Eroberung einer verloren. Die übrigen fallen um eine Stufe, nie unter I."],
@@ -7889,10 +7913,9 @@ function setup155(s){
  if(key==="life"||key==="evac")n.ships=10;
  if(key==="plan")n.ships=78; if(key==="cell"||key==="refinery")s.nodes[0].ships=tierCap(s.nodes[0]);
  const b=bank152(s,1);b.coins=key==="sell"?0:key==="cycle"?40:200;
- const keys=drills155[g.part-7][1].map(r=>r[0]).filter(k=>!["sell","cycle"].includes(k));
- g.slot=g.step%3;
- g.hand=[0,1,2].map(j=>{
-  const k=keys[(Math.max(0,keys.indexOf(key))+(j-g.slot+3)%3)%keys.length];
+ g.slot=upgrade167(key)?0:1;
+ g.hand=["yard","speed"].map((fallback,j)=>{
+  const k=j===g.slot&&!["cycle","sell"].includes(key)?key:fallback;
   const d=deck152.find(row=>row[0]===k),l=Math.min(2,d[2].length)-1,[lo,hi]=d[2][l];
   return {key:k,name:d[1],level:l+1,levels:d[2].length,value:d[3][l]||0,price:5*Math.round((lo+hi)/10),avg:(lo+hi)/2,info:d[4],pos:0,pile:j}
  });
@@ -8788,7 +8811,7 @@ function roomRand(seed){
  return ()=>{state=(state+0x6d2b79f5)|0;let v=Math.imul(state^(state>>>15),1|state);v^=v+Math.imul(v^(v>>>7),61|v);return ((v^(v>>>14))>>>0)/4294967296}
 }
 function validOpts(o){
- return o&&(o.raidLevel===undefined||Number.isInteger(o.raidLevel)&&o.raidLevel>=0&&o.raidLevel<=3)&&(!o.mode||(["raid","royale"].includes(o.mode)&&!o.teams))&&(o.columns===undefined||Array.isArray(o.columns)&&o.columns.length>=2&&o.columns.length<=8&&o.columns.every(t=>Number.isInteger(t)&&t>=1&&t<=8)&&new Set(o.columns).size===o.columns.length)&&(o.teams===undefined||typeof o.teams==="boolean")&&[1,2,3,4,5,6].includes(o.stock??3)&&[0,1].includes(o.shape??0)&&[["size",4],["strength",9],["special",3],["limit",64]].every(([k,v])=>Number.isInteger(o[k])&&o[k]>=0&&o[k]<=v)
+ return o&&(o.raidLevel===undefined||Number.isInteger(o.raidLevel)&&o.raidLevel>=0&&o.raidLevel<=9)&&(!o.mode||(["raid","royale"].includes(o.mode)&&!o.teams))&&(o.columns===undefined||Array.isArray(o.columns)&&o.columns.length>=2&&o.columns.length<=8&&o.columns.every(t=>Number.isInteger(t)&&t>=1&&t<=8)&&new Set(o.columns).size===o.columns.length)&&(o.teams===undefined||typeof o.teams==="boolean")&&[1,2,3,4,5,6].includes(o.stock??3)&&[0,1].includes(o.shape??0)&&[["size",4],["strength",9],["special",3],["limit",64]].every(([k,v])=>Number.isInteger(o[k])&&o[k]>=0&&o[k]<=v)
 }
 function mapCount(count,size){return count*Math.max(4+size,Math.round([12,20,30,44,60][size]/count))}
 function roomGalaxy(count,opt,seed){
@@ -9004,33 +9027,44 @@ function tilt158(s,o){
  return Math.max(-1,Math.min(1,2*(mine/Math.max(1,ref)-1)))*(t<40?.5:1)
 }
 function advance158(s,o,b,i){
+ if(i===2){b.held=null;b.pos[2]++;return}
  b.pos[i]++;(b.tilt??=[0,0,0])[i]=tilt158(s,o)
 }
 function current158(s,o,i){
  const b=bank152(s,o);
+ if(i===2){
+  if(!b.held)return null;
+  const [pile,pos,tilt]=b.held;
+  return {...offer152(seed152(s),pile,pos,tilt),pos:b.pos[2],pile:2}
+ }
  return offer152(seed152(s),i,b.pos[i],b.tilt?.[i]||0)
 }
 
+const lasting154=["yard","armor","cell","slow","port","refinery"];
+function upgrade167(key){return key==="twin"||lasting154.includes(key)}
+const decks167=[true,false].map(flag=>deck152.filter(([k])=>upgrade167(k)===flag));
 const open154=new Map();
 function offer152(seed,pile,pos,x=0){
+ if(pile===2)return null;
  if(pos!==0)return draw154(seed,pile,pos,null,x);
  if(!open154.has(seed)){
   if(open154.size>=64)open154.clear();
   let hand;
   for(let i=0;i<512;i++){
-   hand=[0,1,2].map(j=>draw154(seed^Math.imul(i,0x3535f7ad),j,0));
-   if(new Set(hand.map(c=>c.key)).size===3&&hand.some(c=>c.price<=40)&&hand.filter(c=>c.price>110).length<=1&&hand.some(c=>["reinforce","speed","shield","weak","jam"].includes(c.key)))break;
+   hand=[0,1].map(j=>draw154(seed^Math.imul(i,0x3535f7ad),j,0));
+   if(hand.some(c=>c.price<=40)&&hand.filter(c=>c.price>110).length<=1&&hand.some(c=>["reinforce","speed","shield","weak","jam"].includes(c.key)))break;
    hand=null
   }
-  open154.set(seed,hand||[0,1,2].map((j)=>draw154(seed,j,0,["reinforce","yard","speed"][j])))
+  open154.set(seed,hand||[0,1].map((j)=>draw154(seed,j,0,["yard","reinforce"][j])))
  }
  return {...open154.get(seed)[pile]}
 }
 function draw154(seed,pile,pos,force,x=0){
  const rnd=roomRand((seed^Math.imul(pile+1,0x93af76bd)^Math.imul(pos+11,0x52851cb5))>>>0);
  const weight=d=>10+(d[2].length>1?d[2].length:0);
- let roll=rnd()*deck152.reduce((v,d)=>v+weight(d),0);
- const d=deck152.find(row=>row[0]===force)||deck152.find(row=>(roll-=weight(row))<0)||deck152[0];
+ const pool=decks167[pile]||deck152;
+ let roll=rnd()*pool.reduce((v,d)=>v+weight(d),0);
+ const d=deck152.find(row=>row[0]===force)||pool.find(row=>(roll-=weight(row))<0)||pool[0];
  const [key,name,bands,values,info]=d,l=Math.floor(rnd()*bands.length),[lo,hi]=bands[l],avg=(lo+hi)/2;
  // Same quantile per pile position for every player. Only the weights change.
  const floor=key==="reinforce"?values[l]:5,span=hi-avg;
@@ -9052,7 +9086,7 @@ function effect152(n,key){const f=n.fx152;return f&&!f.jam?f[key]||0:0}
 function special152(n){return n.fx152?.jam?"normal":n.type}
 function find152(s,id){return s.nodes.find(n=>n.id===id&&!n.off)}
 function hostile152(s,o,n){return n?.owner&&!allied(s,n.owner,o)}
-const lasting154=["yard","armor","cell","slow","port","refinery"];
+
 
 function keep154(n,owner,now){
  const f=n.fx152;if(!f)return null;
@@ -9113,6 +9147,13 @@ function transact152(s,o,cmd){
   b.coins+=Math.round(amount/100);b.sale++;return true
  }
  if(!Number.isInteger(index)||index<0||index>2||!Array.isArray(data)||data[0]!==b.pos[index])return false;
+ // Store the original draw coordinates so the host can reconstruct its exact price.
+ if(action==="hold"){
+  if(index===2||b.held||s.guide)return false;
+  b.held=[index,b.pos[index],b.tilt?.[index]||0];
+  b.pos[2]++;advance158(s,o,b,index);return true
+ }
+ if(index===2&&!b.held)return false;
  if(action==="cycle"){
   if(b.coins<3)return false;
   b.coins-=3;advance158(s,o,b,index);return true
@@ -9332,7 +9373,7 @@ function storage152(n,cap){
  const take=Math.min(f.stored,cap-n.ships);n.ships+=take;f.stored-=take
 }
 function packCards152(s){
- return {banks:s.banks152?.map(b=>b&&[b.coins,...b.pos,b.speed,b.sale,b.ids,b.plan||null,b.tilt||[0,0,0]])||[],fx:s.nodes.filter(n=>!n.off&&(n.fx152||n.trap156||n.surge156)).map(n=>[n.id,{...n.fx152,...(n.surge156?{surge:n.surge156}:{}),...(n.trap156?{trapOwner:n.trap156,trapBy:n.trapBy156,fuse:n.fuse156||0}:{})}])}
+ return {banks:s.banks152?.map(b=>b&&[b.coins,...b.pos,b.speed,b.sale,b.ids,b.plan||null,b.tilt||[0,0,0],b.held||null])||[],fx:s.nodes.filter(n=>!n.off&&(n.fx152||n.trap156||n.surge156)).map(n=>[n.id,{...n.fx152,...(n.surge156?{surge:n.surge156}:{}),...(n.trap156?{trapOwner:n.trap156,trapBy:n.trapBy156,fuse:n.fuse156||0}:{})}])}
 }
 
 
@@ -9372,7 +9413,7 @@ function botCards152(s){
     if(eta>1.8||n.fx152?.life||n.fx152?.rescue)continue;
     const reserve=predicted153(s,n,eta);
     if(loss<reserve)continue;
-    const offers=b.pos.map((_,i)=>current158(s,o,i)).filter(c=>{
+    const offers=b.pos.map((_,i)=>current158(s,o,i)).filter(Boolean).filter(c=>{
      if(!eligible152(s,o,c,n))return false;
      return c.key==="reinforce"&&c.value+reserve>loss||
       c.key==="shield"&&!n.fx152?.jam&&!n.fx152?.guard&&loss*(1-c.value/100)<=reserve||
@@ -9397,7 +9438,7 @@ function botCards152(s){
    if(saved)continue
   }
 
-  const picks=b.pos.map((pos,i)=>{
+  const picks=b.pos.slice(0,b.held?3:2).map((pos,i)=>{
    const c=current158(s,o,i),k=c.key;
    let src=[],dst=[],score=0;
    const select=(nodes,rate)=>{
@@ -9473,7 +9514,10 @@ function botCards152(s){
    }
   }
   if(now<(b.tradeAt||0))continue;
-  const best=picks[0],poor=picks[2];
+  const best=picks[0],poor=picks.at(-1);
+  if(rank>=3&&!b.held&&best.c.pile===1&&best.score>12&&best.c.price>b.coins){
+   transact152(s,o,["hold",best.c.pile,[best.c.pos]]);b.tradeAt=now+2;continue
+  }
   if(own.length>=2&&richest&&richest.ships>=Math.max(panic?38:55,cap(richest)*(panic?.45:.76))&&b.coins<145&&(best.score>=15||richest.ships>=cap(richest))){
    transact152(s,o,["sell",[richest.id]]);b.tradeAt=now+6;continue
   }
@@ -9485,15 +9529,54 @@ function botCards152(s){
 
 function validCards152(c,n,size){
  const id=v=>Number.isInteger(v)&&v>=0&&v<size,ids=a=>Array.isArray(a)&&a.length<=size&&a.every(id);
- return !!c&&Array.isArray(c.fx)&&c.fx.length<=size&&c.fx.every(row=>Array.isArray(row)&&id(row[0])&&row[1]&&typeof row[1]==="object"&&Object.values(row[1]).every(Number.isFinite))&&Array.isArray(c.banks)&&c.banks.length<=n+1&&c.banks.every(b=>b==null||Array.isArray(b)&&b.length===9&&Array.isArray(b[8])&&b[8].length===3&&b[8].every(x=>Number.isFinite(x)&&Math.abs(x)<=1)&&Number.isSafeInteger(b[0])&&b.slice(0,6).every(v=>Number.isFinite(v)&&v>=0)&&ids(b[6])&&(!b[7]||Array.isArray(b[7])&&b[7].length===2&&b[7].every(ids)))
+ return !!c&&Array.isArray(c.fx)&&c.fx.length<=size&&c.fx.every(row=>Array.isArray(row)&&id(row[0])&&row[1]&&typeof row[1]==="object"&&Object.values(row[1]).every(Number.isFinite))&&Array.isArray(c.banks)&&c.banks.length<=n+1&&c.banks.every(b=>b==null||Array.isArray(b)&&b.length===10&&
+ (b[9]===null||Array.isArray(b[9])&&b[9].length===3&&[0,1].includes(b[9][0])&&
+ Number.isSafeInteger(b[9][1])&&b[9][1]>=0&&b[9][1]<b[1+b[9][0]]&&Number.isFinite(b[9][2])&&Math.abs(b[9][2])<=1)&&Array.isArray(b[8])&&b[8].length===3&&b[8].every(x=>Number.isFinite(x)&&Math.abs(x)<=1)&&Number.isSafeInteger(b[0])&&b.slice(0,6).every(v=>Number.isFinite(v)&&v>=0)&&ids(b[6])&&(!b[7]||Array.isArray(b[7])&&b[7].length===2&&b[7].every(ids)))
 }
 
 
 // Mode state belongs to the host. Distances are in the same units as normal flights.
-const raidDiff166=[.15,.45,.8,1.1];
+// All raid clocks run on the host's fixed simulation step. A round always starts
+// with a protected buildup, even when the first hit crosses several thresholds.
+const raidLevels168=[
+ // name, safe seconds, hull factor, fleet factor, turret/s, warning seconds
+ ["Training",75,.72,.42,3,7],
+ ["Sehr leicht",70,.76,.51,4,7],
+ ["Leicht",65,.80,.62,5,6],
+ ["Normal",60,.84,.74,7,6],
+ ["Fortgeschritten",56,.97,.85,9,6],
+ ["Anspruchsvoll",52,1.10,.98,11,5],
+ ["Schwer",49,1.25,1.12,13,5],
+ ["Sehr schwer",46,1.42,1.29,15,5],
+ ["Brutal",43,1.62,1.49,18,4],
+ ["Albtraum",40,1.86,1.72,21,4]
+];
+const raidPhases168=[
+ // phase, hull threshold, latest start after first volley, shot interval, ordered rotation
+ null,
+ ["Vorhut",1,0,24,["probe"]],
+ ["Vorstoß",.82,30,21,["fork","sweep","probe"]],
+ ["Blockade",.63,68,18,["emp","ion","sweep","fork"]],
+ ["Belagerung",.44,108,15,["siege","drain","ion","sweep"]],
+ ["Überladung",.26,145,12,["ray","rain","drain","siege"]],
+ ["Finale",.11,179,9,["nova","rain","ray","ion","siege","drain"]]
+];
+const raidMoves168={
+ probe:["Spähtrupp","Abfangen","#8bddff"],
+ fork:["Zangenangriff","Zwei Flanken","#ffb65e"],
+ sweep:["Fächerangriff","Flotten nacheinander","#ffc766"],
+ emp:["EMP-Welle","Produktion pausiert","#7ceeff"],
+ ion:["Ionenangriff","Spezialeffekte aus","#bc9bff"],
+ siege:["Dreifachsalve","Ziel verstärken","#ff9859"],
+ drain:["Energieentzug","Schiffe abziehen","#d4ff73"],
+ ray:["Todesstrahl","Schützen oder räumen","#ff5673"],
+ rain:["Drohnenschwarm","Mehrere Ziele","#ffc760"],
+ nova:["Supernova","Schild bei 3 s","#ff795c"]
+};
 function initRaid166(s,local){
- const pilots=s.count-1,mid=s.width/2,diff=raidDiff166[s.opt.raidLevel??1];
- const scale=.7+.6*Math.min(1.2,diff),max=Math.round((240+160*pilots)*scale);
+ const pilots=s.count-1,mid=s.width/2,level=s.opt.raidLevel??3;
+ const [,safe,hull,force,turret,warning]=raidLevels168[level];
+ const max=Math.round((430+460*pilots)*hull*(1-.055*Math.max(0,level-3)));
  const core={x:mid,y:mid,id:s.nodes.length,r:64,s:3,owner:s.count,level:1,ships:max,type:"normal",flagship:true,home:false};
  const dist=n=>Math.hypot(n.x-mid,n.y-mid);
  if(!local&&pilots===1){
@@ -9515,16 +9598,18 @@ function initRaid166(s,local){
   Object.assign(n,chosen)
  }
  const free=s.nodes.filter(n=>!n.owner).sort((a,b)=>dist(a)-dist(b)||a.id-b.id);
- const posts=2+Math.min(3,Math.floor(pilots/2));
+ const posts=1+Math.floor(pilots/2)+(level>=6?1:0);
  for(const n of free.slice(0,posts)){
   if(n.type!=="normal"&&n.type!=="fortress"){
    const spare=free.slice(posts).find(v=>v.type==="normal");if(spare)spare.type=n.type
   }
-  Object.assign(n,{owner:s.count,type:"fortress",level:2,ships:30+Math.round(diff*20)})
+  Object.assign(n,{owner:s.count,type:"fortress",level:1,ships:14+level*2})
  }
  s.nodes.push(core);
- s.raid={id:core.id,max,phase:1,scale,next:40*matchRate,gun:-1,targets:[],changed:0,shot:-1,
-  pending:0,gate:0,nextPost:Math.round((4+(1-Math.min(.9,diff+.1))*12)*matchRate),diff}
+ s.raid={id:core.id,max,phase:1,level,force,turret,warning:warning*matchRate,
+  start:safe*matchRate,next:safe*matchRate,gun:-1,targets:[],changed:0,shot:-1,
+  pending:0,nextPost:0,attack:"probe",last:"",impacts:[],locked:false,
+  fired:0,burst:[],cool:0,stepAngle:0}
 }
 function hitRaid166(s,n,f){
  if(!n.ships)return;
@@ -9536,87 +9621,194 @@ function raidTargets166(s){
 }
 function guard166(s,dt){
  const b=s.raid,core=s.nodes[b.id];
- let nearest,range=core.r+150;
+ b.gun=-1;
+ if(s.step<b.cool)return;
+ let nearest,range=core.r+Math.min(150,55+15*b.phase);
+ const building=s.step<b.start;
  for(const f of s.fleets){
-  if(!f.n||f.owner===s.count)continue;
+  if(!f.n||f.owner===s.count||building&&f.to!==b.id)continue;
   const d=Math.hypot(f.x-core.x,f.y-core.y);
   if(d<range){range=d;nearest=f}
  }
  b.gun=nearest?.id??-1;
  if(nearest){
-  nearest.turret166=(nearest.turret166||0)+20*dt;
+  nearest.turret166=(nearest.turret166||0)+b.turret*(building ? .55 : .8+.12*b.phase)*dt;
   const loss=Math.min(nearest.n,Math.floor(nearest.turret166+1e-8));
   nearest.n-=loss;nearest.turret166-=loss
  }
 }
+// Vary the opening pair in phases 2–5, without consuming the pilots' RNG.
+// Reaching a phase on another map can require a different response.
+function nextMove168(s){
+ const b=s.raid,rotation=raidPhases168[b.phase][4];
+ const index=b.fired%rotation.length;
+ const reverse=b.phase>1&&b.phase<6&&((s.seed>>>(b.phase-2))&1);
+ return rotation[reverse&&index<2?1-index:index]
+}
+function lockRaid168(s){
+ const b=s.raid,c=s.nodes[b.id],pool=raidTargets166(s);
+ const dist=n=>Math.hypot(n.x-c.x,n.y-c.y);
+ const size=s.count-2;
+ let count=1;
+ // Lock actual world IDs, so reinforcements or a decoy cannot move a warning.
+ switch(b.attack){
+  case "probe":
+   pool.sort((a,d)=>dist(a)-dist(d));break;
+  case "fork":case "ion":
+   pool.sort((a,d)=>tierRate(d)-tierRate(a)||d.ships-a.ships);
+   if(b.attack==="ion")count=1+Number(size>=2);
+   break;
+  case "emp":case "nova":
+   pool.sort((a,d)=>dist(a)-dist(d));
+   count=(b.attack==="emp"?2:4)+size;break;
+  case "sweep":{
+   const turn=n=>(Math.atan2(n.y-c.y,n.x-c.x)-b.stepAngle+Math.PI*4)%(Math.PI*2);
+   pool.sort((a,d)=>turn(a)-turn(d));
+   b.stepAngle=(b.stepAngle+2.4)%(Math.PI*2);count=3;break
+  }
+  case "rain":count=3+size;break
+ }
+ b.targets=pool.slice(0,count).map(n=>n.id);b.locked=true
+}
+function activeTarget168(s,n){return n&&!n.off&&n.owner&&n.owner!==s.count}
+function raidLaunch168(s,n,num,offset,pace){
+ if(s.fleets.length>=360)return;
+ const core=s.nodes[s.raid.id];
+ const angle=Math.atan2(n.y-core.y,n.x-core.x)+offset;
+ s.fleets.push({owner:s.count,id:++s.serial,n:num,to:n.id,x:core.x+core.r*Math.cos(angle),
+  y:core.y+core.r*Math.sin(angle),speed:80*pace*speed139(false,false,num)});
+ s.sent[s.count]+=num
+}
+function specialRaid168(s,n,kind){
+ const b=s.raid,core=s.nodes[b.id];
+ if(n.fx152?.rescue||effect152(n,"shield"))return;
+ const fx=n.fx152??={};
+ if(kind==="emp"){
+  const seconds=3+Math.floor(b.level/2);
+  n.stall=Math.max(n.stall||0,seconds);fx.emp166=seconds;return
+ }
+ if(kind==="ion"){fx.jam=Math.max(fx.jam||0,4+Math.floor(b.level/3));return}
+ // The direct hit cannot take ownership. Storage takes the hit before the garrison.
+ const ratio=kind==="ray" ? .23+.025*b.level:kind==="drain" ? .12+.012*b.level:.14+.014*b.level;
+ const hit=Math.min(Math.ceil(n.ships*ratio),kind==="drain"?24+b.level*3:Infinity);
+ const absorbed=Math.min(reserve154(n),hit);
+ if(absorbed)fx.stored-=absorbed;
+ const loss=Math.min(n.ships,hit-absorbed);n.ships-=loss;
+ if(kind==="drain"){
+  const cap=b.max*raidPhases168[b.phase][1];
+  core.ships+=Math.max(0,Math.min(loss*.5,cap-core.ships))
+ }
+}
+function fireRaid168(s){
+ const b=s.raid,core=s.nodes[b.id],kind=b.attack;
+ b.shot=s.step;b.last=kind;b.fired++;
+ // Preserve vacant sweep slots. Losing target 1 must not make 2 or 3
+ // launch earlier than shown by the warning, including on remote screens.
+ b.impacts=b.targets.map(i=>activeTarget168(s,s.nodes[i])?i:null);
+ if(kind!=="sweep")b.impacts=b.impacts.filter(i=>i!==null);
+ b.targets=[];b.locked=false;
+ const force=b.force*(1+.11*(s.count-2));
+ // Escalate a stalled finale slowly, at most 40% extra ships after ten volleys.
+ const pressure=1+.09*(b.phase-1)+(b.phase===6?Math.min(.4,(b.fired-1)*.04):0);
+ const volley=(n,delay,ships,offset=0,pace=1)=>{
+  b.burst.push({at:s.step+Math.round(matchRate*delay),id:n.id,num:Math.max(2,Math.round(ships*force*pressure)),offset,pace})
+ };
+ const special=["emp","drain","ray","nova","ion"].includes(kind);
+ if(special){b.cool=s.step+matchRate*4;b.gun=-1}
+ b.impacts.forEach((id,j)=>{
+  if(id===null)return;
+  const n=s.nodes[id];
+  switch(kind){
+   case "probe":volley(n,0,13,0,.82);break;
+   case "fork":volley(n,0,13,-1.28);volley(n,0,13,1.28);break;
+   case "sweep":volley(n,.55*j,14,0,1.18);break;
+   case "emp":specialRaid168(s,n,kind);volley(n,.45,10);break;
+   case "ion":specialRaid168(s,n,kind);volley(n,.3,23,0,1.28);break;
+   case "siege":
+    for(let i=0;i<3;i++)volley(n,i*.75,14,(i-1)*.52,1+i*.11);
+    break;
+   case "drain":specialRaid168(s,n,kind);volley(n,.6,25);break;
+   case "ray":specialRaid168(s,n,kind);volley(n,.35,40,0,1.16);break;
+   case "rain":volley(n,0,21,(j%2?1:-1)*.7,1.35);break;
+   case "nova":{
+    const d=Math.hypot(n.x-core.x,n.y-core.y);
+    const delay=Math.min(1.6,d/s.width*1.6);
+    b.burst.push({id,at:s.step+Math.round(delay*matchRate),nova:true});
+    volley(n,delay,18,0,1.12);break
+   }
+  }
+ });
+ const interval=raidPhases168[b.phase][3];
+ b.attack=nextMove168(s);
+ const cadence=Math.max(7,interval*(1.12-.038*b.level));
+ b.next=s.step+Math.round(cadence*matchRate)
+}
+function deadline168(config,nextPhase){
+ return config.start+Math.round(nextPhase[2]*(1.15-.045*config.level)*matchRate)
+}
 function raidTick166(s){
  const b=s.raid,core=s.nodes[b.id],now=s.step;
- const phaseHP=[0,.66,.33,0];
- // Excess hits wait for the first volley of the new phase, even on one huge impact.
- if(b.pending&&now>b.gate){
-  const floor=Math.max(0,Math.ceil(b.max*phaseHP[b.phase])-1);
-  const taken=Math.min(b.pending,Math.max(0,core.ships-floor));
+ const nextPhase=raidPhases168[b.phase+1];
+ const floor=nextPhase?Math.ceil(b.max*nextPhase[1]):0;
+ // Each phase has a guaranteed, warned opening move. Keep all excess damage
+ // until the next threshold opens, including an oversized synchronised attack.
+ if(b.pending){
+  const limit=nextPhase?floor:(b.fired>1||b.fired&&now-b.shot>=2*matchRate)?0:1;
+  const taken=Math.min(b.pending,Math.max(0,core.ships-limit));
   core.ships-=taken;b.pending-=taken;
   if(core.ships<=0){
    core.ships=0;
    for(const n of s.nodes)if(n!==core&&n.owner===s.count){n.owner=0;n.ships=Math.floor(n.ships/2)}
+   b.burst=[];b.targets=[];b.gun=-1;
    s.fleets=s.fleets.filter(f=>f.owner!==s.count);return
   }
-  if(core.ships<=floor&&b.phase<3){
-   b.phase++;b.changed=now;b.next=Math.min(b.next,now+3*matchRate);b.gate=b.next;
-   if(b.phase===3)for(const n of raidTargets166(s)){
-    if(Math.hypot(n.x-core.x,n.y-core.y)<480&&!effect152(n,"shield")){
-     n.stall=Math.max(n.stall||0,8);(n.fx152??={}).emp166=8
-    }
-   }
+ }
+ if(nextPhase&&b.fired&&!b.locked&&now-b.shot>=2*matchRate){
+  const deadline=deadline168(b,nextPhase);
+  if(core.ships<=floor||now>=deadline){
+   b.phase++;b.changed=now;b.fired=0;b.attack=nextMove168(s);
+   b.next=now+b.warning+(b.pending?0:matchRate);
+   b.nextPost=Math.max(b.nextPost,b.next+3*matchRate)
   }
  }
- const targets=raidTargets166(s);
- const power=core.ships/b.max<.33?3:core.ships/b.max<.66?2:1;
- b.power=b.gate>=now?b.phase:power;
- if(now<b.next){
-  if(b.shot<0||now>b.shot+16)b.targets=b.next-now<=3*matchRate?targets.slice(0,b.power).map(n=>n.id):[];
-  return
- }
- const stage=b.power,amount=Math.round((12+9*stage)*b.scale*(1+.12*(s.count-2)));
- b.next=now+[0,30,20,14][stage]*matchRate;b.shot=now;b.targets=[];
- for(const n of targets.slice(0,stage)){
-  const angle=Math.atan2(n.y-core.y,n.x-core.x)+(b.targets.length-1)*.3;
-  b.targets.push(n.id);
-  if(s.fleets.length<360){
-   s.fleets.push({owner:s.count,id:++s.serial,n:amount,to:n.id,x:core.x+core.r*Math.cos(angle),
-    y:core.y+core.r*Math.sin(angle),speed:80*speed139(false,false,amount)})
-   s.sent[s.count]+=amount
+ if(!b.locked&&now>=b.next-b.warning)lockRaid168(s);
+ if(now>=b.next)fireRaid168(s);
+ if(b.burst.length)b.burst=b.burst.filter(p=>{
+  if(p.at>now)return true;
+  const n=s.nodes[p.id];
+  if(activeTarget168(s,n)){
+   if(p.nova)specialRaid168(s,n,"nova");
+   else raidLaunch168(s,n,p.num,p.offset,p.pace)
   }
- }
- if(stage===3&&targets.length&&!effect152(targets[0],"shield")){
-  const a=targets[0];a.ships=Math.max(0,a.ships-Math.ceil(a.ships/2))
- }
+  return false
+ })
 }
 // Outposts use ordinary half sends, upgrades, ownership locks and production.
 function raidPosts166(s){
  const b=s.raid;
- if(s.step<b.nextPost)return;
- b.nextPost=s.step+Math.round(matchRate*(3.6-2.3*Math.min(.9,b.diff+.1))*(.7+s.rand()*.6));
- const power=Math.min(.9,b.diff+.1);
- if(s.rand()>.45+.6*power)return;
+ // Outposts wait through the first phase. They never front-load a whole
+ // map of production into a simultaneous opening rush.
+ if(b.phase===1||s.step<b.nextPost)return;
+ const power=Math.min(1,.08+.048*b.level+.095*(b.phase-2));
+ b.nextPost=s.step+Math.round(matchRate*(17-2.45*(b.phase-2)-.58*b.level)*(1+s.rand()*.23));
  const dist=(a,n)=>Math.hypot(n.x-a.x,n.y-a.y);
  const posts=s.nodes.filter(n=>n.owner===s.count&&!n.flagship&&!n.off);
- const hostile=s.nodes.filter(n=>!n.off&&n.owner!==s.count&&(n.owner||s.step>=150*matchRate));
+ const hostile=s.nodes.filter(n=>!n.off&&n.owner!==s.count&&
+  (n.owner?b.phase>=4||s.counts139[n.owner]>1:b.phase>=4&&b.level>=3));
  const inbound=(n,friend)=>s.fleets.reduce((v,f)=>v+(f.to===n.id&&(f.owner===s.count)===friend?f.n:0),0);
  const reserve=3+(1-power)*6;
  const available=n=>n.ships/2>reserve+inbound(n,false)/defense139(n)&&!(n.nextShot>s.step/matchRate);
  const budget=posts.filter(available);
  for(const p of budget){
   const cost=tierCost(p);
-  if(p.level<(power>.6?4:3)&&p.ships>=cost+reserve+8+16*(1-power)&&!inbound(p,false)&&s.rand()<.08+.35*power){
+  if(p.level<Math.min(b.phase-1,b.level>=6?4:3)&&p.ships>=cost+reserve+8+16*(1-power)&&!inbound(p,false)&&s.rand()<.08+.35*power){
    p.ships-=cost;p.level++;break
   }
  }
- for(let wave=0;wave<1+Math.floor(power*2);wave++){
+ for(let wave=0;wave<(b.phase===6&&power>.77?2:1);wave++){
   let best=null,high=0;
   for(const n of hostile){
-   const pool=budget.filter(p=>available(p)&&dist(p,n)<900).sort((a,b)=>dist(a,n)-dist(b,n)).slice(0,2+Math.floor(2*power));
+   const pool=budget.filter(p=>available(p)&&dist(p,n)<900).sort((a,b)=>dist(a,n)-dist(b,n)).slice(0,Math.min(b.phase-1,1+Math.floor(3*power)));
    if(!pool.length)continue;
    const eta=dist(pool[0],n)/80;
    const need=(n.ships+(n.owner?eta*tierRate(n)+inbound(n,false):0))*defense139(n)-inbound(n,true)+2+5*(1-power);
@@ -9805,7 +9997,7 @@ function launchRoomFleet(s,owner,n,dest,amount){
 function roomOrder(s,owner,order){
  if(s.winner||s.raid&&owner===s.count||!Number.isInteger(owner)||owner<1||owner>s.count||!Array.isArray(order)||order.length>3)return false;
  const [action,id,to]=order,b=s.boost[owner];
- if(["card","cycle","sell"].includes(action))return transact152(s,owner,order);
+ if(["card","cycle","sell","hold"].includes(action))return transact152(s,owner,order);
  if(action==="batch"){
    if(!Array.isArray(id)||id.length<2||id.length>(s.opt.limit||s.nodes.length)||new Set(id).size!==id.length)return false;
    const targets=id.map(i=>Number.isInteger(i)?s.nodes[i]:null);
@@ -10183,6 +10375,10 @@ function objective166(s,bot,mine){
   if(now<Math.max(12,37-k*2)+(bot.role==="W"?7:0))return false;
   const team=s.nodes.filter(n=>!n.off&&n.owner&&n.owner!==s.count);
   const enough=team.length>posts.length*2||now>145||b.phase>1;
+  if(k>=4&&b.locked&&["ray","drain","nova"].includes(b.attack)){
+   const exposed=ready.filter(n=>b.targets.includes(n.id)&&n.ships>=35&&!effect152(n,"shield"));
+   if(exposed.length&&send(exposed,core))return true
+  }
   if(k>=3&&!enough)return false;
   if(k>=2){
    const grow=ready.find(p=>p.level<4&&!p.fx152?.lease&&p.ships>=tierCost(p)+14&&
@@ -10196,6 +10392,7 @@ function objective166(s,bot,mine){
   const support=s.fleets.some(f=>f.to===b.id&&f.owner!==o&&f.owner!==s.count);
   const needed=Math.min(core.ships+52,(bot.role==="R"?110:bot.role==="W"?190:155)+(s.count-2)*7);
   const concentrating=posts.length===0||enough&&team.length>=s.nodes.length*.65;
+  if(k>=3&&b.cool>s.step&&strength>=needed*.46&&fleet.length&&send(fleet,core))return true;
   if(k>=2&&concentrating&&strength<needed&&!support&&mine.some(n=>n.ships<tierCap(n)*.85))return true;
   if(!fleet.length||bot.assault166>now)return false;
   if(strength<(support&&k>=3?needed*.45:needed)&&!concentrating)return false;
@@ -10367,7 +10564,12 @@ function roomTick(s){
  stepCards152(s,1/matchRate);botCards152(s);fireDue(s);s.step++;
  if(s.raid){
   const b=s.raid,n=s.nodes[b.id];
-  n.ships=Math.min(b.max,n.ships+b.max*.008/matchRate);
+  const next=raidPhases168[b.phase+1],floor=next?Math.ceil(b.max*next[1]):0;
+  if(s.step>=b.start&&!b.pending&&s.step>=b.cool&&n.ships>floor){
+   const cap=b.max*raidPhases168[b.phase][1];
+   const regen=(250+160*(s.count-1))*(.00035+.00036*b.level);
+   n.ships+=Math.max(0,Math.min(cap-n.ships,regen/matchRate))
+  }
   raidPosts166(s)
  }
  for(const bot of s.bots)if(bot.next<=s.step)botTurn(s,bot);
@@ -10418,7 +10620,8 @@ function roomTick(s){
 }
 function packRoom(s){
  const b=s.raid;
- return {...(b?{raid:{id:b.id,max:b.max,phase:b.phase,power:b.power||1,next:b.next,gun:b.gun,
+ return {...(b?{raid:{id:b.id,max:b.max,phase:b.phase,next:b.next,gun:b.gun,
+  attack:b.attack,last:b.last,locked:b.locked,cool:b.cool,impacts:b.impacts.slice(),pending:Math.round(b.pending),
   targets:b.targets.slice(),changed:b.changed,shot:b.shot}}:s.zone?{zone:{...s.zone}}:{}),cards:packCards152(s),step:s.step,boost:s.boost.slice(1).map(b=>[+b.ready,b.left,b.total,b.mode||0]),
   nodes:s.nodes.map(n=>[n.off?-1:n.owner,Math.floor(n.ships*100)/100,n.level,Math.round((n.stall||0)*100),Math.round((n.blitz||0)*100),Math.round((n.fatigue||0)*100),Math.max(0,Math.round(((n.lock149||0)-s.step/matchRate)*100))]),
   fleets:s.fleets.map(f=>[f.id,Math.round(f.x*10)/10,Math.round(f.y*10)/10,f.owner,f.to,f.n,f.speed*(f.factor152??1)]),
@@ -10464,7 +10667,7 @@ function startSolo166(){
  Vd();
  const seats=soloSeats().map((p,i)=>({...p,id:"local-"+i}));
  room={kind:"screen",solo166:true,host:true,active:true,me:seats[0].id,seats,conns:new Map(),unloaded:new Set(),
-  opt:{...defaultsRoom,mode:soloOpt.mode,raidLevel:soloOpt.raidLevel??1,stock:Number(elD("soloStock").value)}};
+  opt:{...defaultsRoom,mode:soloOpt.mode,raidLevel:soloOpt.raidLevel??3,stock:Number(elD("soloStock").value)}};
  elD("launchRoom").onclick()
 }
 function enterMatch(spec){
@@ -10491,6 +10694,14 @@ function enterMatch(spec){
    line.id="rank"+o;elD("rankList").append(line)
  }
  elD("mission166").hidden=!sim.opt.mode;
+ elD("mission166").classList.toggle("boss168",!!sim.raid);
+ elD("mission166").classList.remove("alarm168","cool168");
+ elD("pending168").hidden=!sim.raid;
+ elD("thresholds168").hidden=!sim.raid;
+ if(sim.raid)elD("thresholds168").style.backgroundImage=raidPhases168.slice(2).map(p=>{
+  const x=100*Math.ceil(sim.raid.max*p[1])/sim.raid.max+"%";
+  return "linear-gradient(to right,transparent calc("+x+" - 1px),#ffe1bd calc("+x+" - 1px) calc("+x+" + 1px),transparent calc("+x+" + 1px))"
+ }).join(",");
  elD("pace166").hidden=!room.solo166;d.pace=1;txtD("pace166","1×");
  d.readyDeadline=performance.now()+9000;d.launched=performance.now();
  renderDuelHud();wake()
@@ -10527,9 +10738,13 @@ function validFrame(m){
  const b=s.raid,z=s.zone;
  if(!!b!==!!duel.sim.raid||!!z!==!!duel.sim.zone)return false;
  if(b&&(b.id!==duel.sim.raid.id||b.max!==duel.sim.raid.max||s.nodes[b.id]?.[0]!==n||
-   !inRange(b.phase,1,3)||!inRange(b.power,1,3)||!inRange(b.next,s.step,1e8)||!inRange(b.gun,-1,1e8)||
+   !inRange(b.phase,1,6)||!raidPhases168[b.phase][4].includes(b.attack)||
+   typeof b.locked!=="boolean"||!inRange(b.cool,0,1e8)||!inRange(b.pending,0,1e8)||
+   !(b.shot===-1&&b.last===""||b.shot>=0&&typeof b.last==="string"&&Object.hasOwn(raidMoves168,b.last))||
+   !Array.isArray(b.impacts)||b.impacts.length>7||!b.impacts.every(i=>inRange(i,0,b.id-1)||b.last==="sweep"&&i===null)||
+   !inRange(b.next,s.step,1e8)||!inRange(b.gun,-1,1e8)||
    !inRange(b.changed,0,s.step)||!inRange(b.shot,-1,s.step)||!Array.isArray(b.targets)||
-   b.targets.length>3||!b.targets.every(i=>inRange(i,0,b.id-1))))return false;
+   b.targets.length>7||!b.locked&&b.targets.length>0||!b.targets.every(i=>inRange(i,0,b.id-1))))return false;
  if(z){
   const base=duel.sim.zone,expected=zoneAt166(base,s.step/matchRate);
   if(z.x!==base.x||z.y!==base.y||z.start!==base.start||z.r!==expected.r||z.next!==expected.next||
@@ -10544,14 +10759,20 @@ function applyFrame(s){
   const core=X.nodes.find(n=>n.flagship);
   qi(core.x,core.y,core.owner,70,230,1.3,18,7);wi.overload()
  }
- if(s.raid&&s.raid.shot!==prior.raid.shot)wi.send();
+ if(s.raid&&s.raid.locked&&!prior.raid.locked&&s.raid.targets.length){
+  si(480,.12,"sine",.038,80);si(620,.12,"sine",.034,40,.16)
+ }
+ if(s.raid&&s.raid.shot!==prior.raid.shot){
+  wi.send();
+  if(s.raid.cool>s.step)si(s.raid.last==="nova"?100:190,.54,"triangle",.09,-75)
+ }
  if(s.raid&&s.winner===1){
   const core=X.nodes.find(n=>n.flagship);
   if(core.v)core.v.g.visible=false;
   qi(core.x,core.y,core.owner,140,310,1.8,24,9)
  }
  if(s.zone?.closing&&!prior.zone.closing)tellD("Die Zone schrumpft!",2200);
- X.banks152=s.cards.banks.map(b=>b&&({coins:b[0],pos:b.slice(1,4),speed:b[4],sale:b[5],ids:b[6],plan:b[7],tilt:b[8]}));
+ X.banks152=s.cards.banks.map(b=>b&&({coins:b[0],pos:b.slice(1,4),speed:b[4],sale:b[5],ids:b[6],plan:b[7],tilt:b[8],held:b[9]}));
  const statuses=new Map(s.cards.fx);
  for(const n of X.nodes.slice()){
   const [o,ships,level]=s.nodes[n.id],former=n.owner;
@@ -10649,15 +10870,47 @@ function boostGauge(btn,percent,seconds){
  const value=Math.ceil(seconds)+"s";
  if(clock.textContent!==value)clock.textContent=value
 }
+// Predict the next event from the replicated tick, not wall time. A phase
+// transition can supersede an attack until its targets have been marked.
+function raidAlert168(s,config){
+ const b=s.raid,hp=Math.ceil(s.nodes[b.id][1]),waiting=Math.min(hp,b.pending);
+ const [name,hint,tone]=raidMoves168[b.attack];
+ const seconds=t=>Math.max(0,Math.ceil((t-s.step)/matchRate));
+ const left=seconds(b.next),vent=seconds(b.cool),next=raidPhases168[b.phase+1];
+ let alert;
+ if(b.locked){
+  // At 3 s the five-second shield still covers the outer edge of the wave.
+  const cue=b.attack==="nova"&&left<=3?"Jetzt abschirmen!":hint;
+  alert=name+" · "+left+" s · "+cue
+ }
+ else if(s.step<config.start)alert="Aufbau · Erste Welle in "+left+" s";
+ else if(waiting&&waiting>=hp)alert="Rumpfschaden vorgemerkt · Durchhalten!";
+ else if(vent)alert="Geschütz aus · Jetzt angreifen! "+vent+" s";
+ else{
+  // After the opening move, allow at least 2 seconds for impacts.
+  const due=next&&b.shot>=b.changed?Math.max(b.shot+2*matchRate,
+   hp<=Math.ceil(b.max*next[1])?s.step:deadline168(config,next)):Infinity;
+  alert=due<=b.next-config.warning?next[0]+" in "+seconds(due)+" s":name+" in "+left+" s"
+ }
+ if(waiting&&!b.locked&&waiting<hp&&!vent)alert+=" · "+waiting+" Schaden vorgemerkt";
+ return {hp,waiting,tone,alert,vent}
+}
 function renderDuelHud(){
  const d=duel,s=d.lastFrame;
  txtD("dClock",hh(s.step/matchRate));
  if(s.raid){
-  const b=s.raid,hp=Math.ceil(s.nodes[b.id][1]),left=Math.ceil((b.next-s.step)/matchRate);
-  const name=["","Drohne","Drohnenschwarm","Todesstrahl und Drohnen"][b.power];
-  txtD("status166","Mutterschiff  ·  "+hp+" / "+b.max+"  ·  Phase "+b.phase);
-  txtD("alert166",b.phase===3&&s.step-b.changed<90?"EMP-Welle  ·  "+name+" in "+left+" s":name+" in "+left+" s");
-  elD("meter166").style.width=(100*hp/b.max)+"%"
+  const b=s.raid,panel=elD("mission166");
+  const {hp,waiting,tone,alert,vent}=raidAlert168(s,d.sim.raid);
+  const title="Phase "+b.phase+"/6 · "+raidPhases168[b.phase][0];
+  txtD("status166",title+"  ·  "+hp+" / "+b.max);
+  txtD("alert166",alert);
+  panel.classList.toggle("alarm168",b.locked);
+  panel.classList.toggle("cool168",vent>0&&!b.locked);
+  panel.style.setProperty("--attack168",tone);
+  elD("meter166").style.width=(100*hp/b.max)+"%";
+  const queued=elD("pending168");
+  queued.style.left=(100*(hp-waiting)/b.max)+"%";
+  queued.style.width=(100*waiting/b.max)+"%";
  }else if(s.zone){
   const z=s.zone,left=Math.max(0,Math.ceil(z.t-s.step/matchRate));
   const danger=X.nodes.filter(n=>d.players.includes(n.owner)&&zoneDistance166(z,d.sim.nodes[n.id])>z.r);
@@ -10698,7 +10951,7 @@ function endRound(s){
  const winner=lost?null:d.spec.seats[s.winner-1];
  if(winner&&d.players.some(o=>allied(d.sim,o,s.winner)))wi.win();else wi.defeat();
  visD("duelHUD",false);Ai("#duelEnd");
- txtD("overTag",raid?"BOSSKAMPF · PHASE "+raid.phase:s.zone?"BATTLE ROYALE":"GEFECHT BEENDET");
+ txtD("overTag",raid?raidLevels168[d.sim.raid.level][0].toUpperCase()+" · PHASE "+raid.phase+"/6":s.zone?"BATTLE ROYALE":"GEFECHT BEENDET");
  txtD("duelVerdict",raid?(lost?"Niederlage":"Mutterschiff zerstört"):winner?(d.sim.teams?"Team "+teamLetter(d.sim.teams[s.winner]):winner.name)+" gewinnt":"Unentschieden");
  elD("duelVerdict").style.color=winner?(d.sim.teams?teamInk(d.sim.teams[s.winner]):ai[s.winner]):"#fff";
  txtD("duelDetail",hh(s.step/30)+" min  ·  "+s.captures[d.side]+" Eroberungen  ·  "+s.sent[d.side]+" Schiffe entsandt");
@@ -10725,7 +10978,8 @@ elD("duelOptions").onclick=()=>{
  duel.menu=true;duel.pointers.clear();Ai("#duelEnd");
  txtD("overTag",room.kind==="screen"?"PAUSE":"PARTIE LÄUFT");txtD("duelVerdict",missionName166[duel.sim.opt.mode]||"Gefecht");
  elD("duelVerdict").style.color="";
- txtD("duelDetail",missionHelp166[duel.sim.opt.mode]||"Erobere alle gegnerischen Welten und besiege ihre Flotten.");
+ const raid=duel.lastFrame.raid;
+ txtD("duelDetail",raid?"Phase "+raid.phase+"/6 · "+raidPhases168[raid.phase][0]+" · "+raidAlert168(duel.lastFrame,duel.sim.raid).alert.replace(/!$/,"")+". "+raidTip168(duel.lastFrame,duel.sim.raid):missionHelp166[duel.sim.opt.mode]||"Erobere alle gegnerischen Welten und besiege ihre Flotten.");
  visD("duelNext",true);txtD("duelNext","Weiterspielen");txtD("duelExit","Gefecht verlassen")
 };
 elD("duelNext").onclick=()=>{
@@ -10743,7 +10997,7 @@ elD("roomScores").onclick=()=>elD("rankPane").classList.toggle("hidden");
 
 // Multiplayer. Room addresses are short invitations, not passwords.
 let room=null,peerLoader=null;
-const roomVersion="nx-room-c66",lanEntry=location.pathname==="/Nexus-WLAN.html"&&/^https?:$/.test(location.protocol);
+const roomVersion="nx-room-c68",lanEntry=location.pathname==="/Nexus-WLAN.html"&&/^https?:$/.test(location.protocol);
 function newKey(){return Array.from(crypto.getRandomValues(new Uint8Array(12)),n=>n.toString(16).padStart(2,"0")).join("")}
 function randomCode(){return String(crypto.getRandomValues(new Uint32Array(1))[0]%1000).padStart(3,"0")}
 function callSign(v){return String(v||"").replace(/[\x00-\x1f\x7f<>\u202a-\u202e\u2066-\u2069]/g,"").trim().slice(0,16)||"Pilot"}
@@ -11182,18 +11436,86 @@ function missionOverlay166(t){
    rn.set(f.x-kt/2,Rl,f.y-Nt/2).project(an);
    beam((rn.x+1)*sn/2,(1-rn.y)*nn/2,"#ff4937",2)
   }
-  if(b.phase===3&&s.step-b.changed<36){
-   xe.beginPath();orbit(c,480*(s.step-b.changed)/36);xe.strokeStyle="#84ecff";xe.lineWidth=4;xe.stroke()
+  // Match the telegraph to the same locked IDs and simulation clock as the host.
+  const age=(s.step-b.shot)/matchRate;
+  const fired=b.shot>=0&&age<1.85;
+  const charge=b.locked?Math.max(0,1-(b.next-s.step)/duel.sim.raid.warning):0;
+  const ink=raidMoves168[b.attack][2],lastInk=fired?raidMoves168[b.last][2]:"#fff";
+  const tau=Math.PI*2;
+  xe.lineCap="round";
+  function arc168(x,y,r,start,end,color,width){
+   xe.beginPath();xe.strokeStyle=color;xe.lineWidth=width;xe.arc(x,y,Math.max(1,r),start,end);xe.stroke()
+  }
+  if(b.cool>s.step){
+   const ratio=(b.cool-s.step)/(4*matchRate);
+   arc168(c.sx,c.sy,c.sr*1.52+(b.locked?7:0),-Math.PI/2,tau*ratio-Math.PI/2,"#6cffde",3)
+  }
+  if(b.locked){
+   const edge=c.sr*1.52;
+   arc168(c.sx,c.sy,edge,0,tau,"#070e28aa",5);
+   arc168(c.sx,c.sy,edge,-Math.PI/2,tau*charge-Math.PI/2,ink,3)
+  }
+  if(fired&&(b.last==="nova"||b.last==="emp")){
+   const range=b.last==="nova"?duel.sim.width:Math.max(...b.impacts.map(id=>{
+    const n=duel.sim.nodes[id],core=duel.sim.nodes[b.id];
+    return Math.hypot(n.x-core.x,n.y-core.y)
+   }),120);
+   const p=age/(b.last==="nova"?1.6:.8);
+   if(p<1){
+    xe.save();xe.globalAlpha=1-p*p;
+    xe.beginPath();orbit(c,range*p);xe.strokeStyle=lastInk;xe.shadowColor=lastInk;xe.shadowBlur=12;xe.lineWidth=5;xe.stroke();
+    xe.beginPath();orbit(c,range*p*.95);xe.lineWidth=1.5;xe.stroke();xe.restore()
+   }
   }
   for(const n of X.nodes){
    if(n.fx152?.emp166>0){
-    xe.fillStyle="#b0eeff";xe.font="800 12px system-ui";xe.fillText("EMP "+Math.ceil(n.fx152.emp166),n.sx,n.sy+n.sr+32)
+    xe.fillStyle="#b0eeff";xe.textAlign="center";xe.font="800 12px system-ui";xe.fillText("EMP "+Math.ceil(n.fx152.emp166),n.sx,n.sy+n.sr+32)
    }
-   const index=b.targets.indexOf(n.id);if(index<0)continue;
-   const ray=index===0&&b.power===3,firing=b.shot>=0&&s.step-b.shot<=16;
-   xe.setLineDash(firing?[]:[6,5]);
-   beam(n.sx,n.sy,ray?"#ff3757":"#ffba51",firing&&ray?7:1.75);
-   xe.lineWidth=3;xe.beginPath();xe.arc(n.sx,n.sy,n.sr+10+2*Math.sin(8*t),0,Math.PI*2);xe.stroke();xe.setLineDash([])
+   const index=b.targets.indexOf(n.id),impact=b.impacts.indexOf(n.id);
+   if(index>=0&&b.locked&&n.owner&&n.owner!==duel.sim.count){
+    const r=n.sr+9+4*(1-charge),pulse=.74+.22*Math.sin(t*9);
+    xe.save();xe.globalAlpha=pulse;
+    xe.setLineDash([6,6]);xe.lineDashOffset=-t*22;
+    beam(n.sx,n.sy,ink,1.4);xe.setLineDash([]);
+    for(let i=0;i<4;i++){
+     const a=i*tau/4+t*.6;
+     arc168(n.sx,n.sy,r,a,a+.97,ink,2.7)
+    }
+    arc168(n.sx,n.sy,r+4,-Math.PI/2,charge*tau-Math.PI/2,ink,1.4);
+    if(b.attack==="sweep"){
+     xe.textAlign="center";xe.fillStyle=ink;xe.font="bold 13px system-ui";
+     xe.fillText(String(index+1),n.sx,n.sy-r-7)
+    }
+    xe.restore()
+   }
+   if(!fired||impact<0)continue;
+   const kind=b.last;
+   xe.save();
+   if(kind==="drain"||kind==="ray"||kind==="ion"){
+    const p=Math.min(1,age/(kind==="drain"?1.35:.8));
+    xe.globalAlpha=1-p*p;
+    beam(n.sx,n.sy,lastInk,(kind==="ray"?12:5)*(1-p)+1);
+    beam(n.sx,n.sy,"#fff",2);
+    if(kind==="drain")for(let j=0;j<5;j++){
+     const k=(p+j*.2)%1;
+     const x=n.sx*(1-k)+c.sx*k,y=n.sy*(1-k)+(c.sy-c.sr*.25)*k;
+     xe.fillStyle=lastInk;xe.beginPath();xe.arc(x,y,3.8,0,tau);xe.fill()
+    }
+   }else if(kind==="fork"&&age<.8){
+    xe.globalAlpha=1-age/.8;xe.strokeStyle=lastInk;
+    const dx=n.sx-c.sx,dy=n.sy-c.sy,scale=c.sr*1.1/Math.max(1,Math.hypot(dx,dy));
+    for(const sign of [-1,1]){
+     xe.beginPath();xe.moveTo(c.sx-dy*scale*sign,c.sy+dx*scale*sign);
+     xe.lineTo(n.sx,n.sy);xe.stroke()
+    }
+   }
+   const hit=kind==="sweep"?age-Math.round(impact*.55*matchRate)/matchRate:
+    kind==="siege"?age-(age>=1.5?1.5:age>=23/matchRate?23/matchRate:0):age;
+   if(hit>=0&&hit<.6){
+    xe.globalAlpha=1-hit/.6;
+    arc168(n.sx,n.sy,n.sr+8+hit*24,0,tau,lastInk,3)
+   }
+   xe.restore()
   }
  }
  xe.restore()
@@ -11347,8 +11669,27 @@ const botNames=["Vega","Orion","Altair","Nova","Io","Lyra","Atlas","Nyx"];
 
 const soloOpt={teams:false},soloSelf={name:"Du",bot:false},soloPilots=Array.from({length:7},(_,i)=>({...freshPilot(),name:botNames[i],bot:true}));
 const missionName166={raid:"Bosskampf",royale:"Battle Royale"};
+function raidTip168(s,config){
+ const b=s.raid;
+ if(b.locked)return {
+  probe:"Der Spähtrupp fliegt zur nächsten Welt. Lass dort einige Schiffe zur Verteidigung zurück.",
+  fork:"Zwei Flotten greifen denselben Produktionsstandort von beiden Seiten an. Verstärke das markierte Ziel.",
+  sweep:"Die Flotten starten in der Reihenfolge der Zahlen. Sichere zuerst die 1.",
+  emp:"Die markierten Welten produzieren kurz keine Schiffe. Verstärke sie von außen.",
+  ion:"Der Ionenangriff schaltet Spezialeffekte vorübergehend ab. Schütze die Welt vor dem Treffer.",
+  siege:"Drei Salven starten im Abstand von 0,75 s zum selben Ziel. Lass Reserven für die letzte Salve.",
+  drain:"Der Boss heilt sich um die Hälfte der entzogenen Schiffe. Schicke sie vorher zum Angriff.",
+  ray:"Der Strahl trifft einen Anteil der Garnison. Zieh Schiffe ab oder setze einen Schild ein.",
+  rain:"Drohnen fliegen gleichzeitig zu mehreren starken Welten. Verteile deine Verteidigung.",
+  nova:"Die Welle breitet sich vom Boss aus. Aktiviere einen Schild frühestens drei Sekunden vor dem Start. Danach folgen Drohnen."
+ }[b.attack];
+ if(s.step<config.start)return "Erobere freie Welten und baue sie aus. Zerstöre dann das Mutterschiff. Das Bordgeschütz wehrt in der Aufbauzeit nur direkte Angriffe ab.";
+ if(b.pending)return "Schraffierter Schaden zählt nach dem ersten Angriff jeder Phase weiter. Halte deine Welten, bis das Mutterschiff fällt.";
+ if(b.cool>s.step)return "Das Bordgeschütz kühlt ab. Schicke jetzt Flotten von nahen Welten los.";
+ return missionHelp166.raid
+}
 const missionHelp166={
- raid:"Alle gegen das Mutterschiff. Zerstört seinen Rumpf in drei Phasen und achtet auf die markierten Ziele.",
+ raid:"Sechs Phasen. Schütze markierte Welten. Nach einem Spezialangriff schweigt das Bordgeschütz 4 s. Greif dann an!",
  royale:"Flieh in den gestrichelten Kreis. Die rote Zone zerstört Welten und Schiffe. Wer zuletzt übrig ist, gewinnt."
 };
 function modePicker166(prefix,opt,editable,count){
@@ -11356,8 +11697,9 @@ function modePicker166(prefix,opt,editable,count){
  const box=elD(prefix+"Mode166");
  const selector=elD(prefix+"Diff166");
  selector.hidden=!raid;selector.disabled=!editable;
- selector.value=String(opt.raidLevel??1);
- selector.onchange=()=>{if(editable){opt.raidLevel=Number(selector.value);if(!solo)updateRoom()}};
+ const level=opt.raidLevel??3;
+ selector.value=String(level);
+ selector.onchange=()=>{if(editable){opt.raidLevel=Number(selector.value);if(solo)drawSoloPilots();else updateRoom()}};
  for(const button of box.children){
   const mode=button.dataset.mode;
   button.setAttribute("aria-pressed",String((opt.mode||"")===mode));
@@ -11372,7 +11714,7 @@ function modePicker166(prefix,opt,editable,count){
    if(solo)drawSoloPilots();else updateRoom()
   }
  }
- txtD(prefix+"Info166",(!solo&&count>4?"Bosskampf ist für bis zu vier Piloten. ":"")+(missionHelp166[opt.mode]||""));
+ txtD(prefix+"Info166",(!solo&&count>4?"Bosskampf ist für bis zu vier Piloten. ":"")+(raid?raidLevels168[level][1]+" s Aufbau · "+raidLevels168[level][5]+" s Vorwarnung · 6 Phasen. Greif an, wenn das Geschütz abkühlt.":missionHelp166[opt.mode]||""));
  elD(solo?"soloTeams":"teamMode").parentElement.hidden=!!opt.mode;
  if(solo){
   txtD("crew166",raid?"KI-Verbündete":"KI-Flotte");
@@ -11811,7 +12153,7 @@ function details154(c){
  pierce:"Der nächste Angriff von hier ignoriert "+v+" der Zusatzabwehr. Schilde bleiben wirksam.",
  refinery:"Bei voller Besatzung werden "+v+" der überschüssigen Produktion zu Coins. Kein Bonus durch das Verkaufsdock."};
  const bossTip=duel?.sim.raid?(["fake","plan"].includes(c.key)?" Mutterschiff als Angriffsziel möglich.":" Mutterschiff als direktes Ziel gesperrt."):"";
- return c.name+" · "+info[c.key]+bossTip+(lasting154.includes(c.key)?" Kombinierbar. Gleiche Typen lassen sich nur verbessern.":"")+" · Tauschen kostet 3 Coins."
+ return c.name+" · "+info[c.key]+bossTip+(lasting154.includes(c.key)?" Kombinierbar. Gleiche Typen lassen sich nur verbessern.":"")+(c.pile===2?" · Verwerfen kostet 3 Coins.":" · Tauschen kostet 3 Coins. In der Reserve bleibt der Preis gleich.")
 }
 function hint152(c){
  const v=c.value,k=c.key;
@@ -11828,17 +12170,18 @@ function panel152(o){
   node.innerHTML='<button type="button" class="face152"></button><button type="button" class="info154" aria-label="Karteninfo">i</button><button type="button" class="roll152" aria-label="Karte tauschen für 3 Coins" title="Tauschen · 3 Coins">'+icon152("cycle")+'</button>';
   el.lastChild.appendChild(node);
   const slot={node,btn:node.firstChild,roll:node.lastChild,info:node.querySelector(".info154")};h.slots.push(slot);
-  slot.info.onclick=()=>{const was=h.info===slot;cancel152(h);if(!was){h.info=slot;notice152(h,family156[slot.c.key]+" · "+details154(slot.c))}};
-  slot.roll.onclick=()=>{if(ready152()&&h.bank.coins>=3){cancel152(h);post152(h,["cycle",i,[slot.c.pos]])}};
+  slot.info.onclick=()=>{const was=h.info===slot;cancel152(h);if(!was&&slot.c){h.info=slot;notice152(h,family156[slot.c.key]+" · "+details154(slot.c))}};
+  slot.roll.onclick=()=>{if(slot.c&&ready152()&&h.bank.coins>=3){cancel152(h);post152(h,["cycle",i,[slot.c.pos]])}};
 
   slot.btn.onpointerdown=e=>{
    if(!ready152()||e.button!==0||drag152)return;
    e.preventDefault();e.stopPropagation();
+   if(!slot.c){if(h.armed)hold167(h);return}
    const repeat=h.armed===slot;
    if(!repeat)arm152(h,slot);
    if(h.armed){slot.btn.setPointerCapture(e.pointerId);drag152={h,id:e.pointerId,x:e.clientX,y:e.clientY,card:true,repeat}}
   };
-  slot.btn.onclick=e=>{if(!e.detail&&ready152())arm152(h,slot)}
+  slot.btn.onclick=e=>{if(!e.detail&&ready152()){if(slot.c)arm152(h,slot);else if(h.armed)hold167(h)}}
  }
  const wallet=h.purse.parentElement;
  wallet.onclick=()=>{
@@ -11858,11 +12201,11 @@ function notice152(h,text,go=false){
  h.message=true;h.box.hidden=false;h.box.firstChild.textContent=text;h.box.children[1].hidden=!go
 }
 function cancel152(h){
- if(drag152?.h===h)endDrag156(drag152);h.info=null;h.message=h.reset=false;h.armed=null;h.src=[];h.dst=[];h.box.hidden=true;
+ if(drag152?.h===h)endDrag156(drag152);h.info=null;h.saveOnly=false;h.message=h.reset=false;h.armed=null;h.src=[];h.dst=[];h.box.hidden=true;
  for(const {node} of h.slots)node.classList.remove("picked");
  if(drag152?.h===h)drag152=null
 }
-const family156={pierce:"Angriff",weak:"Angriff",jam:"Angriff",plan:"Angriff",armor:"Verteidigung",shield:"Verteidigung",reinforce:"Verteidigung",slow:"Verteidigung",evac:"Verteidigung",life:"Verteidigung",trap:"Verteidigung",yard:"Wirtschaft",cell:"Wirtschaft",refinery:"Wirtschaft",port:"Wirtschaft",twin:"Taktik",swap:"Taktik",fake:"Taktik",speed:"Taktik",rush:"Taktik"};
+const family156=Object.fromEntries(deck152.map(([key])=>[key,upgrade167(key)?"Upgrade":"Taktik"]));
 function label156(c){
  const v=c.value+" %";
  return {rush:"+"+v+" Ertrag · 8 s",trap:"10 s nach Verlust",yard:"+"+v+" Produktion",armor:"+"+v+" Abwehr",port:"+"+v+" Erlös",slow:"−"+v+" Tempo",twin:"Besatzung teilen",cell:v+" einlagern",shield:v+" Schutz · 5 s",reinforce:"+"+c.value+" Schiffe sofort",speed:"+75 % Tempo · 10 s",weak:"−"+v+" Abwehr · 10 s",swap:"5 s Kontrolle",fake:"4 s Scheinflotte",evac:"Flucht über 50 %",life:"1 Schiff · 5 s Schutz",plan:"Start bei 150 %",jam:"6 s deaktivieren",pierce:v+" durchdringen",refinery:v+" zu Coins"}[c.key]
@@ -11873,6 +12216,7 @@ function clear156(h){
 }
 function endDrag156(d,used=false){
  if(!d?.ghost)return;
+ d.h.slots[2].node.classList.remove("hover167");
  const el=d.ghost,r=d.slot.node.getBoundingClientRect();
  d.slot.node.classList.remove("lift156");d.ghost=null;
  const x=used?d.px:r.left+r.width/2,y=used?d.py:r.top+r.height/2;
@@ -11900,11 +12244,25 @@ function prompt152(h){
 }
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&ready152())for(const h of panels152)clear156(h)});
 
+function hold167(h){
+ const c=h.armed?.c;
+ if(!c||X.guide||c.pile===2||h.bank.held||!ready152())return;
+ if(post152(h,["hold",c.pile,[c.pos]]))cancel152(h)
+}
+function overReserve167(h,e){
+ if(X.guide||h.bank.held||h.armed?.c.pile===2)return false;
+ const r=h.slots[2].node.getBoundingClientRect();
+ return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom
+}
 function arm152(h,slot){
  cancel152(h);
  const c=slot.c;
  if(X.guide&&(slot.btn.disabled||X.guide.success))return;
  if(h.bank.coins<c.price){
+  if(!X.guide&&!h.bank.held&&c.pile!==2){
+   h.armed=slot;h.saveOnly=true;slot.node.classList.add("picked");
+   notice152(h,"Zum Aufheben in die Reserve ziehen · Erst beim Einsatz bezahlen");return
+  }
   h.purse.parentElement.animate([{transform:"translateX(-4px)"},{transform:"translateX(4px)",filter:"brightness(2)"},{transform:"none"}],{duration:270});
   return
  }
@@ -11928,7 +12286,7 @@ function post152(h,order){
  return transact152(X,h.o,order)
 }
 function submit152(h){
- if(!h.armed)return;
+ if(!h.armed||h.saveOnly)return;
  const c=h.armed.c;
  if(X.guide&&c.key==="plan"&&h.src.length!==2)return notice152(h,"Wähle noch die zweite blaue Welt.");
  if(c.key==="rush"&&!h.src.length)h.src=X.nodes.filter(n=>canAim156(h,n)).map(n=>n.id);
@@ -11936,7 +12294,7 @@ function submit152(h){
  else notice152(h,"Ziel prüfen · "+hint152(c))
 }
 function canAim156(h,n){
- if(!n||!h.armed)return false;
+ if(!n||!h.armed||h.saveOnly)return false;
  const c=h.armed.c,k=c.key,sim=cardView154();
  if(X.guide&&lesson143()[1]>=0&&k!=="twin"&&n.id!==lesson143()[1])return false;
  if(k==="fake"||k==="plan"){
@@ -11980,7 +12338,9 @@ document.addEventListener("pointermove",e=>{
  const d=drag152;if(!d||e.pointerId!==d.id)return;
  if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<8)return;
  const h=d.h;if(!h.armed||!ready152())return cancel152(h);
- if(d.card)dragCard156(d,e);
+ if(d.card){
+  dragCard156(d,e);h.slots[2].node.classList.toggle("hover167",overReserve167(h,e))
+ }
  d.moved=true;d.px=e.clientX;d.py=e.clientY;
  const k=h.armed.c.key,n=near152(e);
  if(k==="twin"&&!h.src.length){
@@ -11997,6 +12357,9 @@ for(const event of ["pointerup","pointercancel"])document.addEventListener(event
  if(event==="pointercancel"||!ready152()||!h.armed){endDrag156(d);return cancel152(h)}
  if(d.card&&!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<8){if(d.repeat)cancel152(h);return}
  if(d.card)d.moved=true;
+ if(d.card&&overReserve167(h,e)){
+  endDrag156(d,true);hold167(h);return
+ }
  const n=near152(e),k=h.armed.c.key,valid=canAim156(h,n);
  endDrag156(d,valid);
  if(!n||sellZone154(h,e.clientX,e.clientY).inside)return cancel152(h);
@@ -12097,7 +12460,23 @@ function refresh152(){
   if(b.sale&&h.sale!==b.sale)shower152(h,b.ids);h.sale=b.sale;
   for(let i=0;i<3;i++){
    const slot=h.slots[i],{btn,node,roll}=slot;
-   if(slot.c?.pos!==b.pos[i]){
+   if(i===2&&!b.held){
+    if(!slot.empty){
+     if(slot===h.armed||slot===h.info)cancel152(h);
+     slot.c=null;slot.empty=true;node.className="slot152 empty167";
+     btn.innerHTML='<i aria-hidden="true">+</i>Reserve';
+     btn.setAttribute("aria-label","Reserve · Karte hier ablegen und erst beim Einsatz bezahlen");
+     btn.title="Karte hier ablegen · Preis bleibt gleich";btn.disabled=!!X.guide
+    }
+    continue
+   }
+   if(slot.c?.pos!==b.pos[i]||X.guide?.market&&slot.lesson!==X.guide.step){
+    slot.lesson=X.guide?.step;
+    if(i===2){
+     slot.empty=false;node.className="slot152 held167";btn.disabled=false;
+     roll.title="Reserve verwerfen · 3 Coins";roll.setAttribute("aria-label",roll.title);
+     roll.innerHTML="× 3 "+coin152
+    }
     if(slot===h.armed)cancel152(h);
     const c=slot.c=hand155(X,i,b.pos[i],h.o);
     if(X.guide?.market){
@@ -12109,8 +12488,8 @@ function refresh152(){
     node.style.setProperty("--scene","var(--orbit-"+c.key+")");
     slot.info.title="Info · "+c.name;slot.info.setAttribute?.("aria-label","Info zu "+c.name);
     node.classList.toggle("deal158",c.price<=c.avg*.9);node.classList.toggle("raresale158",c.price<=c.avg*.8);
-    node.style.setProperty("--family","var(--cat-"+family156[c.key]+")");
-    btn.innerHTML='<i class="cat156" aria-label="'+family156[c.key]+'"></i><strong>'+c.name+'</strong><b class="brief156">'+label156(c)+'</b><span><small>Ø '+String(c.avg).replace(".",",")+'</small>'+c.price+coin152+'</span>'+(c.levels>1?'<em class="rank154 tier154-'+c.level+'" aria-label="Stufe '+c.level+'"></em>':"");
+    node.dataset.category=family156[c.key];
+    btn.innerHTML='<i class="cat156">'+(i===2?"Reserve":family156[c.key])+'</i><strong>'+c.name+'</strong><b class="brief156">'+label156(c)+'</b><span><small>Ø '+String(c.avg).replace(".",",")+'</small>'+c.price+coin152+'</span>'+(c.levels>1?'<em class="rank154 tier154-'+c.level+'" aria-label="Stufe '+c.level+'"></em>':"");
     btn.title="";btn.setAttribute?.("aria-label",c.name+" · "+family156[c.key]+" · "+label156(c)+" · "+c.price+" Coins");
     btn.animate([{opacity:.25,transform:"rotateY(70deg)"},{opacity:1,transform:"rotateY(0)"}],{duration:215})
    }
